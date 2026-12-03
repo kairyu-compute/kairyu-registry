@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "patch_id": "lagottosv-006",
+  "project": "kd-sniffles2",
+  "title": "Rust cp311-abi3 data plane removing HTSlib coupling, fork multiprocessing, and Python lead/QNAME object graphs",
+  "upstream_version": "2.8.1",
+  "upstream_commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3",
+  "description": "Self-contained lagottosv-core Rust/PyO3 abi3 extension using noodles-bam, libdeflater 1.26.1, rayon threads, 48-byte CompactLead slabs, and ReadNameArena interning with 0 child fork calls and 0 libhts dynamic linkage.",
+  "problem_evidence": [
+    "In 0.1.0rc3, Cython extraction still materialized millions of Python Lead and repeated QNAME string objects plus fork worker IPC buffers before postprocessing freed them, and Cython _native extensions coupled to external Homebrew HTSlib ABIs.",
+    "Single-process Rust multithreading removes kernel fork/IPC overhead and allows stock PyPI pysam compatibility in one cp311-abi3 wheel across Python 3.11-3.14."
+  ],
+  "implementation": "Self-contained lagottosv._rust_core cdylib built via maturin (57 permissive Cargo crates); macOS arm64 builds default cpu_target=apple-m1 while portable Linux arm64 and x86_64 builds use cpu_target=generic; CRAM inputs automatically route through pure-Python pysam.",
+  "scientific_tests": [
+    "Local macOS arm64 qualification across Python 3.11.17, 3.12.13, 3.13.15, and 3.14.7 with stock PyPI pysam 0.24.1, 0 VCF and 32/32 4x4 SNF diffs vs upstream Sniffles2 v2.8.1.",
+    "GitHub Actions run 46235174646 on ubuntu-24.04-arm (linux-arm64) and ubuntu-24.04 (linux-x86_64): single cp311-abi3 wheel verified on Python 3.11-3.13 with stock PyPI pysam, zero libhts ldd linkage, unit/migration pytest, and differential VCF + 2x2 SNF parity against pinned Sniffles2 v2.8.1."
+  ],
+  "performance_tests": [
+    "Local Apple Silicon M5 Pro benchmarks verified 1.70x-2.60x speedup vs 0.1.0rc3 (up to 24.58x vs upstream Sniffles2 v2.8.1) and 4.17x-5.64x deep PacBio CLR memory reduction."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (local-rc-verified on Python 3.11-3.14)",
+    "linux-arm64 (CI build and synthetic parity verified on ubuntu-24.04-arm)",
+    "linux-x86_64 (CI build and synthetic parity verified on ubuntu-24.04)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

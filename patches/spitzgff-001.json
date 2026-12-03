@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "spitzgff-001",
+  "project": "kd-gffread",
+  "title": "Rust C-ABI static library fast path for mmap GFF3/GTF transcript, CDS, and protein extraction (-w/-x/-y/-T)",
+  "upstream_version": "0.12.9",
+  "upstream_commit": "05462cdb2bb6025f72a8d93c4797b24155962340",
+  "description": "Self-contained GffRead v0.12.9 build (with pinned unmodified gclib Artistic-2.0) linking an 11-crate Rust fast path for mmap FASTA extraction and GFF3-to-GTF conversion with SPITZGFF_FORCE_UPSTREAM=1 fallback.",
+  "problem_evidence": [
+    "Stock gffread spends high CPU and heap memory parsing large eukaryotic GFF3/GTF files and extracting tens of thousands of spliced transcripts and translated proteins."
+  ],
+  "implementation": "Added crates/spitzgff-core (mmap FASTA + memchr GFF3/GTF + rayon/LUT reverse-complement and translation) linked into spitzgff with transparent -2 fallback.",
+  "scientific_tests": [
+    "CI run 46256849586 passed 8/8 Rust tests and 57/57 CI parity checks (108/108 local checks + 150/150 exact protein translations, 0 byte diffs) across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on 10,000-transcript (52,139-exon) GFF3: 12.33x faster combined -w -x -y (0.4680->0.0380 s, -76.5% phys RAM), 8.86x -w, 7.99x -x (-86.4% RAM), 5.62x -y, 5.17x -T."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-and-artistic-2.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-miniprot",
+  "display_name": "kd-miniprot",
+  "cli_name": "kd-miniprot",
+  "codename": "VizslaProt",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT miniprot v0.18 flavor fixing an upstream aux.km_tmp memory leak, adding lazy 512-nt x-drop DP sequence prep, parallel bucket indexing, libdeflate BGZF/gzip streaming, and sensitivity-aware advisory --memory-budget.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Dana-Farber Cancer Institute / Heng Li); links only MIT libdeflate and zlib alongside system libc; LICENSE.txt and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "miniprot",
+    "version": "0.18",
+    "repository": "https://github.com/lh3/miniprot",
+    "commit": "671db243f964a68bd724af11cd9964d840f29c43"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "671db243f964a68bd724af11cd9964d840f29c43",
+    "rc_commit": "bbe75d860398fc57ec9ca30676f64c57689d8f15"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46257435501 at bbe75d860398fc57ec9ca30676f64c57689d8f15)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 20 Mb BGZF .mpi index: 1.41x faster, -20.4% RAM, 0 byte diffs. Public Ensembl 113 mouse real-data qualification (2,293 GRCm39 chr19 proteins -> 61.17 Mb CAST/EiJ chr19, --gff -t 4, 0 byte diffs vs miniprot 0.18 at every matched -M): default -M 1 runs 1.17x faster (4.13->3.54 s, 866.2->601.2 MiB, 99.91% mapped); --memory-budget 384M (-M 3) hits the mammalian RAM optimum at 3.20 s / 325.9 MiB (2.66x less RAM than default stock, 98.65% mapped); coarser -M 4 (128M/64M) rebounds to 485-486 MiB in both VizslaProt and stock miniprot due to wider spliced-DP gaps."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46257435501 at bbe75d860398fc57ec9ca30676f64c57689d8f15)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified portable ARM64 NEON build, libdeflate linkage, 0-diff parity across PAF/GFF3/GTF/.mpi, and HAVE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46257435501 at bbe75d860398fc57ec9ca30676f64c57689d8f15)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified portable x86-64 SSE4.1 build, libdeflate linkage, 0-diff parity across PAF/GFF3/GTF/.mpi, and HAVE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Reads 4-bit genome size first, keeps full sensitivity (-M 1 -b 8) when budget allows, tries lossless -K/-t reductions next, then steps modimiser -M up to 4 while logging sensitivity vs memory trade-offs and multi-part FASTA guidance."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; C patches target upstream miniprot submission."
+  },
+  "upstream_contributions": [
+    "vizslaprot-001"
+  ],
+  "limitations": [
+    "Empirical profiling showed upstream -b saves 0 MiB of RAM while coarsening chaining, whereas stepping modimiser -M past 3 trades protein homolog sensitivity (exon F1 0.9818 at -M 4, 0.9258 at -M 5); --memory-budget logs this trade-off explicitly.",
+    "Real mouse CAST/EiJ chr19 qualification showed -M 3 (--memory-budget 384M, 325.9 MiB, 98.65% mapped) is the Pareto RAM optimum on ~60 Mb mammalian chromosomes, whereas -M 4 rebounds to 485-486 MiB because sparser 1/16 seeds widen spliced-DP gaps; whole-genome mammalian indexing on 8/16 GiB laptops requires chromosome partitioning."
+  ]
+}

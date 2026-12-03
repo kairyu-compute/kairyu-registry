@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-racon-001",
+  "project": "kd-racon",
+  "title": "Native ARM64 NEON SIMD backend in vendored spoa 4.0.8, libdeflate bioparser I/O, --doctor, and --memory-budget for Racon 1.5.0",
+  "upstream_version": "1.5.0",
+  "upstream_commit": "a2cfcac281d312a73912a97d6d960404f516c389",
+  "description": "Implements native <arm_neon.h> SIMD partial-order alignment in vendored spoa 4.0.8 replacing silent ARM64 scalar fallback, adds 256 KiB plain fread + libdeflate gzip/BGZF I/O in bioparser 3.0.15, and adds --memory-budget and --doctor.",
+  "problem_evidence": [
+    "Stock Racon 1.5.0 silently falls back to unvectorized scalar SISD alignment on ARM64 CPUs because vendored spoa only ships x86 SSE/AVX intrinsics."
+  ],
+  "implementation": "Added ARM64 NEON SIMD path in third_party/spoa with KD_RACON_FORCE_SISD=1 fallback, libdeflate reader with KD_RACON_FORCE_ZLIB=1 fallback, and budget planner.",
+  "scientific_tests": [
+    "CI run 46430209431 verified 0 byte diffs vs stock Racon 1.5.0 across FASTQ/PAF, FASTA/SAM, Canidae 400 kb polish, 100% planted SNP recovery, and all fallback modes across 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-t 4): 1.55x FASTQ/PAF (35.08 vs 42.78 MiB), 1.76x FASTA/SAM, 1.71x Canidae 400 kb polish (5.2055->3.0368 s), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

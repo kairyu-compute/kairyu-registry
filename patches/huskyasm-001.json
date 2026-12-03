@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "huskyasm-001",
+  "project": "kd-flye",
+  "title": "Linux aarch64 NEON fix, parallel ChimeraDetector, flat VertexIndex, libdeflate I/O, modern wheel packaging, and --memory-budget",
+  "upstream_version": "2.9.7",
+  "upstream_commit": "f52d39b967441e4b6572d94878b84505f17edb90",
+  "description": "Portability and performance patch series for Flye 2.9.7 fixing Linux aarch64 NEON detection and removed distutils packaging, parallelizing chimera estimation, freezing open-addressing k-mer tables, linking libdeflate, and adding --memory-budget.",
+  "problem_evidence": [
+    "Upstream Flye missed Linux aarch64 NEON in bundled minimap2, broke Python 3.12+ builds via distutils, and spent ~11 s single-threaded in ChimeraDetector::estimateGlobalCoverage()."
+  ],
+  "implementation": "Updated Makefile, pyproject.toml, chimera.cpp, vertex_index.{h,cpp}, edlib.{h,cpp}, sequence_container.cpp, bubble_processor.{h,cpp}, and added memory_budget.py.",
+  "scientific_tests": [
+    "CI run 46255900569 verified aarch64 NEON compilation, isolated wheel install, and 1.000000 identity circular assembly parity across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on 400 kb 40x circular assembly: 2.31x faster at -t 8 (20.41->8.85 s), 1.99x at -t 4 (22.47->11.30 s), and 1.97x with --memory-budget 2G, all at 1.000000 identity."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "bsd-3-clause-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

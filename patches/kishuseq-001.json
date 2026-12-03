@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kishuseq-001",
+  "project": "kd-seqkit",
+  "title": "Rust CGo static library fast path for FASTA/FASTQ stats, fq2fa, seq, fx2tab, rmdup, and sort",
+  "upstream_version": "2.14.0",
+  "upstream_commit": "facf0f7120483f9e39725c66dd83f5f14e048afd",
+  "description": "Linked 18-crate Rust static library (kishuseq-core) into upstream Go SeqKit v2.14.0 via CGo with sentinel -2 fallback, KISHUSEQ_FORCE_UPSTREAM=1, and optional --memory-budget spill modes.",
+  "problem_evidence": [
+    "Go gzip decompression and GC heap spikes limit throughput and inflate resident RAM on large FASTQ.gz seq, rmdup, and sort runs."
+  ],
+  "implementation": "Implemented libdeflater + memchr + XxHash3_128 + 4 MiB SlabArena streaming fast paths in crates/kishuseq-core while keeping purego fallback and all upstream subcommands intact.",
+  "scientific_tests": [
+    "CI run 46254985617 passed Rust/Go tests and 82/82 byte-for-byte parity checks against stock seqkit v2.14.0 across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 across 14 FASTQ.gz workloads: faster and lower peak phys RAM on all 14/14 workloads (up to 3.31x rmdup -s, 2.84x sort -l at 3.21x lower RAM, 5.41x lower RAM on seq -m 4000 -r -p)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

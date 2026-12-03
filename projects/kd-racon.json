@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "kd-racon",
+  "display_name": "kd-Racon",
+  "cli_name": "kd-racon",
+  "codename": "PointerPol",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 derivative of lbcb-sci/racon 1.5.0 adding a native ARM64 NEON SIMD backend in vendored spoa 4.0.8 (1.55x to 1.76x faster than stock scalar fallback), libdeflate gzip I/O, --doctor, and advisory --memory-budget with 0 consensus byte diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2016 Ivan Sovic, Robert Vaser, Mile Sikic) and all four vendored MIT libraries (spoa 4.0.8, bioparser 3.0.15, biosoup, thread_pool) preserved verbatim; 0 copyleft dependencies."
+  },
+  "upstream": {
+    "name": "Racon",
+    "version": "1.5.0",
+    "repository": "https://github.com/lbcb-sci/racon",
+    "commit": "a2cfcac281d312a73912a97d6d960404f516c389"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "a2cfcac281d312a73912a97d6d960404f516c389",
+    "rc_commit": "c912ff2ed41fff3cc51603004cb2dff1559eacfd"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430209431 job 141887646471 at c912ff2ed41fff3cc51603004cb2dff1559eacfd)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock Racon 1.5.0: upstream FASTQ/PAF 1.55x faster (0.6299->0.4058 s, 42.78->35.08 MiB phys; --memory-budget 256M 1.59x at 0.3960 s), upstream FASTA/SAM 1.76x faster (0.6407->0.3635 s, 37.44->30.08 MiB), Canidae 400 kb long-read polish 1.71x faster (5.2055->3.0368 s, 97.77 MiB phys), all with 0 byte diffs (identical SHA-256) under NEON, --memory-budget 256M, KD_RACON_FORCE_ZLIB=1, and KD_RACON_FORCE_SISD=1."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430209431 job 141887647185 at c912ff2ed41fff3cc51603004cb2dff1559eacfd)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430209431 verified native ARM64 NEON on ubuntu-24.04-arm, x86-64 SSE/AVX on ubuntu-24.04, and 0-diff consensus parity across FASTQ/PAF, FASTA/SAM, budget, and scalar/zlib fallbacks; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430209431 job 141887647584 at c912ff2ed41fff3cc51603004cb2dff1559eacfd)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430209431 verified native ARM64 NEON on ubuntu-24.04-arm, x86-64 SSE/AVX on ubuntu-24.04, and 0-diff consensus parity across FASTQ/PAF, FASTA/SAM, budget, and scalar/zlib fallbacks; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> caps thread count and window batching cleanly while preserving identical consensus output."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; ARM64 NEON SIMD alignment backend in spoa 4.0.8 is self-contained for upstream rvaser/spoa and lbcb-sci/racon review."
+  },
+  "upstream_contributions": [
+    "kd-racon-001"
+  ],
+  "limitations": [
+    "Timed benchmarks use upstream test fixtures and 400 kb Canidae long reads on Apple M5 Pro; multi-gigabase mammalian assembly polishing and bare-metal Linux throughput remain untested."
+  ]
+}

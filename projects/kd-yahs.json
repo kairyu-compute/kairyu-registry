@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "kd-yahs",
+  "display_name": "kd-YaHS",
+  "cli_name": "kd-yahs",
+  "codename": "SalukiHiC",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 and RAM-aware derivative of c-zhou/yahs v1.2.2 fixing macOS 32-bit 2 GiB memory-detection truncation and C99 inline linkage, adding libdeflate BAM/BED.gz I/O, --doctor, and advisory --memory-budget with 0 AGP/FASTA byte diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2021 c-zhou) preserved verbatim; THIRD_PARTY_NOTICES.md documents bundled klib, bamlite, binomlite.c, optional libdeflate, and zlib."
+  },
+  "upstream": {
+    "name": "YaHS",
+    "version": "1.2.2",
+    "repository": "https://github.com/c-zhou/yahs",
+    "commit": "9b2cc15740f03e84dffe248fab04445c994f17ab"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "9b2cc15740f03e84dffe248fab04445c994f17ab",
+    "rc_commit": "eb447ad69f50dd1895e676da554e039bcf74dbd2"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46429150112 job 141883916843 at d6543c319cb8ee3e6ae8deaf279f8c5a12fe73f6)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on 250k synthetic Hi-C pairs (2 chromosomes, 8 contigs): BAM scaffolding 0.2306->0.2266 s (1.018x, 13.73 MiB phys), BAM --memory-budget 2G 0.2305->0.2267 s (1.017x, 13.78 MiB), BGZF-BED 0.2614->0.2622 s (0.997x), all with 0 AGP and 0 FASTA byte diffs across 2 scaffolds and 6 joins."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46429150112 job 141883916521 at d6543c319cb8ee3e6ae8deaf279f8c5a12fe73f6)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429150112 verified build and 0-diff AGP/FASTA scaffolding parity across BAM, BED.gz, BGZF-BED.gz, --memory-budget 2G/auto, KD_YAHS_FORCE_ZLIB=1, and HAVE_LIBDEFLATE=0; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46429150112 job 141883917066 at d6543c319cb8ee3e6ae8deaf279f8c5a12fe73f6)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429150112 verified build and 0-diff AGP/FASTA scaffolding parity across BAM, BED.gz, BGZF-BED.gz, --memory-budget 2G/auto, KD_YAHS_FORCE_ZLIB=1, and HAVE_LIBDEFLATE=0; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> queries 64-bit macOS hw.memsize/vm_statistics64 or Linux cgroup v2/v1 limits and feeds YaHS rss_limit directly."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; 64-bit macOS RAM detection fix in asset.c and C99 div_ceil linkage fix are directly upstreamable to c-zhou/yahs."
+  },
+  "upstream_contributions": [
+    "kd-yahs-001"
+  ],
+  "limitations": [
+    "Timed benchmarks use 250k synthetic Hi-C pairs on Apple M5 Pro; multi-gigabase mammalian Hi-C contact matrices and bare-metal Linux throughput remain untested."
+  ]
+}

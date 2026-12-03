@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-compleasm-001",
+  "project": "kd-compleasm",
+  "title": "Side-by-side kd_compleasm package, kd-miniprot binding with -M<=3 Pareto --memory-budget, ThreadPoolExecutor hmmsearch, and space-safe subprocesses for compleasm v0.2.10",
+  "upstream_version": "0.2.10",
+  "upstream_commit": "a275e9f40ef595e6d2c30dabc0ad75d6490ae923",
+  "description": "Replaces recursive os.walk binary discovery with direct kd-miniprot/miniprot resolution, uses ThreadPoolExecutor for hmmsearch avoiding macOS spawn overhead (KD_COMPLEASM_FORCE_MP=1 fallback), fixes space-in-path subprocess calls and Python 3.12+ tarfile filter, and adds --doctor and --memory-budget.",
+  "problem_evidence": [
+    "Stock compleasm v0.2.10 incurs high macOS multiprocessing spawn overhead for hmmsearch, breaks on whitespace paths, lacks miniprot memory-budget control, and scans trees with os.walk."
+  ],
+  "implementation": "Implemented kd_compleasm/ side-by-side package preserving 29/29 differential parity checks with 0 byte diffs.",
+  "scientific_tests": [
+    "CI run 46431846632 passed 5/5 pytest and 29/29 0-diff parity assertions across run, analyze --retrocopy, protein, space-in-path, and miniprot handoff across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-t 4): 5.02x mock BUSCO E2E (2.46x less RAM), 1.16x real mouse CAST chr19 miniprot at 2G budget (549.7 vs 807.4 MiB) and 2.58x less RAM at 384M (-M 3 Pareto, 312.8 MiB), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "apache-2.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-bedtools",
+  "display_name": "kd-BEDTools",
+  "cli_name": "kd-bedtools",
+  "codename": "SheltieBed",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT BEDTools v2.31.1 flavor preserving all upstream C++ subcommands while linking a 9-crate Rust static library accelerating intersect, merge, subtract, coverage, and sort with advisory external-merge memory budgets.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Copyright (c) 2009-2019 Aaron Quinlan) plus vendored HTSlib (MIT/Expat + Modified BSD cram/) and 9 permissive Cargo crates (MIT, Apache-2.0, Unlicense); LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "BEDTools",
+    "version": "2.31.1",
+    "repository": "https://github.com/arq5x/bedtools2",
+    "commit": "705ccfdf2c9a77d71560c8adcece0663c2f5e18e"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "705ccfdf2c9a77d71560c8adcece0663c2f5e18e",
+    "rc_commit": "bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255381204 at bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon on 500k x 500k BED fixtures: unsorted coverage 24.07x (4.6066->0.1914 s, 194.72->22.14 MiB phys), unsorted intersect -c 19.68x (2.4225->0.1231 s), unsorted subtract 18.18x (2.6368->0.1451 s), sorted coverage 17.82x (2.5476->0.1430 s, 70.77->2.20 MiB), unsorted intersect -wa -wb 9.21x (7.4857->0.8125 s), sorted intersect -wa -wb 5.28x (5.5586->1.0522 s), sort 250k 3.66x (118.30->19.72 MiB), merge 500k 2.18x (57.34->1.70 MiB, 33.66x lower RAM); 9/9 upstream regression suites and 162/162 parity checks passed with 0 diffs."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255381204 at bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5)",
+      "validation_date": "2026-11-29",
+      "notes": "Built native linux_aarch64 binary, passed 9/9 Rust tests, upstream bedtools2 core suites, and differential parity under Rust default and SHELTIEBED_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255381204 at bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5)",
+      "validation_date": "2026-11-29",
+      "notes": "Built native linux_x86_64 binary, passed 9/9 Rust tests, upstream bedtools2 core suites, and differential parity under Rust default and SHELTIEBED_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Streaming O(1) chrom-sweep for sorted BED operations and external k-way merge sort under --memory-budget / SHELTIEBED_MEMORY_BUDGET."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; unsupported formats (BAM/CRAM/VCF/GFF) and exotic flags fall back transparently to unmodified upstream bedtools2 v2.31.1."
+  },
+  "upstream_contributions": [
+    "sheltiebed-001"
+  ],
+  "limitations": [
+    "Rust fast path targets plain and gzipped BED3-BED12 files for intersect, merge, subtract, coverage, and sort; BAM/VCF/GFF inputs and -split/-hist flags transparently run unmodified upstream C++.",
+    "All timed benchmarks are synthetic 500k-interval Apple M5 Pro runs; Linux hardware throughput remains untested."
+  ]
+}

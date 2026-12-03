@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-augustus",
+  "display_name": "kd-AUGUSTUS",
+  "cli_name": "kd-augustus",
+  "codename": "BriardGene",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Artistic License AUGUSTUS v3.6.0 flavor preserving 100% of HMM/CRF gene-model math while fixing macOS executable/config discovery, building zero-Boost/zero-MySQL OS-only binaries, and adding deterministic multi-contig parallelism (-T), .fa.gz/stdin streaming, and advisory --memory-budget.",
+  "license": {
+    "spdx": "Artistic-1.0",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream Artistic License (src/LICENSE.TXT) and Mario Stanke / AUGUSTUS contributor copyrights preserved verbatim with Artistic Sections 3 and 4 modification notices and renamed non-standard binaries (briardgene, briardgene-augustus alongside standard augustus); links only OS C/C++ runtime libraries."
+  },
+  "upstream": {
+    "name": "AUGUSTUS",
+    "version": "3.6.0",
+    "repository": "https://github.com/Gaius-Augustus/Augustus",
+    "commit": "ed9e443d3de87d17715a2edad19de4a39ad4e097"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "ed9e443d3de87d17715a2edad19de4a39ad4e097",
+    "rc_commit": "6b58291e5d9248d152b661f3e3c64c6d3d170400"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46267504919 at 6b58291e5d9248d152b661f3e3c64c6d3d170400, OS runtime only)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon on 8x80 kb = 640 kb Canidae eukaryotic fixture (--species=human) vs stock AUGUSTUS v3.6.0: plain -T 8 runs 4.99x faster (2.6884->0.5385 s, 446.61 MiB phys), .fa.gz -T 8 runs 5.09x faster (2.7052->0.5311 s, 463.69 MiB), plain -T 4 runs 2.92x (0.9201 s, 244.24 MiB), --memory-budget 2G runs 2.99x (0.8999 s, 341.97 MiB), and --memory-budget 512M clamps cleanly to 77.49 MiB (2 PIDs, 2.7576 s); 0 lines changed in HMM/CRF core and 14/14 parity checks passed with 0 diffs across 31 genes, 114 CDS exons, and 83 introns."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46267504919 at 6b58291e5d9248d152b661f3e3c64c6d3d170400)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified verbatim v3.6.0 tree, 0 HMM/CRF core diffs, OS-only dynamic linkage (zero Boost/MySQL/SQLite/GSL/lp_solve), and 14/14 zero-diff parity checks across 8 human genes, 69 CDS exons, and 61 introns; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46267504919 at 6b58291e5d9248d152b661f3e3c64c6d3d170400)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified verbatim v3.6.0 tree, 0 HMM/CRF core diffs, OS-only dynamic linkage (zero Boost/MySQL/SQLite/GSL/lp_solve), and 14/14 zero-diff parity checks across 8 human genes, 69 CDS exons, and 61 introns; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Empirically calibrated per-worker Viterbi DP model (max(300 MiB, min(max_contig_bp, maxDNAPieceSize) * 750 B + 20 MiB) + 64 MiB reserve) caps active worker processes under --memory-budget."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; macOS findLocationOfSelfBinary() fix in src/properties.cc is self-contained for upstream AUGUSTUS review."
+  },
+  "upstream_contributions": [
+    "briardgene-001"
+  ],
+  "limitations": [
+    "Parallel scaling partitions across contigs, so single-contig inputs execute on 1 core (0.96x to 1.00x stock speed).",
+    "Default portable build disables COMPGENEPRED, SQLITE, MYSQL, and ZIPINPUT to avoid Boost/MySQL/GSL/lp_solve dependencies (overridable via make flags).",
+    "All timed benchmarks use synthetic 640 kb multi-contig fixtures on Apple M5 Pro; whole-genome mammalian prediction and bare-metal Linux throughput remain untested."
+  ]
+}

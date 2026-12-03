@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "patch_id": "shibahap-001",
+  "project": "kd-whatshap",
+  "title": "Register Gray-code single-diploid DP column transition in PedigreeDPTable",
+  "upstream_version": "2.8",
+  "upstream_commit": "f07423a7ba0c7609e7d4d5c73fb5e4e240057830",
+  "description": "Replaces generic heap-allocated index decomposition in single-sample diploid PedigreeDPTable::compute_table with an incremental Gray-code state traversal, direct column data() accessors in vector2d.h, and fast bit-mask scoring.",
+  "problem_evidence": [
+    "Phase 0 cProfile and Sample telemetry on WhatsHap v2.8 showed 76.5% (3.894 s of 5.221 s) of default phase execution time spent inside C++ PedigreeDPTable::compute_table.",
+    "Standard diploid single-sample runs invoked the general pedigree tuple enumeration loop despite having only one individual and two haplotypes."
+  ],
+  "implementation": "Added a dedicated single-diploid Gray-code fast path in src/pedigreedptable.cpp alongside direct column pointer access in src/vector2d.h while keeping multi-sample pedigrees and --distrust-genotypes on the general path.",
+  "scientific_tests": [
+    "Coexistence pytest across core pedigree, phasing, genotyping, and verification suites (240 passed on macOS arm64, Linux arm64, and Linux x86-64 in CI run 46239424585).",
+    "Exact record-by-record VCF parity against stock whatshap==2.8 across 5,000 local synthetic variants and 500 CI phase + --only-snvs variants (0 differences)."
+  ],
+  "performance_tests": [
+    "Combined with shibahap-002 on Apple M5 Pro (N=3, 5 Mb 36x synthetic chr1), shibahap phase improved from 5.3637 s to 2.0855 s median wall time (2.572x speedup) with 0 switch errors."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally and on CI macos-15)",
+    "linux-arm64 (CI build and parity verified on ubuntu-24.04-arm)",
+    "linux-x86_64 (CI build and parity verified on ubuntu-24.04)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

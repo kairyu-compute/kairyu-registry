@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "project": "kd-sniffles2",
+  "display_name": "kd-Sniffles2",
+  "cli_name": "kd-sniffles2",
+  "codename": "LagottoSV",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Memory-efficient, Rust cp311-abi3 accelerated derivative of Sniffles2 v2.8.1 with 0 HTSlib linkage, 0 child fork calls, compact 48-byte lead slabs, and bidirectional SNF S2_rc4 compatibility.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream copyright preserved (Moritz Smolka, Hermann Romanek); 0.2.0rc1 bundles 57 Cargo crates verified MIT/Apache-2.0/BSD/Zlib/ISC/Unicode-3.0 under MIT License (upstream NOTICE preserved)."
+  },
+  "upstream": {
+    "name": "Sniffles2",
+    "version": "2.8.1",
+    "repository": "https://github.com/fritzsedlazeck/Sniffles",
+    "commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3"
+  },
+  "version": {
+    "release_version": "0.2.0rc1",
+    "baseline_commit": "58100421ec3eb28251356716081726d82853f0ea",
+    "rc_commit": "1c483414e0261d172903644152a329755f95bd85"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "local-rc-verified",
+      "scientific_validation": "local-rc-verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (arm64, macOS, Python 3.11.17 / 3.12.13 / 3.13.15 / 3.14.7, stock PyPI pysam 0.24.1, zero external libhts)",
+      "validation_date": "2026-11-29",
+      "notes": "Single cp311-abi3 Rust wheel (lagottosv-0.2.0rc1-cp311-abi3-macosx_11_0_arm64.whl) built from frozen tag v0.2.0rc1 (ba99913); links only libiconv.2.dylib and libSystem.B.dylib. Verified across Python 3.11-3.14 with stock PyPI pysam, 0 VCF and 32/32 4x4 SNF parity diffs vs upstream Sniffles2 v2.8.1, and 4.17x-5.64x deep CLR memory reduction. Public GIAB HG002 PacBio HiFi real-data qualification (--phase -t 4): 0 diffs across 337 chr21 SVs (2.37x faster, 4.96->2.10 s, 3,215.5->55.5 MiB phys = 57.9x less RAM) and 70 chr1 SVs (2.50x faster, 3.65->1.46 s, 3,010.5->48.8 MiB phys = 61.7x less RAM)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (linux-arm64, NEON enabled, cpu_target=generic, run 46235174646 at commit eab5d37be28300312e0532c8de895f0480513391)",
+      "validation_date": "2026-11-29",
+      "notes": "Single cp311-abi3 release wheel compiled via maturin and verified on Python 3.11, 3.12, and 3.13 with stock PyPI pysam and zero libhts linkage; passed unit/migration pytest (10 passed + 8 passed, 1 macOS-path skipped) and differential synthetic VCF + 2x2 SNF parity against pinned Sniffles2 v2.8.1. Dedicated Linux runtime/memory benchmarking remains not-tested on CI runners."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (linux-x86_64, scalar path, cpu_target=generic, run 46235174646 at commit eab5d37be28300312e0532c8de895f0480513391)",
+      "validation_date": "2026-11-29",
+      "notes": "Single cp311-abi3 release wheel compiled via maturin and verified on Python 3.11, 3.12, and 3.13 with stock PyPI pysam and zero libhts linkage; passed unit/migration pytest (10 passed + 8 passed, 1 macOS-path skipped) and differential synthetic VCF + 2x2 SNF parity against pinned Sniffles2 v2.8.1. Dedicated Linux runtime/memory benchmarking remains not-tested on CI runners."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "LPT region scheduler throttles concurrent contig/chunk admission against --memory-budget; under 4-contig C02 --memory-budget 2G on a 48 GiB Apple M5 Pro host, peak RSS stayed at 1.407 GiB while macOS peak physical footprint reached 2.257 GiB."
+  },
+  "evidence_classes": {
+    "correctness": "local-rc-verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort maintenance within available research capacity; downstream patches targeted for upstream Sniffles2 submission."
+  },
+  "upstream_contributions": [
+    "lagottosv-001",
+    "lagottosv-002",
+    "lagottosv-003",
+    "lagottosv-004",
+    "lagottosv-005",
+    "lagottosv-006"
+  ],
+  "limitations": [
+    "Performance validation is verified locally on Apple Silicon (macOS arm64) only; Linux ARM64 and Linux x86-64 CI verify builds, abi3 wheel compatibility, and synthetic scientific parity, not throughput or peak memory.",
+    "Rotational hard-drive throughput caps whole-genome wall time even after CPU and memory reductions.",
+    "Under deep 90x multi-contig CLR runs with --memory-budget 2G on 4 large chromosomes, peak RSS stayed at 1.407 GiB while macOS peak physical footprint reached 2.257 GiB.",
+    "CRAM inputs automatically route through pure-Python pysam rather than the noodles Rust BAM fast path.",
+    "Legacy .snf files use Python pickle and must be loaded only from trusted pipelines."
+  ]
+}

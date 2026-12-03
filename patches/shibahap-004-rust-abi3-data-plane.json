@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "patch_id": "shibahap-004",
+  "project": "kd-whatshap",
+  "title": "PyO3 Rust cp311-abi3 data plane for parallel BGZF/BAM streaming, allele realignment, single-diploid DP, and zero-copy BAM haplotagging",
+  "upstream_version": "2.8",
+  "upstream_commit": "f07423a7ba0c7609e7d4d5c73fb5e4e240057830",
+  "description": "Self-contained shibahap-core PyO3 cp311-abi3 Rust extension (shibahap._rust_core) implementing parallel libdeflater BGZF/BAM block streaming (bam_io.rs), windowed FASTA allele realignment with ARM64 NEON and portable scalar paths (realign.rs), Gray-code single-diploid DP (dp.rs), and single-pass zero-copy BAM tag splicing (haplotag.rs) across 26 permissive Cargo crates with 0 libhts linkage and SHIBAHAP_FORCE_PYTHON=1 Cython/Python fallback.",
+  "problem_evidence": [
+    "After Phase 1 C++/Cython optimizations (0.1.0rc1), phasing and haplotagging still spent most runtime in Python per-read alignment loops, pysam alignment object allocation, and zlib BGZF encoding and decoding.",
+    "Moving BAM block I/O, allele realignment, single-diploid DP, and raw BAM tag splicing into a PyO3 cp311-abi3 Rust extension eliminates Python per-read object churn and libhts linkage while keeping automatic Cython/Python fallback for CRAM, pedigree, unsorted, and SHIBAHAP_FORCE_PYTHON=1 runs."
+  ],
+  "implementation": "Added crates/shibahap-core (bam_io.rs, realign.rs, dp.rs, haplotag.rs, lib.rs) using pyo3 0.30 (abi3-py311), rayon 1.12, libdeflater 1.26, and memchr 2.7 (26 external permissive Cargo crates, 0 libhts linkage), compiled into shibahap/_rust_core.abi3.so alongside the 6 Cython extensions with automatic fallback and SHIBAHAP_FORCE_PYTHON=1 override.",
+  "scientific_tests": [
+    "3-platform GitHub Actions CI run 46249942807 (commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a) on macos-15, ubuntu-24.04-arm, and ubuntu-24.04 passed 21/21 Rust unit tests, Python 3.11-3.13 wheel builds and imports, 242/242 coexistence pytest cases alongside whatshap==2.8 and pulp>=2,<4, and 0 diffs on 500 phase VCF, 500 --only-snvs VCF, and 800 haplotag BAM records under both Rust default and SHIBAHAP_FORCE_PYTHON=1.",
+    "Local Apple M5 Pro qualification passed 21/21 Rust tests with and without --features disable-neon, 0 diffs across 5 Mb (5,000 VCF, 12,000 BAM), 32 Mb 4-contig (32,000 VCF, 51,200 BAM), --output-haplotag-list (12,000 rows), pre-tagged BAM re-tagging (@PG ID:shibahap.1), CRAM fallback (phase, CRAM->CRAM, CRAM->BAM), valid 28-byte BGZF EOF + pysam.index(), and downstream LagottoSV 0.2.0rc1 --phase handoff (4/4 SVs detected, PS=21572, 0/4 SV VCF diffs vs stock WhatsHap v2.8)."
+  ],
+  "performance_tests": [
+    "Apple M5 Pro N=3 exclusive Latin-square benchmarks on 5 Mb 36x chr1: phase 5.4213->0.7517 s (7.212x vs stock, 2.652x vs 0.1.0rc1, 95.00 vs 148.14 MiB phys), phase --only-snvs 4.8156->0.6998 s (6.881x vs stock), haplotag -t 1 4.4046->0.9355 s (4.708x, 49.56 MiB phys), haplotag -t 4 2.2685->0.4224 s (5.371x vs stock -t 4, 10.428x vs stock -t 1, 72.33 MiB phys), haplotag -t 8 1.6897->0.3414 s (4.949x vs stock -t 8, 12.902x vs stock -t 1, 96.31 MiB phys).",
+    "Apple M5 Pro N=3 exclusive Latin-square benchmarks on 32 Mb 4-contig 24x (208.03 MiB BAM): phase 29.2644->3.0444 s (9.613x vs stock, 3.063x vs 0.1.0rc1, 144.61 vs 206.06 MiB phys), haplotag -t 4 8.7971->1.3536 s (6.499x vs stock, 3.672x vs 0.1.0rc1, 104.94 MiB phys), haplotag -t 8 6.2676->1.0408 s (6.022x vs stock, 2.757x vs 0.1.0rc1, 130.41 MiB phys, 16.0% smaller output BAM)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally with NEON and scalar fallback, and on CI macos-15)",
+    "linux-arm64 (CI build, NEON, and parity verified on ubuntu-24.04-arm; performance not-tested)",
+    "linux-x86_64 (CI build, scalar path, and parity verified on ubuntu-24.04; performance not-tested)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

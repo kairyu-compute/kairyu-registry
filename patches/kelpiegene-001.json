@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kelpiegene-001",
+  "project": "kd-braker4",
+  "title": "macOS/ARM64 POSIX script portability, RAM/scratch-bounded Snakemake profiles, Kairyu PATH shims, and external GeneMark preflight for BRAKER4",
+  "upstream_version": "0.8.1-beta",
+  "upstream_commit": "04eeedbdabe3148504f02dfe1fc8bd97ae6286f5",
+  "description": "MIT patch series and zero-dependency Python CLI for Gaius-Augustus/BRAKER4 fixing all 16 macOS test failures (BSD stat/realpath/wc/Bash 3.2/ps fallback, portable perl -pi/-ne replacing GNU sed -i/grep -oP, readlink -f, flock guard, osx-arm64 pixi target), adding --memory-budget Snakemake profile generation and Kairyu Bio PATH shims, and keeping restricted GeneMark strictly external.",
+  "problem_evidence": [
+    "Stock BRAKER4 failed 16/424 pytest tests on macOS arm64 due to GNU stat/realpath/sed/grep/flock and /proc assumptions, defaulted to 48 cores / 120,000 MB rules with /dev/shm usage, and lacked an explicit license-safe preflight check for external GeneMark."
+  ],
+  "implementation": "Added kelpiegene/ package, bin/kelpiegene, pyproject.toml, tests/test_kelpiegene_cli.py, and patched scripts/tmp_dir.sh, scripts/run_varus_wrapper.sh, scripts/spaln_dispatcher.py, Snakefile, pixi.toml, and 32 rule files.",
+  "scientific_tests": [
+    "CI run 46268657584 passed all 379 upstream BRAKER4 tests (0 failed, 45 skipped), 7/7 KelpieGene CLI/cgroup/shim/GeneMark-gate tests, and real Snakemake 8 EP (37 rules) and ES (33 rules) DAG dry-runs across macos-15, ubuntu-24.04-arm, and ubuntu-24.04."
+  ],
+  "performance_tests": [
+    "Snakemake DAG dry-run builds bounded EP plan (4G -> 4 cores / 4096 MiB) in 2.62 s and ES plan (512M -> 2 cores / 512 MiB) in 0.58 s; live whole-genome runtime benchmarking awaits a host with separately licensed external GeneMark."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (CI + local DAG verified)",
+    "linux-arm64 (CI + DAG verified)",
+    "linux-x86_64 (CI + DAG verified)"
+  ],
+  "license_review": "mit-verified-genemark-external",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

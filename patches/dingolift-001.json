@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "dingolift-001",
+  "project": "kd-liftoff",
+  "title": "Zero-dependency PyO3 Rust cp311-abi3 FeatureStore, CIGAR liftover, native exon polishing, --reuse-alignment, and --memory-budget",
+  "upstream_version": "1.6.3",
+  "upstream_commit": "35a4e5536414c4ac3b49873f427388d54bc24fd7",
+  "description": "GPL-3.0-only Liftoff 1.6.3 derivative replacing gffutils SQLite, parasail, biopython, pyfaidx, pysam, networkx, and interlap with a 29-crate PyO3 cp311-abi3 Rust core while keeping DINGOLIFT_FORCE_PYTHON=1 and -db SQLite compatibility.",
+  "problem_evidence": [
+    "Stock Liftoff spends major time and RAM building gffutils SQLite databases, running Python interval/DAG loops, and re-aligning genes on every iterative strain-annotation run."
+  ],
+  "implementation": "Implemented crates/dingolift-core (gff_store.rs, lift_core.rs) with mmap FASTA, native SAM/PAF CIGAR projection, Dijkstra chaining DAG, rayon ORF checking, and semi-global affine-gap exon polishing.",
+  "scientific_tests": [
+    "CI run 46258099992 passed 7/7 Rust tests, 10/10 coexistence pytest cases alongside liftoff==1.6.3, and 0-diff exon/intron/CDS/ORF/protein parity across 7 modes on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-p 4): 7.12x cold / 11.59x --reuse-alignment on 150-gene -copies (-81.9% RAM), 4.29x cold / 9.37x --reuse-alignment on 3,000-gene -copies (-44.8% to -79.9% RAM), and 12.25x in-process GFF store build."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "gpl-3.0-only-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

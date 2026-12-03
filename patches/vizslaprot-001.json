@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "vizslaprot-001",
+  "project": "kd-miniprot",
+  "title": "Upstream aux.km_tmp leak fix, lazy x-drop DP sequence prep, parallel indexing, libdeflate I/O, and sensitivity-aware --memory-budget",
+  "upstream_version": "0.18",
+  "upstream_commit": "671db243f964a68bd724af11cd9964d840f29c43",
+  "description": "Upstreamable C patch series for miniprot v0.18 fixing an index aux.km_tmp leak, lazily preparing 512-nt x-drop DP spans, parallelizing bucket index builds, adding libdeflate BGZF/gzip streaming, and exposing sensitivity-aware --memory-budget.",
+  "problem_evidence": [
+    "Profiling showed x-drop extension pre-converted 10,000 nt (15.9% CPU) before terminating at 50-150 nt, aux.km_tmp leaked/copied 80 MB on 20 Mb genomes, and -b failed to reduce RAM while -M reduced RAM with measurable sensitivity cliffs past -M 3."
+  ],
+  "implementation": "Patched Makefile, nasw-sse.c, index.c, ntseq.c, sketch.c, map.c, chain.c, ksort.h, kseq.h, and added vizslaprot_io.c with VIZSLAPROT_FORCE_ZLIB=1 fallback.",
+  "scientific_tests": [
+    "CI run 46257435501 verified 0 byte diffs vs stock miniprot v0.18 across PAF, GFF3, GTF, and binary .mpi indexes on all 3 platforms with and without libdeflate."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 1.41x faster and -20.4% RAM on 20 Mb BGZF .mpi indexing (bit-identical .mpi), 1.29x to 1.35x faster mapping, and -68% RAM via --memory-budget -M 3 with 0 exon F1 loss."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

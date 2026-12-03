@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-fastp-001",
+  "project": "kd-fastp",
+  "title": "Portable NEON/SSE2 + libdeflate backend, exact 8-mer adapter seed index, --doctor, and --memory-budget for fastp v1.4.0",
+  "upstream_version": "1.4.0",
+  "upstream_commit": "ee125a52fddae9d8189e13cd8a33ad04988a1351",
+  "description": "Replaces mandatory isa-l and highway build barriers with portable NEON/SSE2 SIMD and libdeflate/zlib I/O (KD_FASTP_FORCE_ZLIB=1 fallback), accelerates exact SE adapter search via an 8-mer seed index, and adds --memory-budget and --doctor.",
+  "problem_evidence": [
+    "Stock fastp v1.4.0 requires isa-l/highway on Apple Silicon and scans SE reads slowly when searching adapter tables without seed indexing."
+  ],
+  "implementation": "Added portable SIMD/libdeflate I/O, exact 8-mer adapter seed filter, and advisory --memory-budget queue/thread capping with 0 FASTQ/JSON diffs.",
+  "scientific_tests": [
+    "CI run 46429796023 passed 15/15 0-diff FASTQ/JSON checks across SE, PE, merge, BGZF, multi-member gzip, and --memory-budget on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-w 4): SE gzip 22.80x (11.62->0.51 s), SE BGZF 21.87x, PE 100k 1.30x (-5.55% RAM), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

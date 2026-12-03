@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-ragtag",
+  "display_name": "kd-RagTag",
+  "cli_name": "kd-ragtag",
+  "codename": "SetterScaf",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed side-by-side derivative of malonge/RagTag v2.1.1 with PyO3 Rust abi3-py311 PAF/planesweep acceleration (0 libhts), in-process dispatch, native kd-minimap2/kd-mummer4 binding, --doctor, and --memory-budget delivering 1.42x to 2.15x speedups with 0 AGP/FASTA byte diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2021 Michael Alonge) and embedded MIT notices (Assemblytics_uniq_anchor.py, minimap2 paftools delta2paf) preserved verbatim; kd_ragtag/_rust_core.abi3.so links only OS libiconv and libSystem with 0 libhts."
+  },
+  "upstream": {
+    "name": "RagTag",
+    "version": "2.1.1",
+    "repository": "https://github.com/malonge/RagTag",
+    "commit": "179158843b010fbb677ed03528efa44f79f88f5e"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "179158843b010fbb677ed03528efa44f79f88f5e",
+    "rc_commit": "023b04051181749ae2f41e58fcb271f65b6ee57d"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 9dc9e58d3f3216c3bfae289d27661d4977e3beb0, 0 libhts) and GitHub Actions macos-15 (prior 3-platform CI run 46432272240 job 141894882190 at v0.1.0rc1 266231a37ed72ba883f5b574acb36201289270f1)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock RagTag v2.1.1: synthetic 2 Mb scaffold 2.15x and 25k-row PAF hotspot 1.65x. Full Ensembl 113 mouse chr19 qualification (61.42 Mb GRCm39 reference, 0 AGP/FASTA/conf/stats byte diffs across matched minimap2, KD_RAGTAG_FORCE_PYTHON=1, and kd-minimap2 --memory-budget 1G): full 61.17 Mb CAST/EiJ (86 natural N>=5kb contigs, 77/86 placed = 59.70 Mb) 1.069x faster (2.19->2.04 s, 662.5->654.8 MiB; 2.10 s with kd-minimap2 1G); full 58.69 Mb DBA/2J (130 contigs, 118/130 placed = 56.63 Mb) 1.052x faster (2.09->1.99 s, 1.92 s = 1.089x with kd-minimap2 1G); full-chr19 correct 1.049x (2.17->2.06 s) and patch 1.065x (29.87->28.04 s, 1,305.7->1,474.1 MiB phys), 0 diffs. v0.1.0rc2 fixes CLI invalid --memory-budget clean exit 2 (5 passed incl. Rust/Python parity, 0 libhts)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46432272240 job 141894882082 at 266231a37ed72ba883f5b574acb36201289270f1)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432272240 verified cp311-abi3 wheel builds, 4/4 Cargo tests, 8/8 pytest, and 0 byte diffs across scaffold, correct, patch, and merge under Rust default and KD_RAGTAG_FORCE_PYTHON=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432272240 job 141894881594 at 266231a37ed72ba883f5b574acb36201289270f1)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432272240 verified cp311-abi3 wheel builds, 4/4 Cargo tests, 8/8 pytest, and 0 byte diffs across scaffold, correct, patch, and merge under Rust default and KD_RAGTAG_FORCE_PYTHON=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> forwards safe --memory-budget and thread caps to kd-minimap2/kd-mummer4 and limits intermediate working memory."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; Aligner.params_are_valid() long-flag bug fix and in-process subcommand dispatch are directly upstreamable to malonge/RagTag."
+  },
+  "upstream_contributions": [
+    "kd-ragtag-001"
+  ],
+  "limitations": [
+    "On full 61 Mb mouse chromosomes (CAST/EiJ and DBA/2J chr19), minimap2 alignment consumes >90% of wall time (yielding 1.04x-1.09x end-to-end speedups vs 1.42x-2.15x on smaller fixtures), and in-process patch holds +12.9% higher peak physical RAM (1,474.1 vs 1,305.7 MiB) from keeping Python objects resident across align-and-patch.",
+    "Multi-gigabase whole-genome mammalian scaffolding and bare-metal Linux throughput remain untested."
+  ]
+}

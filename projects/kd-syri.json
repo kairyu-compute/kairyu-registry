@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-syri",
+  "display_name": "kd-SyRI",
+  "cli_name": "kd-syri",
+  "codename": "AiredaleSyn",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed side-by-side derivative of schneebergerlab/syri v1.8.2 fixing Python 3.11-3.13/NumPy 2.x/Pandas 3.x CoW builds and the fatal macOS spawn Pool global chrsnps crash, adding in-process single-core fast paths (up to 3.35x faster, -51.1% RAM), --doctor, and --memory-budget with 0 diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2019 Manish Goel) preserved verbatim and bundled with THIRD_PARTY_NOTICES.md in all cp311/cp312/cp313 wheels and sdist; 6 Cython extensions link only OS libc++ and libSystem."
+  },
+  "upstream": {
+    "name": "SyRI",
+    "version": "1.8.2",
+    "repository": "https://github.com/schneebergerlab/syri",
+    "commit": "acf72ccf47beffaaeade849fd258827ef24bedf4"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "acf72ccf47beffaaeade849fd258827ef24bedf4",
+    "rc_commit": "bd0c6b0d46c50730ca8add90098308e056d7893d"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46432842691 job 141896890275 at bd0c6b0d46c50730ca8add90098308e056d7893d)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon vs stock SyRI 1.8.2: Arabidopsis TAIR10/Ler chr4 PAF 1.110x / BAM 1.130x; diverged 2-chr fixture 3.347x (-51.1% RAM). Real Ensembl 113 mouse chr19 (61.42 Mb GRCm39 vs 61.17 Mb CAST/EiJ & 58.69 Mb DBA/2J, 0 byte diffs in syri.out/vcf/summary across default & --memory-budget 1G): CAST PAF 1.066x (7.71->7.23 s, 999.0 MiB, 321,594 SNPs, 22 SYN, 12 INV); DBA BAM 1.074x and -15.33% RAM (6.73->6.26 s, 986.1->834.9 MiB, 261,836 SNPs); DBA MUMmer4 coords+delta (-F T -d) completes in 37.94 s (2,336.6 MiB; 2,028.6 MiB at 1G = -13.2% RAM, 168,842 SNPs, 1,362 SYN) where stock SyRI 1.8.2 crashes on macOS Python 3.12 spawn with KeyError: 'chr19'."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46432842691 job 141896890830 at bd0c6b0d46c50730ca8add90098308e056d7893d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432842691 verified Python 3.11-3.13 + NumPy 2.x + Pandas 3.x Cython builds and 9/9 0-diff parity checks across TAIR10 chr4 PAF/BAM, diverged 2-chr fixture, --nc 2 spawn fix, and --aligner integration; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432842691 job 141896890781 at bd0c6b0d46c50730ca8add90098308e056d7893d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432842691 verified Python 3.11-3.13 + NumPy 2.x + Pandas 3.x Cython builds and 9/9 0-diff parity checks across TAIR10 chr4 PAF/BAM, diverged 2-chr fixture, --nc 2 spawn fix, and --aligner integration; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> caps --nc multiprocessing workers (avoiding duplicate spawned Python/pandas memory) and forwards budgets to optional --aligner (kd-minimap2 or kd-mummer4)."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; macOS spawn Pool chrsnps fix, Pandas 3.x/NumPy 2.x Cython fixes, and in-process --nc 1 fast paths are directly upstreamable to schneebergerlab/syri."
+  },
+  "upstream_contributions": [
+    "kd-syri-001"
+  ],
+  "limitations": [
+    "Real mammalian verification covers full 61 Mb mouse chr19 (GRCm39 vs CAST/EiJ & DBA/2J) plus Arabidopsis chr4 on Apple M5 Pro; Ensembl numeric headers (>19) must be renamed (>chr19), and single-chromosome Python/Pandas/igraph working tables hold 835-1,000 MiB (PAF/BAM) or 2.03-2.34 GiB (MUMmer4 delta) even under --memory-budget 1G.",
+    "Multi-gigabase whole-genome mammalian SyRI runs and bare-metal Linux throughput remain untested."
+  ]
+}

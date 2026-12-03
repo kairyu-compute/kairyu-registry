@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-samtools",
+  "display_name": "kd-SAMtools",
+  "cli_name": "kd-samtools",
+  "codename": "CollieBAM",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT/Expat SAMtools 1.25 + HTSlib 1.25 flavor enforcing libdeflate linkage and ARM64 htscodecs NEON, adding advisory --memory-budget to sort and an 11-crate Rust zero-copy BAM scanner for flagstat, view -c, and idxstats.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT/Expat copyright preserved (Genome Research Ltd. and SAMtools/HTSlib contributors); bundles 11 permissive Cargo crates (MIT, Apache-2.0) and links MIT libdeflate; LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "SAMtools",
+    "version": "1.25",
+    "repository": "https://github.com/samtools/samtools",
+    "commit": "7162950d0988480faeddeb49f03520737e13a9c4"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "7162950d0988480faeddeb49f03520737e13a9c4",
+    "rc_commit": "f20dc7dde18b02269ea80643df08d060585acca6"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255620239 at f20dc7dde18b02269ea80643df08d060585acca6)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic: sort 2.72x vs zlib stock, flagstat 1.38x, 116/116 checks 0 diffs. Public GIAB HG002 real-data qualification (588 MiB chr21 HiFi BAM, 0 diffs): flagstat -@4 1.16x vs zlib / 1.12x vs libdeflate (0.484 s), view -c 1.14x / 1.10x (0.488 s), sort -@4 --memory-budget 512M cuts peak phys RAM 3.86x (1,341.5->347.2 MiB, saving 994 MiB) and runs 1.77x faster than zlib stock (6.25 vs 11.04 s; 0.68x vs libdeflate stock due to spill)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255620239 at f20dc7dde18b02269ea80643df08d060585acca6)",
+      "validation_date": "2026-11-29",
+      "notes": "Built with mandatory libdeflate and htscodecs NEON, passed 5/5 Rust tests and 116/116 parity checks under default and COLLIEBAM_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255620239 at f20dc7dde18b02269ea80643df08d060585acca6)",
+      "validation_date": "2026-11-29",
+      "notes": "Built with mandatory libdeflate, passed 5/5 Rust tests and 116/116 parity checks under default and COLLIEBAM_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "colliebam sort --memory-budget <SIZE> derives a safe per-thread -m value accounting for fixed BGZF buffers and 1.45x to 1.80x uncompressed alignment overhead."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; serves as Consumer #4 validating parallel libdeflater BGZF/BAM zero-copy scanning."
+  },
+  "upstream_contributions": [
+    "colliebam-001"
+  ],
+  "limitations": [
+    "Parallel Rust flagstat and view -c hold active BGZF block buffers (~11 to 14 MiB phys vs ~3 MiB in stock samtools) to achieve 1.20x to 1.38x speedups.",
+    "CRAM, SAM, stdin, and region-query invocations automatically route through unmodified upstream samtools 1.25 + libdeflate.",
+    "Real GIAB HG002 qualification verified 588 MiB chr21 HiFi BAM flagstat, view -c, and 512M budgeted sort (which spills to disk and trades throughput vs unbudgeted 1.34 GiB libdeflate sort); multi-gigabyte WGS sort and Linux hardware benchmarks remain untested."
+  ]
+}

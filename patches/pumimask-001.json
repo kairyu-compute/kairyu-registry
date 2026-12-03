@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "pumimask-001",
+  "project": "kd-repeatmasker",
+  "title": "Zero-configure RMBlast 3.x engine discovery, -famdb_dir guard, -nolow TRF bypass, and advisory --memory-budget for RepeatMasker v4.2.6",
+  "upstream_version": "4.2.6",
+  "upstream_commit": "74d2b41c9f2378773e7d42c7f7aac88f7f8df840",
+  "description": "Minimal 2-file upstream patch (+6/-1 lines) plus pure-Perl pumimask CLI for Dfam-consortium/RepeatMasker v4.2.6 adding automatic RMBlast 3.x/2.x discovery (--doctor), -famdb_dir empty guard for custom -lib runs, -nolow startup TRF bypass, PUMIMASK_RMBLAST_THREADS support, and advisory --memory-budget planning.",
+  "problem_evidence": [
+    "Stock RepeatMasker v4.2.6 requires interactive ./configure, fails custom -lib runs when /usr/local/FamDB-Dfam-4.0 is absent, checks TRF_PRGM even when -nolow is passed, and exposes no memory-budget admission."
+  ],
+  "implementation": "Patched NCBIBlastSearchEngine.pm (+5/-0) and RepeatMasker (+1/-1), added pure-Perl pumimask CLI, Makefile, and tests/ci_pumimask_test.py under OSL-2.1.",
+  "scientific_tests": [
+    "CI run 46267033983 passed 6/6 perl -c checks, --doctor, 8G/16G/32G budget plans, and 12/12 planted-repeat zero-diff parity across macos-15, ubuntu-24.04-arm, and ubuntu-24.04; local 1 Mb fixture matched 200/200 repeats (99.9393% bp F1) with exact SHA-256 parity."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (1 Mb repeat_query_1mb.fa): exact SHA-256 parity vs stock RepeatMasker (1.1366 s at 16G / 1.1396 s at 8G vs 1.0044 s stock, reflecting ~130 ms wrapper startup on 1 Mb while pairing with Kairyu patched RMBlast 3.1.0 for 4.22x lower N-gap DB RAM at scale)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "osl-2.1-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-spades",
+  "display_name": "kd-SPAdes",
+  "cli_name": "kd-spades",
+  "codename": "ShikokuAsm",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "GPL-2.0-only Apple Silicon ARM64 and RAM-aware derivative of ablab/spades v4.3.0 fixing silent OpenMP drop on macOS Apple Clang (enabling multi-threaded assembly), modular spades-core Release packaging, --doctor, and --memory-budget (-m GB + safe -t) with 0 contig/scaffold diffs.",
+  "license": {
+    "spdx": "GPL-2.0-only",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream GPL-2.0 license (LICENSE and GPLv2.txt; SPAdes team, Saint Petersburg State University, Saint Petersburg Academic University) preserved verbatim in repo and dist/share/spades/; THIRD_PARTY_NOTICES.md covers bundled libraries and libomp (Apache-2.0 WITH LLVM-exception)."
+  },
+  "upstream": {
+    "name": "SPAdes",
+    "version": "4.3.0",
+    "repository": "https://github.com/ablab/spades",
+    "commit": "a7f6e55b69f6b8eb87dfd7b014e22fc324a8a01b"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "a7f6e55b69f6b8eb87dfd7b014e22fc324a8a01b",
+    "rc_commit": "bb6f1b6994f90b5dab0f97c85de987806e24cab5"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46433926616 job 141900734144 at bb6f1b6994f90b5dab0f97c85de987806e24cab5)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on 100 kb prokaryotic paired reads (12,000 125-bp pairs, --only-assembler -k 21,33,55): --test -t 4 1.7479 s (111.22 MiB phys, 1,000 bp contig), prok_100kb -t 1 2.0287 s (65.74 MiB, 1 contig 99,992 bp, 0 contig/scaffold diffs vs unmodified stock SPAdes v4.3.0), and prok_100kb -t 4 with restored macOS OpenMP 1.2846 s (141.99 MiB, 1.579x multi-threaded speedup over -t 1 where stock Apple Clang silently runs single-threaded)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46433926616 job 141900733970 at bb6f1b6994f90b5dab0f97c85de987806e24cab5)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46433926616 verified modular -DSPADES_ENABLE_PROJECTS=spades Release builds (macos-15 2m5s, ubuntu-24.04-arm 8m54s, ubuntu-24.04 8m26s), --test, and 0 contig/scaffold diffs vs stock SPAdes v4.3.0; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46433926616 job 141900733633 at bb6f1b6994f90b5dab0f97c85de987806e24cab5)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46433926616 verified modular -DSPADES_ENABLE_PROJECTS=spades Release builds (macos-15 2m5s, ubuntu-24.04-arm 8m54s, ubuntu-24.04 8m26s), --test, and 0 contig/scaffold diffs vs stock SPAdes v4.3.0; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> detects host/cgroup available RAM and maps cleanly onto SPAdes -m <GB> ceiling and safe -t threads."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance strictly under GPL-2.0; macOS Apple Clang OpenMP CMake fix in deps.cmake/flags.cmake is directly upstreamable to ablab/spades."
+  },
+  "upstream_contributions": [
+    "kd-spades-001"
+  ],
+  "limitations": [
+    "Retains upstream GPL-2.0 copyleft license; cannot be relicensed permissively.",
+    "Modular dist build targets core spades (-DSPADES_ENABLE_PROJECTS=spades) to keep builds fast and compact; specialized sub-assemblers (e.g. coronaSPAdes) can be enabled at compile time.",
+    "Timed benchmarks use 100 kb bacterial paired reads on Apple M5 Pro; multi-megabase isolate/hybrid assemblies and bare-metal Linux throughput remain untested."
+  ]
+}

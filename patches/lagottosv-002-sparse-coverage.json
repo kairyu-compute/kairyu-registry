@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "patch_id": "lagottosv-002",
+  "project": "kd-sniffles2",
+  "title": "Sparse interval coverage engine, streaming FASTA N-masking, and compact haplotype intervals",
+  "upstream_version": "2.8.1",
+  "upstream_commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3",
+  "description": "Replace chromosome-wide dense uint16 coverage arrays and per-100bp haplotype dictionaries with sorted int32 interval arrays, 4 MiB streaming FASTA N-run scanning, and tiled 100 kb SNF overflow accounting.",
+  "problem_evidence": [
+    "Dense 1 bp uint16 arrays allocated hundreds of MiB per contig and multi-GiB footprints across multi-contig genomes even on sparse or regional BAM inputs."
+  ],
+  "implementation": "Standalone coverage_engine.py module preserving exact uint16 modulo wraparound, negative-offset wraparound semantics, uppercase N masking, and automatic dense fallback on contigs exceeding INT32_MAX.",
+  "scientific_tests": [
+    "15 dedicated coverage edge-case unit tests covering zero-length regions, >70,000x wraparound, negative wraparound, and N-masking.",
+    "Exact VCF and 3x3 SNF parity against Sniffles2 v2.8.1."
+  ],
+  "performance_tests": [
+    "Verified multi-fold physical footprint reductions on macOS ARM64 across single-contig and whole-genome workloads."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally)",
+    "linux-arm64 (portable, untested)",
+    "linux-x86_64 (portable, untested)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

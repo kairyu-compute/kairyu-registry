@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-yahs-001",
+  "project": "kd-yahs",
+  "title": "64-bit macOS/cgroup RAM detection fix, libdeflate BAM/BED.gz I/O, C99 div_ceil linkage fix, --doctor, and --memory-budget for YaHS v1.2.2",
+  "upstream_version": "1.2.2",
+  "upstream_commit": "9b2cc15740f03e84dffe248fab04445c994f17ab",
+  "description": "Fixes macOS 32-bit HW_USERMEM/HW_PHYSMEM 2 GiB truncation via 64-bit hw.memsize + vm_statistics64, fixes C99 div_ceil linkage, adds libdeflate BGZF BAM and BED/PA5 I/O with zlib fallback, and wires --memory-budget into rss_limit.",
+  "problem_evidence": [
+    "Stock YaHS v1.2.2 truncates detected RAM to 2 GiB on macOS via 32-bit sysctl constants and uses single-backend zlib decompression."
+  ],
+  "implementation": "Patched asset.c, bamlite.{h,c}, and added kd_budget.{h,c} and kd_gzio.{h,c} with zero-diff AGP/FASTA parity.",
+  "scientific_tests": [
+    "CI run 46429150112 verified 0 AGP/FASTA byte diffs across BAM, BED.gz, BGZF-BED.gz, --memory-budget, and zlib fallbacks across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (250k Hi-C pairs): BAM 1.018x (0.2306->0.2266 s, 13.73 MiB phys), BAM 2G budget 1.017x, 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

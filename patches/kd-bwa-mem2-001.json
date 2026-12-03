@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-bwa-mem2-001",
+  "project": "kd-bwa-mem2",
+  "title": "Native ARM64 NEON port via header-only SIMDe, macOS safestringlib C11 fix, preserved 5-ISA x86-64 build, --doctor, and --memory-budget for bwa-mem2 v2.3",
+  "upstream_version": "2.3",
+  "upstream_commit": "7aa5ff6c3330490e5629ab9b7327683d2dce02d6",
+  "description": "Ports x86-only bwa-mem2 v2.3 cleanly to macOS and Linux ARM64 via header-only MIT SIMDe + cntvct_el0 while keeping all 5 x86-64 ISAs intact, fixes safestringlib macOS memset_s/ld portability, and adds --memory-budget and --doctor.",
+  "problem_evidence": [
+    "Stock bwa-mem2 v2.3 fails to compile on macOS and Linux ARM64 due to x86 SSE/AVX intrinsics, rdtsc timers, and safestringlib C11 memset_s conflicts."
+  ],
+  "implementation": "Vendored pinned intel/safestringlib with macOS guard, added SIMDe ARM64 build rules preserving x86-64 multi-ISA dispatch, and implemented --memory-budget with index RAM estimation.",
+  "scientific_tests": [
+    "CI run 46432666989 passed 11/11 checks on macos-15 & ubuntu-24.04-arm (0 SAM diffs vs bwa 0.7.19) and 14/14 checks on ubuntu-24.04 including literal 0 SAM diffs vs unmodified stock bwa-mem2 v2.3."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 1.601x faster indexing vs bwa 0.7.19 (4.64->2.90 s), and --memory-budget 256M cuts peak RAM 64.0% (371.8->133.8 MiB), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

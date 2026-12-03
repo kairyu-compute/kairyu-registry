@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kaiindex-002",
+  "project": "kd-pyfaidx",
+  "title": "Host and Linux cgroup RAM-aware policy, O(1) streaming BED CLI, and chunked iter_fetch_many()",
+  "upstream_version": "0.9.3",
+  "upstream_commit": "aa63515a2f32e66b91e86e234cf1f89f5c29f9b4",
+  "description": "Added automatic host/cgroup memory detection (memory.rs), conservative low-RAM cache/chunk/thread tiers, true streaming BED extraction in cli_extract(), and chunked iter_fetch_many() generator API in KaiIndex 0.1.0rc2.",
+  "problem_evidence": [
+    "0.1.0rc1 defaulted to a 64 MiB BGZF cache, 4,096-region CLI batching, and full-list fetch_many() materialization, raising peak RAM above stock pyfaidx on small and memory-constrained workloads."
+  ],
+  "implementation": "Added crates/kaiindex-core/src/memory.rs (sysctl/vm_statistics64 on macOS, cgroup v2/v1 + /proc/meminfo on Linux), 256-512 streaming BED chunks, and Fasta.iter_fetch_many() without adding any new crates.",
+  "scientific_tests": [
+    "CI run 46260666788 passed 19/19 Rust tests, 252 coexistence pytest cases, and 0-diff parity across all 3 platforms under default and KAIINDEX_MEMORY_BUDGET=8M."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: plain 20k BED CLI dropped to 13.53 MiB phys (below stock 13.64 MiB) at 7.65x speedup (8.15x at 13.63 MiB under 8M budget); BGZF .fai+.gzi build dropped to 15.69 MiB (below stock 19.63 MiB); iter_fetch_many cut RAM 55% vs 0.1.0rc1 batch."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "bsd-3-clause-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "lagottosv-005",
+  "project": "kd-sniffles2",
+  "title": "Optional Cython/C single-pass BAM prefilter, lead extraction, consensus, and ARM64 NEON kernels",
+  "upstream_version": "2.8.1",
+  "upstream_commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3",
+  "description": "Optional native extensions (_prefilter, _lead_extract, _consensus) with ARM64 NEON intrinsics, portable scalar C fallbacks (#if SNF_HAVE_NEON), single-HTSlib dladdr ABI guard, and automatic pure-Python fallback.",
+  "problem_evidence": [
+    "Repeated Python CIGAR scans and AlignmentSegment allocations accounted for the majority of CPU time on standard HiFi runs and high-discard BAMs."
+  ],
+  "implementation": "Self-contained lagottosv._native Cython/C extensions gated by runtime ABI check and LAGOTTOSV_FORCE_PYTHON=1; requires external-HTSlib pysam linkage for native path.",
+  "scientific_tests": [
+    "58,399 C ASan/UBSan redzone checks in both NEON and scalar modes, full Python+Cython ASan/UBSan suite, and 3-way adversarial read parity."
+  ],
+  "performance_tests": [
+    "Order-of-magnitude reduction in CIGAR scanning and lead extraction CPU time on Apple Silicon M5 Pro."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally)",
+    "linux-arm64 (scalar/NEON build untested)",
+    "linux-x86_64 (scalar fallback untested)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

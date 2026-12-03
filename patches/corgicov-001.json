@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "corgicov-001",
+  "project": "kd-mosdepth",
+  "title": "Zero-libhts parallel libdeflater BGZF/BAM streaming and bounded tiled coverage engine",
+  "upstream_version": "0.3.15",
+  "upstream_commit": "aa285a8d103de4982cbb2ffcef249c2b97ed09ca",
+  "description": "Pure-Rust coverage engine replacing Nim + hts-nim dense 4*chrom_len int32 arrays with parallel libdeflater BGZF/BAM minimal-field decoding, bounded tiled sweep (--memory-budget), and mosdepth-compatible BED/summary/distribution/CSI outputs.",
+  "problem_evidence": [
+    "Upstream mosdepth allocates a dense 4*chrom_len int32 array per chromosome (~1 GiB on human chr1) and ships no native macOS arm64 release binary."
+  ],
+  "implementation": "Implemented crates/corgicov across 12 permissive Cargo crates with 0 libhts linkage and exact mosdepth.nim::imean f64 rounding parity.",
+  "scientific_tests": [
+    "CI run 46255133266 passed 7/7 Rust tests on 3 platforms and 43/43 exact file comparisons against official mosdepth v0.3.15 on ubuntu-24.04; 0/25,000,000 base mismatches vs samtools depth and bedtools genomecov locally."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 0.0659 s per-base (-t 8) on 20 Mb aligned_4c.bam and 13.53 MiB phys under --memory-budget 8M (-t 4, 0.0981 s)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+mosdepth v0.3.15 parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

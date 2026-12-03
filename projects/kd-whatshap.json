@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project": "kd-whatshap",
+  "display_name": "kd-WhatsHap",
+  "cli_name": "kd-whatshap",
+  "codename": "ShibaHap",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Side-by-side MIT derivative of WhatsHap v2.8 adding a PyO3 Rust cp311-abi3 data plane (parallel libdeflater BGZF/BAM streaming, windowed FASTA realignment, Gray-code single-diploid DP, and zero-copy BAM haplotagging with zero libhts linkage) alongside Cython/Python fallback, PuLP 2/3 compatibility, and three-platform wheel CI.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream copyright preserved (Tobias Marschall, Marcel Martin, Murray Patterson, Alexander Schönhuth and WhatsHap contributors); 0.2.0rc1 bundles 26 permissive Cargo crates (MIT, Apache-2.0, Unlicense, Unicode-3.0, Apache-2.0 WITH LLVM-exception) with zero libhts linkage, and packages LICENSE and THIRD_PARTY_NOTICES.md in built wheels and sdists."
+  },
+  "upstream": {
+    "name": "WhatsHap",
+    "version": "2.8",
+    "repository": "https://github.com/whatshap/whatshap",
+    "commit": "f07423a7ba0c7609e7d4d5c73fb5e4e240057830"
+  },
+  "version": {
+    "release_version": "0.2.0rc1",
+    "baseline_commit": "f07423a7ba0c7609e7d4d5c73fb5e4e240057830",
+    "rc_commit": "fc62a4b820a7ec3df7bfaaf2e05010da0df7a8ce"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (arm64, macOS, Python 3.12.13, ARM64 NEON active) and GitHub Actions macos-15 (run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13, stock PyPI pysam 0.24.1, zero libhts linkage)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified side-by-side with stock whatshap==2.8 and pulp==3.3.2 on CI run 46249942807 (21/21 Rust tests, 242 passed across 13 pytest suites, 0 diffs). Local Apple M5 Pro synthetic 5 Mb/32 Mb N=3: up to 9.613x phase and 6.499x haplotag -t 4. Public GIAB HG002 PacBio HiFi real-data qualification vs WhatsHap 2.8 (0 VCF and 0 BAM diffs): on 248.96 Mb GRCh38 chr1, phase 7.23x faster (13.79->1.91 s) and 4.61x less RAM (585.9->127.1 MiB, eliminating the 249 Mb FASTA spike), haplotag -t 4 5.26x faster (11.86->2.25 s) and 5.68x less RAM (597.1->105.1 MiB); on chr21, phase 7.01x (24.38->3.48 s), haplotag -t 4 6.05x (18.72->3.09 s, 2.76x less RAM); GIAB NISTv4.2.1 StrandSeq+Trio truth switch error 0.165% (chr21) and 0.163% (chr1)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (linux_aarch64, NEON enabled, cpu_target=portable, run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built Python 3.12 sdist plus cp311/cp312/cp313 linux_aarch64 wheels bundling _rust_core.abi3.so (engine=rust-abi3, abi=cp311-abi3, neon=True, cpu_target=portable) cleanly; passed 21/21 Rust tests, Python 3.11 and 3.13 imports, coexistence with stock whatshap==2.8 and pulp>=2,<4, 242 passed across 13 pytest suites, and 0 diffs on synthetic VCF + haplotag BAM parity under both Rust default and SHIBAHAP_FORCE_PYTHON=1. Dedicated Linux performance benchmarking remains not-tested on CI runners."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (linux_x86_64, scalar path, cpu_target=portable, run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built Python 3.12 sdist plus cp311/cp312/cp313 linux_x86_64 wheels bundling _rust_core.abi3.so (engine=rust-abi3, abi=cp311-abi3, neon=False, cpu_target=portable) cleanly; passed 21/21 Rust tests, Python 3.11 and 3.13 imports, coexistence with stock whatshap==2.8 and pulp>=2,<4, 242 passed across 13 pytest suites, and 0 diffs on synthetic VCF + haplotag BAM parity under both Rust default and SHIBAHAP_FORCE_PYTHON=1. Dedicated Linux performance benchmarking remains not-tested on CI runners."
+    }
+  },
+  "memory_budget": {
+    "mode": "none",
+    "notes": "Rust bam_io streams BGZF blocks and windowed FASTA chunks without retaining Python alignment objects (144.61 MiB peak physical memory on 32 Mb phasing vs 206.06 MiB stock; 104.94 to 130.41 MiB on 32 Mb multi-threaded haplotagging), while ChunkedReference bounds Python fallback caching to two 2 MiB windows; explicit DP/haplotag memory-budget admission awaits GIAB chr1 qualification."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort maintenance within available research capacity; 0.1.0rc1 C++/Cython patches and the 0.2.0rc1 Rust cp311-abi3 data plane remain prepared for upstream WhatsHap review."
+  },
+  "upstream_contributions": [
+    "shibahap-001",
+    "shibahap-002",
+    "shibahap-003",
+    "shibahap-004"
+  ],
+  "limitations": [
+    "Real human GIAB HG002 qualification used full-coverage ~35x chromosome slices (16.7 Mb chr21 and 10 Mb chr1 retaining full 46.7 Mb and 248.96 Mb references and headers) rather than the full 119 GiB WGS BAM; bare-metal Linux throughput remains untested.",
+    "Linux ARM64 and Linux x86-64 CI verify wheel compilation, cp311-abi3 Rust extension imports, coexistence, 21/21 Rust tests, 242 pytest correctness, and synthetic differential parity only (performance_validation remains not-tested).",
+    "CRAM inputs, non-coordinate-sorted BAMs, linked-read lookahead modes, multi-sample pedigrees, --distrust-genotypes, and SHIBAHAP_FORCE_PYTHON=1 runs automatically route through the verified Cython/Python pysam fallback path rather than the Rust BAM fast path.",
+    "Multi-threaded Rust haplotagging buffers active 64 KiB BGZF block batches across worker threads (104.94 to 130.41 MiB peak physical memory on 32 Mb at -t 4 to -t 8), trading moderate per-thread buffer RAM for 4.72x to 5.0x lower CPU and 16.0% smaller output BAMs."
+  ]
+}

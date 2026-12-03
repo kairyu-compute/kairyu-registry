@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "kd-kraken2",
+  "display_name": "kd-Kraken2",
+  "cli_name": "kd-kraken2",
+  "codename": "HeelerTax",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 and RAM-aware derivative of DerrickWood/kraken2 2.17.2 fixing Apple Clang libomp linkage and macOS/BSD POSIX script bugs, and adding --doctor and --memory-budget (auto-enabling --memory-mapping when DB exceeds budget) with 0 classification/report diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2017-2023 Derrick Wood) preserved verbatim; THIRD_PARTY_NOTICES.md covers vendored kseq.h, HyperLogLogPlusMinus, libomp (Apache-2.0 WITH LLVM-exception), and zlib."
+  },
+  "upstream": {
+    "name": "Kraken2",
+    "version": "2.17.2",
+    "repository": "https://github.com/DerrickWood/kraken2",
+    "commit": "8c190b1b668825935dbf6dee5f969227dc8269bb"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "8c190b1b668825935dbf6dee5f969227dc8269bb",
+    "rc_commit": "463b971c83bea56cf040614fc16c73e5576248bc"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46427405564 job 141877865233 at 463b971c83bea56cf040614fc16c73e5576248bc)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on custom 500 kb prokaryotic DB (917,777 B, taxid 562) + 20,000 150-bp reads (-t 4): DB build 0.3674 s (7.70 MiB phys), RAM classify 0.1443 s (35.23 MiB), --memory-budget 4G 0.1598 s (35.72 MiB), --memory-budget 64M auto-mmap 0.1611 s (36.41 MiB); 300/300 positive classified, 60/60 decoys unclassified, 0 byte diffs on --output and --report vs stock Kraken2 2.17.2."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46427405564 job 141877864804 at 463b971c83bea56cf040614fc16c73e5576248bc)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46427405564 verified OpenMP and KRAKEN2_DISABLE_OPENMP=1 builds plus 0-diff classification/report parity across SE, gzipped SE, PE, --memory-mapping, and --memory-budget on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46427405564 job 141877865230 at 463b971c83bea56cf040614fc16c73e5576248bc)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46427405564 verified OpenMP and KRAKEN2_DISABLE_OPENMP=1 builds plus 0-diff classification/report parity across SE, gzipped SE, PE, --memory-mapping, and --memory-budget on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> compares hash.k2d database size against available RAM/budget and automatically activates --memory-mapping plus safe --threads when the DB exceeds the budget."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; Apple Clang libomp flags, merge omp_hack.o link fix, and BSD/macOS POSIX script fixes are directly upstreamable to DerrickWood/kraken2."
+  },
+  "upstream_contributions": [
+    "kd-kraken2-001"
+  ],
+  "limitations": [
+    "Timed benchmarks use a custom 500 kb bacterial Kraken2 database on Apple M5 Pro; multi-gigabyte Standard/PlusPF Kraken2 databases and bare-metal Linux throughput remain untested."
+  ]
+}

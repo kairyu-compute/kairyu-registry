@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "kd-trf",
+  "display_name": "kd-TRF",
+  "cli_name": "kd-trf",
+  "codename": "TollerTR",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "AGPL-3.0-or-later Tandem Repeats Finder v4.09.1 flavor adding persistent multi-contig process parallelism (-T), lazy chunked DP matrix growth (16.1x to 19.1x lower single-worker RAM), LUT/bitmask inner loops, native libdeflate .fa.gz/BGZF streaming, and advisory --memory-budget with 0 byte diffs.",
+  "license": {
+    "spdx": "AGPL-3.0-or-later",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream AGPL-3.0-or-later license (COPYING) and Gary Benson / Boston University copyrights preserved verbatim with AGPL Section 5(a) modification notices; links only OS runtime and MIT libdeflate (zlib fallback verified in CI); LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "Tandem Repeats Finder",
+    "version": "4.09.1",
+    "repository": "https://github.com/Benson-Genomics-Lab/TRF",
+    "commit": "8c4af0f32ca1da631d7b8ac1da35486d7a122e23"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "8c4af0f32ca1da631d7b8ac1da35486d7a122e23",
+    "rc_commit": "c175bc506acbd95b61bd8de2ac3b1b045f75263c"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46266824808 / v0.1.0rc1 run 46266830302 at c175bc506acbd95b61bd8de2ac3b1b045f75263c, clang -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon on 16-contig 4.0 Mb tandem_16c_4mb.fa vs stock TRF v4.09.1: -d -h -m -T 8 runs 10.30x faster (1.4327->0.1391 s, 153.34->67.46 MiB phys), -d -h -m -T 1 cuts RAM 19.05x (153.34->8.05 MiB, 1.92x faster), -ngs -T 8 runs 8.41x faster (1.3246->0.1575 s, 67.77 MiB phys), -ngs -T 8 --memory-budget 256M runs 8.43x faster (0.1571 s, 65.97 MiB), -ngs -T 1 cuts RAM 16.14x (9.59 MiB), and direct libdeflate .fa.gz -T 8 runs 8.21x faster (1.3303->0.1619 s); 55/55 differential parity checks passed with 0 byte diffs."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46266824808 / v0.1.0rc1 run 46266830302 at c175bc506acbd95b61bd8de2ac3b1b045f75263c, gcc -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled with 0 warnings under gcc -Werror, verified libdeflate dynamic linkage, and passed 35/35 parity checks with libdeflate and 35/35 with USE_LIBDEFLATE=0 zlib fallback against pinned TRF v4.09.1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46266824808 / v0.1.0rc1 run 46266830302 at c175bc506acbd95b61bd8de2ac3b1b045f75263c, gcc -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled with 0 warnings under gcc -Werror, verified libdeflate dynamic linkage, and passed 35/35 parity checks with libdeflate and 35/35 with USE_LIBDEFLATE=0 zlib fallback against pinned TRF v4.09.1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> caps active worker count (24 MiB per-worker working-set estimate, floor 1), parent reorder-queue bytes, and lazy per-worker maxwraplength DP growth."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance strictly under upstream AGPL-3.0-or-later terms."
+  },
+  "upstream_contributions": [
+    "tollertr-001"
+  ],
+  "limitations": [
+    "Retains upstream AGPL-3.0-or-later copyleft license; cannot be relicensed permissively.",
+    "Multi-process parallelism partitions across contigs, so single-contig inputs run on 1 process (still 1.73x to 1.92x faster and 16.1x to 19.1x lower RAM from lazy DP growth).",
+    "The libdeflate .fa.gz path decompresses compressed input into memory before contig dispatch; multi-gigabyte compressed genomes should stream uncompressed or use USE_LIBDEFLATE=0 zlib streaming.",
+    "All timed benchmarks use synthetic 4.0 Mb Apple M5 Pro fixtures; whole-chromosome mammalian tandem-repeat runs and bare-metal Linux throughput remain untested."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-ragtag-001",
+  "project": "kd-ragtag",
+  "title": "Side-by-side kd_ragtag namespace, PyO3 abi3-py311 PAF/planesweep Rust core, in-process dispatch, aligner flag fix, --doctor, and --memory-budget for RagTag v2.1.1",
+  "upstream_version": "2.1.1",
+  "upstream_commit": "179158843b010fbb677ed03528efa44f79f88f5e",
+  "description": "Builds side-by-side kd_ragtag with PyO3 abi3-py311 crates/kd-ragtag-core (parse_paf_grouped, summarize_planesweep, O(N log N) filter_query_contained, O(N) merge_alns_fast, KD_RAGTAG_FORCE_PYTHON=1 fallback), fixes Aligner.params_are_valid() long-flag -a bug, and auto-binds kd-minimap2/kd-mummer4.",
+  "problem_evidence": [
+    "Stock RagTag v2.1.1 spawns repeated Python subprocesses per step, runs quadratic Python PAF containment filtering, and rejects valid aligner long flags containing -a."
+  ],
+  "implementation": "Added crates/kd-ragtag-core, in-process subcommand dispatch, aligner auto-binding, and --memory-budget forwarding.",
+  "scientific_tests": [
+    "CI run 46432272240 passed 4/4 Cargo tests, 8/8 pytest, and 0 byte diffs vs stock RagTag v2.1.1 across scaffold, correct, patch, and merge on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-t 4): 2.15x Canidae 2 Mb scaffold, 1.42x real mouse GRCm39/CAST chr19 12 Mb scaffold (0.5512->0.3869 s), 1.65x 25k-row PAF hotspot, 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

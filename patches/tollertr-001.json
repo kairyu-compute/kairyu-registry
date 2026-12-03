@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "tollertr-001",
+  "project": "kd-trf",
+  "title": "Persistent fork multi-contig parallelism, lazy chunked DP growth, LUT/bitmask loops, libdeflate .fa.gz streaming, and --memory-budget for TRF v4.09.1",
+  "upstream_version": "4.09.1",
+  "upstream_commit": "8c4af0f32ca1da631d7b8ac1da35486d7a122e23",
+  "description": "Self-contained C patch series for Benson-Genomics-Lab/TRF v4.09.1 adding persistent fork() multi-contig workers with deterministic ordering, lazy 4,096-row DP matrix allocation and stack scratch rows, LUT/bitmask inner loops, native libdeflate/zlib .fa.gz and stdin decompression, zero-autoconf -Werror Makefile, and advisory --memory-budget.",
+  "problem_evidence": [
+    "Stock TRF v4.09.1 runs single-threaded, upfront-allocates the full (maxwraplength+1)x151 DP matrix (153-156 MiB on 250 kb contigs, >1.2 GiB on 2 Mb contigs), cannot read .fa.gz directly, and uses per-base strchr and modulo division."
+  ],
+  "implementation": "Added Makefile, src/toller_parallel.{h,c}, src/toller_io.{h,c}, and patched src/trf.c, src/trfrun.h, src/tr30dat.{h,c}, src/trfclean.h with AGPL-3.0 Section 5(a) notices.",
+  "scientific_tests": [
+    "CI runs 46266824808 / 46266830302 verified 0 warnings under clang/gcc -Werror and 35/35 parity checks with libdeflate and 35/35 with zlib fallback across macOS arm64, Linux arm64, and Linux x86-64; local suite passed 55/55 checks with 0 diffs."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (16 contigs, 4.0 Mb): -d -h -m -T 8 10.30x faster (1.4327->0.1391 s, 153.34->67.46 MiB phys), -T 1 19.05x lower RAM (8.05 MiB, 1.92x faster), -ngs -T 8 8.41x faster (1.3246->0.1575 s)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "agpl-3.0-or-later-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

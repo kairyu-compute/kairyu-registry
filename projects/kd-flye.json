@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-flye",
+  "display_name": "kd-Flye",
+  "cli_name": "kd-flye",
+  "codename": "HuskyAsm",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "BSD-3-Clause Flye 2.9.7 flavor fixing Linux aarch64 NEON and modern Python wheel builds, parallelizing ChimeraDetector, freezing open-addressing VertexIndex tables, adding libdeflate I/O, and exposing advisory --memory-budget.",
+  "license": {
+    "spdx": "BSD-3-Clause",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream BSD-3-Clause copyright preserved (Copyright (c) 2016, The Regents of the University of California / Mikhail Kolmogorov et al.); 14 audited permissive bundled/linked components (0 GPL/AGPL/LGPL); LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "Flye",
+    "version": "2.9.7",
+    "repository": "https://github.com/mikolmogorov/Flye",
+    "commit": "f52d39b967441e4b6572d94878b84505f17edb90"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "f52d39b967441e4b6572d94878b84505f17edb90",
+    "rc_commit": "33cef6a4a153e070aaecdf81248653a57f589bcc"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255900569 at 33cef6a4a153e070aaecdf81248653a57f589bcc)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon on 400 kb 40x circular genome (--pacbio-hifi --read-error 0.03): -t 8 2.31x faster (20.407->8.849 s, 334.6 vs 329.9 MiB phys), -t 4 1.99x faster (22.471->11.302 s, 276.0 vs 287.9 MiB phys), --memory-budget 2G -t 4 1.97x faster (23.117->11.735 s, 276.7 MiB); recovers exact 1 circular 400,000 bp contig at 1.000000 identity vs reference and vs stock Flye 2.9.7."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255900569 at 33cef6a4a153e070aaecdf81248653a57f589bcc)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified Linux aarch64 NEON compilation of bundled minimap2, isolated wheel install, 1.000000 identity circular assembly test, and USE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255900569 at 33cef6a4a153e070aaecdf81248653a57f589bcc)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified x86-64 compilation, isolated wheel install, 1.000000 identity circular assembly test, and USE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> derives and logs safe --asm-coverage, minimap2 -K/-I, samtools sort -@/-m, worker concurrency, and polishing chunk budgets."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; installs side-by-side as huskyasm without shadowing stock flye."
+  },
+  "upstream_contributions": [
+    "huskyasm-001"
+  ],
+  "limitations": [
+    "De novo assembly validation uses synthetic 150 kb and 400 kb bacterial-like circular genomes; real bacterial, fungal, and mammalian genomes remain untested.",
+    "Linux ARM64 and x86-64 CI verify compilation, aarch64 NEON linkage, and assembly accuracy only (performance_validation remains not-tested)."
+  ]
+}

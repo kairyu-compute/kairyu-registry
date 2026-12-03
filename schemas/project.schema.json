@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KairyuProjectRecord",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "display_name",
+    "cli_name",
+    "codename",
+    "suite",
+    "family",
+    "animal_group",
+    "molecular_domain",
+    "development_category",
+    "summary",
+    "license",
+    "upstream",
+    "version",
+    "status",
+    "platforms",
+    "memory_budget",
+    "evidence_classes",
+    "qualification_tiers",
+    "release",
+    "maintenance",
+    "upstream_contributions",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,31}$" },
+    "display_name": { "type": "string" },
+    "cli_name": { "type": "string", "pattern": "^(kd|kr|kp)-[a-z0-9][a-z0-9_-]{0,28}$" },
+    "codename": { "type": "string", "minLength": 1 },
+    "suite": {
+      "type": "string",
+      "enum": ["Kairyu-DNA", "Kairyu-RNA", "Kairyu-Prot"]
+    },
+    "family": { "type": "string" },
+    "animal_group": {
+      "type": "string",
+      "enum": ["Canidae", "Felidae", "Aves"]
+    },
+    "molecular_domain": {
+      "type": "string",
+      "enum": ["dna", "rna", "protein"]
+    },
+    "development_category": {
+      "type": "string",
+      "enum": [
+        "native-build",
+        "compatibility-flavor",
+        "optimized-flavor",
+        "upstream-integration"
+      ]
+    },
+    "summary": { "type": "string" },
+    "license": {
+      "type": "object",
+      "required": ["spdx", "upstream_preserved", "copyright_status"],
+      "properties": {
+        "spdx": { "type": "string" },
+        "upstream_preserved": { "type": "boolean" },
+        "copyright_status": { "type": "string" }
+      }
+    },
+    "upstream": {
+      "type": "object",
+      "required": ["name", "version", "repository", "commit"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "repository": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["release_version", "baseline_commit", "rc_commit"],
+      "properties": {
+        "release_version": { "type": "string" },
+        "baseline_commit": { "type": "string" },
+        "rc_commit": { "type": "string" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "researching",
+        "experimental",
+        "release-candidate",
+        "validated-release",
+        "upstream-review",
+        "integrated-upstream",
+        "maintenance-limited",
+        "archived"
+      ]
+    },
+    "platforms": {
+      "type": "object",
+      "required": ["macos-arm64", "linux-arm64", "linux-x86_64"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["build", "scientific_validation", "performance_validation"],
+        "properties": {
+          "build": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "local-rc-verified",
+              "pending-independent-verification",
+              "reported",
+              "not-tested",
+              "unsupported"
+            ]
+          },
+          "scientific_validation": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "local-rc-verified",
+              "pending-independent-verification",
+              "reported",
+              "not-tested",
+              "unsupported"
+            ]
+          },
+          "performance_validation": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "local-rc-verified",
+              "pending-independent-verification",
+              "reported",
+              "not-tested",
+              "unsupported"
+            ]
+          },
+          "hardware_tested": { "type": "string" },
+          "validation_date": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "memory_budget": {
+      "type": "object",
+      "required": ["mode", "notes"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["none", "advisory", "accounted", "enforced"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "evidence_classes": {
+      "type": "object",
+      "required": ["correctness", "time", "memory", "io", "portability"],
+      "properties": {
+        "correctness": { "type": "string" },
+        "time": { "type": "string" },
+        "memory": { "type": "string" },
+        "io": { "type": "string" },
+        "portability": { "type": "string" }
+      }
+    },
+    "qualification_tiers": {
+      "type": "object",
+      "required": ["8GiB", "16GiB", "32GiB", "64GiB"],
+      "properties": {
+        "8GiB": { "type": "string" },
+        "16GiB": { "type": "string" },
+        "32GiB": { "type": "string" },
+        "64GiB": { "type": "string" }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": [
+        "public",
+        "institutional_approval",
+        "public_benchmark_release",
+        "artifacts_local_only"
+      ],
+      "properties": {
+        "public": { "type": "boolean" },
+        "institutional_approval": {
+          "type": "string",
+          "enum": ["pending", "approved", "denied", "not-applicable"]
+        },
+        "public_benchmark_release": {
+          "type": "string",
+          "enum": ["held-pending-institutional-approval", "approved"]
+        },
+        "artifacts_local_only": { "type": "boolean" }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "required": ["status", "policy_note"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "active-development",
+            "maintenance-limited",
+            "upstream-integrated",
+            "archived"
+          ]
+        },
+        "policy_note": { "type": "string" }
+      }
+    },
+    "upstream_contributions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

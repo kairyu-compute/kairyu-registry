@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-fastp",
+  "display_name": "kd-fastp",
+  "cli_name": "kd-fastp",
+  "codename": "BorzoiQC",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed portable ARM64/x86-64 derivative of OpenGene/fastp v1.4.0 removing hard isa-l/highway build barriers, adding NEON/SSE2 SIMD + libdeflate/BGZF I/O and exact 8-mer adapter seed indexing (up to 22.80x faster on 250k SE reads), --doctor, and --memory-budget with 0 FASTQ/JSON diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2016 OpenGene / Shifu Chen) preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled cmdline.h (BSD-3-Clause), libdeflate (MIT), and zlib."
+  },
+  "upstream": {
+    "name": "fastp",
+    "version": "1.4.0",
+    "repository": "https://github.com/OpenGene/fastp",
+    "commit": "ee125a52fddae9d8189e13cd8a33ad04988a1351"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "ee125a52fddae9d8189e13cd8a33ad04988a1351",
+    "rc_commit": "764d87c98d13f03c5354818e1aa5629b473821d7"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46429796023 job 141886218898 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon (-w 4) vs stock fastp v1.4.0: 250k SE gzip reads 22.80x faster (11.6207->0.5096 s, 1,064.09 MiB phys), 250k SE BGZF reads 21.87x faster (11.1550->0.5101 s), SE gzip --memory-budget 256M 21.64x faster (10.9365->0.5053 s), 100k PE gzip (--cut_tail --trim_poly_g) 1.30x faster and 5.55% less RAM (0.2694->0.2076 s, 1,132.77->1,069.95 MiB); 18/18 checks 0 FASTQ and 0 JSON diffs."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46429796023 job 141886218509 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429796023 verified portable NEON/SSE2 + libdeflate builds (zero isa-l/highway) and 15/15 0-diff FASTQ/JSON checks across SE, PE, merge, BGZF, multi-member gzip, and --memory-budget; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46429796023 job 141886218963 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429796023 verified portable NEON/SSE2 + libdeflate builds (zero isa-l/highway) and 15/15 0-diff FASTQ/JSON checks across SE, PE, merge, BGZF, multi-member gzip, and --memory-budget; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> bounds read-pack queue depth and worker threads while preserving exact upstream adapter/quality trimming behavior."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; portable NEON/SSE2 + libdeflate backend and exact 8-mer adapter seed index are self-contained for upstream OpenGene/fastp review."
+  },
+  "upstream_contributions": [
+    "kd-fastp-001"
+  ],
+  "limitations": [
+    "Stock fastp's fixed per-position quality histogram arrays establish a ~1 GiB base footprint at high read-length caps; reducing that structure further is deferred to future work.",
+    "Timed benchmarks use 100k-250k Canidae short reads on Apple M5 Pro; multi-gigabyte Illumina WGS FASTQ runs and bare-metal Linux throughput remain untested."
+  ]
+}

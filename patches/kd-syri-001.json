@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-syri-001",
+  "project": "kd-syri",
+  "title": "Python 3.11-3.13/NumPy 2.x/Pandas 3.x Cython fixes, macOS spawn Pool crash fix, in-process fast paths, --aligner, --doctor, and --memory-budget for SyRI 1.8.2",
+  "upstream_version": "1.8.2",
+  "upstream_commit": "acf72ccf47beffaaeade849fd258827ef24bedf4",
+  "description": "Builds isolated kd_syri namespace with const Cython memoryviews for NumPy 2.x/Pandas 3.x CoW, fixes fatal macOS spawn Pool KeyError on global chrsnps in findshv.pyx, removes shell=True, runs single-core/single-block steps in-process, and adds --doctor, --memory-budget, and --aligner.",
+  "problem_evidence": [
+    "Stock SyRI 1.8.2 fails to compile cleanly on Python 3.12+/NumPy 2.x/Pandas 3.x CoW, crashes under macOS spawn Pool with --nc > 1, and forks unnecessary worker pools when --nc 1."
+  ],
+  "implementation": "Patched findshv.pyx, synsearchFunctions.pyx, tdfunc.pyx, CLI, and pyproject.toml preserving 0 diffs in syri.out, syri.vcf, and syri.summary.",
+  "scientific_tests": [
+    "CI run 46432842691 passed 9/9 0-diff checks across TAIR10 chr4 PAF/BAM (86,612 rows, 20 types), diverged 2-chr fixture, --nc 2, and --aligner kd-mummer4/kd-minimap2 on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: TAIR10 chr4 PAF 1.110x / BAM 1.130x; diverged 2-chr PAF 3.347x faster and -51.1% peak RAM (114.4->56.0 MiB), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

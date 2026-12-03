@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project": "kd-purge-dups",
+  "display_name": "kd-purge_dups",
+  "cli_name": "kd-purge-dups",
+  "codename": "BasenjiPurge",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 and RAM-aware derivative of dfguan/purge_dups v1.2.6 upgrading all 6 C tools from -O0 -D DEBUG to zero-warning -O3 -Wall, fixing ARM64 UB/format bugs, adding libdeflate I/O, and shipping a zero-dependency kd-purge-dups CLI.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (c) 2019 Dengfeng Guan) preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled klib, bamlite, optional libdeflate, and zlib."
+  },
+  "upstream": {
+    "name": "purge_dups",
+    "version": "1.2.6",
+    "repository": "https://github.com/dfguan/purge_dups",
+    "commit": "e2a94b67a5f363088486d31686fbed8ac602530a"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "e2a94b67a5f363088486d31686fbed8ac602530a",
+    "rc_commit": "b62ff52756cba7dac3402d4c6f87483719757d63"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430507923 job 141888691970 at b62ff52756cba7dac3402d4c6f87483719757d63)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on synthetic diploid scale-4 fixture: 5-tool C pipeline 0.0995->0.1038 s wall (user CPU 0.0170->0.0127 s, 1.34x user CPU speedup, 1.72 MiB phys, 0 byte diffs across all 8 artifacts); full kd-purge-dups run --memory-budget 2G with kd-minimap2 completed in 0.6872 s (76.67 MiB phys)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430507923 job 141888692513 at b62ff52756cba7dac3402d4c6f87483719757d63)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430507923 verified zero-warning -O3 -Wall builds of all 6 C tools and 0 byte diffs across all 8 pipeline artifacts under libdeflate and zlib fallbacks; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430507923 job 141888692411 at b62ff52756cba7dac3402d4c6f87483719757d63)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430507923 verified zero-warning -O3 -Wall builds of all 6 C tools and 0 byte diffs across all 8 pipeline artifacts under libdeflate and zlib fallbacks; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "kd-purge-dups --memory-budget <SIZE|auto> caps kd-minimap2/minimap2 threads and -K minibatch bytes across read-alignment and self-alignment stages."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; C UB fixes (ks_seek return, PRIu64/SCNu64 formats, bitfield signedness, empty-BED guard) are directly upstreamable to dfguan/purge_dups."
+  },
+  "upstream_contributions": [
+    "kd-purge-dups-001"
+  ],
+  "limitations": [
+    "Timed benchmarks use synthetic diploid assemblies on Apple M5 Pro; gigabase diploid vertebrate purging and bare-metal Linux throughput remain untested."
+  ]
+}

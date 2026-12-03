@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-mummer4",
+  "display_name": "kd-MUMmer4",
+  "cli_name": "kd-mummer4",
+  "codename": "BeagleMUM",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Artistic-2.0 Apple Silicon ARM64 and RAM-aware derivative of mummer4/mummer v4.0.1 with zero-autotools portable C++17 build, fixed nucmer --batch double-allocation RAM bug and promer.pl bugs, Artistic-2.0 renamed kd-* entrypoints, --doctor, and --memory-budget with 0 diffs.",
+  "license": {
+    "spdx": "Artistic-2.0",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream Artistic License 2.0 (LICENSE.md, COPYRIGHT, ACKNOWLEDGEMENTS) preserved verbatim with CHANGES_FROM_UPSTREAM.md and Artistic-2.0 Section 4(b) renamed entrypoints (kd-mummer4, kd-nucmer, kd-promer, kd-mummer, kd-delta-filter, kd-show-coords, kd-show-snps, kd-dnadiff) isolating upstream binaries in libexec/."
+  },
+  "upstream": {
+    "name": "MUMmer4",
+    "version": "4.0.1",
+    "repository": "https://github.com/mummer4/mummer",
+    "commit": "eb734606f2d516f42a0e0dce7a116bfb88ec1ebf"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "eb734606f2d516f42a0e0dce7a116bfb88ec1ebf",
+    "rc_commit": "b5c1d44777c65c302c90d279a3698e0ca61dd91d"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46429779842 job 141886148482 at b5c1d44777c65c302c90d279a3698e0ca61dd91d)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock MUMmer 4.0.1: synthetic 2 Mb Canidae mummer -mum 1.053x and --memory-budget 32M -21.1% RAM (36.91->29.11 MiB). Real Ensembl 113 mouse chr19 (61.42 Mb GRCm39 vs 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J): 0 byte diffs across .delta, .1delta, .coords, and 1,517,189 total .snps (1,092,698 CAST + 424,491 DBA); nucmer 1.030x (64.31->62.44 s, 975.7 MiB) on CAST and 1.035x (63.54->61.41 s, 947.1 MiB) on DBA; multi-contig 86-contig CAST (60.08 Mb) --memory-budget 256M cuts peak phys 1.50x vs unbatched (741.5->495.0 MiB, 12.8 MiB below stock --batch 8202194 at 0 diffs, wall 11.13->31.03 s)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46429779842 job 141886148220 at b5c1d44777c65c302c90d279a3698e0ca61dd91d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429779842 verified both HAVE_OPENMP=0 (OS runtime only) and HAVE_OPENMP=1 builds plus 19/19 0-diff parity checks across nucmer, delta-filter, show-coords, show-snps, mummer, dnadiff, and promer; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46429779842 job 141886147769 at b5c1d44777c65c302c90d279a3698e0ca61dd91d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46429779842 verified both HAVE_OPENMP=0 (OS runtime only) and HAVE_OPENMP=1 builds plus 19/19 0-diff parity checks across nucmer, delta-filter, show-coords, show-snps, mummer, dnadiff, and promer; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> sizes nucmer --batch and -t threads and frees each batch suffix-array aligner before allocating the next via fixed aligner.reset()."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance strictly under Artistic-2.0; nucmer_main.cc aligner.reset() fix and promer.pl bug fixes are self-contained for upstream mummer4/mummer."
+  },
+  "upstream_contributions": [
+    "kd-mummer4-001"
+  ],
+  "limitations": [
+    "MUMmer 4 splits --batch only between FASTA records, so a single 61.42 Mb mammalian chromosome has an irreducible ~975 MiB (~16.6 B/bp) suffix-array RAM floor unless split into contigs; multi-contig batching reduces RAM 1.50x at a 2.79x wall-time cost and restricts --mumreference uniqueness to each batch (use --maxmatch for batch-invariant matches).",
+    "Upstream multi-threaded nucmer -t 4 is non-deterministic on multi-contig queries (pin -t 1 for strict byte determinism); gigabase whole-genome runs and bare-metal Linux throughput remain untested."
+  ]
+}

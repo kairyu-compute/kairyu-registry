@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "kd-repeatmodeler",
+  "display_name": "kd-RepeatModeler",
+  "cli_name": "kd-repeatmodeler",
+  "codename": "MudiRepeat",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "OSL-2.1 RepeatModeler 2.0.9 flavor adding zero-configure engine discovery (--doctor), pure-Perl RMBlast 3.x BuildDatabase shims, writable TMPDIR scratch cleanup, and advisory --memory-budget sizing paired with Kairyu's 3-patch Dfam RMBlast 3.1.0 sparse N-gap engine.",
+  "license": {
+    "spdx": "OSL-2.1",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream OSL-2.1 license (LICENSE) and Institute for Systems Biology / Arian Smit / Robert Hubley / Jullien Michelle Flynn copyrights preserved verbatim; optional external de-novo engines (RECON, RepeatScout, TRF/TollerTR, CD-HIT) remain unbundled subprocesses; THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "RepeatModeler",
+    "version": "2.0.9",
+    "repository": "https://github.com/Dfam-consortium/RepeatModeler",
+    "commit": "14798c73c2c32da17576deac4689a6e586932eb6"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "14798c73c2c32da17576deac4689a6e586932eb6",
+    "rc_commit": "489307e0388f2275b7fc4c8b797764e7f9b3478f"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 489307e0388f2275b7fc4c8b797764e7f9b3478f) and GitHub Actions macos-15 (prior 3-platform CI run 46266835372 at v0.1.0rc1 74eb5755becab39fd8e28104eca3831ffa5840c1)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon: BuildDatabase on 1 Mb runs in 0.1929 s (24.09 MiB phys); self-align on 16 Mb N-gapped BuildDatabase DB under --memory-budget 8G with Kairyu patched RMBlast 3.1.0 runs in 0.6296 s at 46.24 MiB peak phys (51.16 MiB lmax) vs 0.6453 s at 141.30 MiB peak phys (148.33 MiB lmax) on stock RMBlast 3.1.0 (3.06x lower simultaneous phys / 2.90x lower lmax, 3,200/3,200 exact hits, 0 byte diffs). Standalone RMBlast 3.1.0 patches cut N-gapped SubjectDb slope 4.22x (8.172->1.938 B/bp; projected 2.4 Gb Canidae 18.27->4.33 GiB) and -mt_mode 1 RAM up to 5.36x with 155/155 Rust tests + 37/37 wrapper tests passing. v0.1.0rc2 adds kd-trf/kd-repeatmasker-first lookup and early --memory-budget validation (ci_mudirepeat_test.py passed)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46266835372 at 74eb5755becab39fd8e28104eca3831ffa5840c1)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled Dfam RMBlast 3.1.0, passed 9/9 Perl syntax checks, verified --doctor, 8G/16G/32G budget plans, BuildDatabase + self-align on N-gapped genome, and side-by-side make install; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46266835372 at 74eb5755becab39fd8e28104eca3831ffa5840c1)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled Dfam RMBlast 3.1.0, passed 9/9 Perl syntax checks, verified --doctor, 8G/16G/32G budget plans, BuildDatabase + self-align on N-gapped genome, and side-by-side make install; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Detects patched vs stock RMBlast 3.1.0 SubjectDb slope (1.92 vs 8.17 B/bp) to bound -threads, -genomeSampleSizeMax, and --mt-window-mb while cleaning managed TMPDIR scratch."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance under OSL-2.1; tracks Kairyu's 3-patch CC0-1.0 upstream series for Dfam-consortium/RMBlast 3.1.0."
+  },
+  "upstream_contributions": [
+    "mudirepeat-001",
+    "mudirepeat-002"
+  ],
+  "limitations": [
+    "Retains upstream OSL-2.1 license.",
+    "Optional external de-novo discovery tools (RECON, RepeatScout, TRF/TollerTR, RepeatAfterMe, CD-HIT, blastx/DIAMOND) are intentionally not bundled; full multi-round de-novo RepeatModeler runs require installing those external tools on PATH.",
+    "All timed benchmarks use synthetic 1 Mb to 64 Mb fixtures on Apple M5 Pro; full mammalian de-novo repeat modeling and bare-metal Linux throughput remain untested."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-clair3",
+  "display_name": "kd-Clair3",
+  "cli_name": "kd-clair3",
+  "codename": "BorderCall",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "BSD-3-Clause Apple Silicon ARM64 and portable derivative of HKU-BAL/Clair3 v2.0.6 adding ARM64 NEON SSW realigner (ssw_neon.h), setuptools-free portable C/C++ libclair3 build, Python 3.12+ CheckEnvs fix, unbundled model policy, --doctor, and --memory-budget with 0 pileup/full-alignment diffs.",
+  "license": {
+    "spdx": "BSD-3-Clause",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream BSD-3-Clause license (LICENSE.md, Copyright 2021 The University of Hong Kong, Department of Computer Science) preserved verbatim; THIRD_PARTY_NOTICES.md covers htslib, klib, SSW + ARM64 NEON ssw_neon.h, DeepVariant-derived realigner, and medaka helpers; 0 model weight blobs committed."
+  },
+  "upstream": {
+    "name": "Clair3",
+    "version": "2.0.6",
+    "repository": "https://github.com/HKU-BAL/Clair3",
+    "commit": "aa4bb3773a54fe1e2ddad5b210dfe92f14945635"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "aa4bb3773a54fe1e2ddad5b210dfe92f14945635",
+    "rc_commit": "591d7d6c3af002d5e1f0644c9b7beb0a3d61b9d1"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430034135 job 141887061355 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon vs stock Clair3 v2.0.6 C helpers: Canidae chr1 4M pileup 0.2949->0.2934 s (1.005x, 406.75 MiB phys), Canidae chr1 2M pileup + 250 FA tensors 0.1744->0.1757 s (-3.34% phys, 188.69->182.38 MiB), real GIAB HG002 chr21 2M pileup 0.8712->0.8732 s (213.69 MiB), HG002 chr21 1M pileup + 250 FA tensors 0.6234->0.6319 s (118.05 MiB); 20/20 parity checks 0 scientific diffs (including Dorado mv dwell-time, phased matrices, and NEON/SSE2 realigner)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430034135 job 141887061254 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430034135 verified portable libclair3/realigner builds (zero -march=native/-mcpu=native), 20/20 0-diff pileup/FA/realigner/CLI parity checks, and clean CheckEnvs/dry-run on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430034135 job 141887061314 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430034135 verified portable libclair3/realigner builds (zero -march=native/-mcpu=native), 20/20 0-diff pileup/FA/realigner/CLI parity checks, and clean CheckEnvs/dry-run on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> caps --threads and --chunk_size advisably while keeping external neural model inference weights unbundled."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; ARM64 NEON ssw_neon.h realigner, free_memory export fix, and Python 3.12+ LooseVersion fix are directly upstreamable to HKU-BAL/Clair3."
+  },
+  "upstream_contributions": [
+    "kd-clair3-001"
+  ],
+  "limitations": [
+    "Pre-trained neural calling models are kept strictly unbundled (0 *.pt/*.ckpt blobs committed) and downloaded on demand; timed N=3 benchmarks verify the C/C++ pileup, full-alignment tensor, and NEON realigner helpers rather than full PyTorch/TensorFlow neural inference.",
+    "Bare-metal Linux ARM64/x86-64 performance and full whole-genome HG002 neural variant calling remain untested."
+  ]
+}

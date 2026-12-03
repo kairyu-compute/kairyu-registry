@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "mudirepeat-001",
+  "project": "kd-repeatmodeler",
+  "title": "Zero-configure RMBlast 3.x shims, writable TMPDIR BuildDatabase fix, and slope-aware --memory-budget for RepeatModeler 2.0.9",
+  "upstream_version": "2.0.9",
+  "upstream_commit": "14798c73c2c32da17576deac4689a6e586932eb6",
+  "description": "Minimal 1-file BuildDatabase TMPDIR patch (+2/-1 lines) plus pure-Perl mudirepeat CLI and RMBlast 3.x makeblastdb/blastdbcmd shims for Dfam-consortium/RepeatModeler 2.0.9 enabling zero-configure BuildDatabase and self-align with slope-aware advisory --memory-budget planning.",
+  "problem_evidence": [
+    "Stock RepeatModeler 2.0.9 requires interactive ./configure, creates BuildDatabase scratch files in the current directory, lacks native RMBlast 3.x FASTA-backed DB shims when NCBI BLAST+ is absent, and does not warn when stock RMBlast 3.x exceeds laptop RAM on N-gapped genomes."
+  ],
+  "implementation": "Patched BuildDatabase line 274 (+2/-1), added pure-Perl mudirepeat CLI, rmblast3-shims/{makeblastdb,blastdbcmd}, Makefile, and tests/ci_mudirepeat_test.py under OSL-2.1.",
+  "scientific_tests": [
+    "CI run 46266835372 passed 9/9 perl -c checks, --doctor, 8G/16G/32G budget plans, BuildDatabase + self-align on N-gapped genome, and make install across macos-15, ubuntu-24.04-arm, and ubuntu-24.04."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (16 Mb N-gapped BuildDatabase DB, --memory-budget 8G): BuildDatabase 0.1929 s (24.09 MiB); self-align with patched RMBlast 3.1.0 cuts simultaneous peak phys RAM 3.06x (141.30->46.24 MiB) and lmax 2.90x (148.33->51.16 MiB) with 3,200/3,200 exact hits."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "osl-2.1-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

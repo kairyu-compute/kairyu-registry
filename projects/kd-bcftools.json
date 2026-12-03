@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-bcftools",
+  "display_name": "kd-BCFtools",
+  "cli_name": "kd-bcftools",
+  "codename": "AkitaVCF",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Strict non-GSL MIT/Expat BCFtools 1.25 + HTSlib 1.25 flavor with mandatory libdeflate, hard build block on USE_GPL=1, advisory --memory-budget on sort, and a 12-crate Rust fast path for site-level query and view.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT/Expat copyright preserved (Genome Research Ltd. and BCFtools/HTSlib contributors); strictly non-GSL (0 libgsl linkage enforced in build and CI) with 12 permissive Cargo crates (MIT, Apache-2.0, Unlicense); LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "BCFtools",
+    "version": "1.25",
+    "repository": "https://github.com/samtools/bcftools",
+    "commit": "09795cc2d3f9275e0ac2d0b44d837855b8aceee2"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "09795cc2d3f9275e0ac2d0b44d837855b8aceee2",
+    "rc_commit": "3c10bf88b278e767fd4278588ed3df42829fbb28"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255694272 at 3c10bf88b278e767fd4278588ed3df42829fbb28, 0 libgsl)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 50k cohort: view -f PASS -v snps 3.91x, view -G 2.96x, query 1.87x, 38/38 checks 0 diffs. Public GIAB HG002 NISTv4.2.1 real-data qualification (95,677 real variants, 0 diffs): view -f PASS -v snps runs 5.51x faster (0.1874->0.0340 s, 80,757 SNPs), while query matches stock bcftools at 1.00x (0.1068 vs 0.1065 s) via the upstream htslib path."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255694272 at 3c10bf88b278e767fd4278588ed3df42829fbb28, 0 libgsl)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified 0 libgsl linkage, USE_GPL=1 hard failure, 6/6 Rust tests, and 38/38 zero-diff parity checks under default and AKITAVCF_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255694272 at 3c10bf88b278e767fd4278588ed3df42829fbb28, 0 libgsl)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified 0 libgsl linkage, USE_GPL=1 hard failure, 6/6 Rust tests, and 38/38 zero-diff parity checks under default and AKITAVCF_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "akitavcf sort --memory-budget <SIZE> derives safe -m caps for VCF/BCF external merge sorting."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; strict non-GSL enforcement keeps redistribution MIT/Expat clean."
+  },
+  "upstream_contributions": [
+    "akitavcf-001"
+  ],
+  "limitations": [
+    "GSL-dependent bcftools plugins (polysomy, etc.) are intentionally excluded to preserve MIT/Expat licensing without GPL-3.0 conversion.",
+    "Parallel BGZF writing in view -O z --threads 4 uses 17.91 MiB phys vs 6.47 MiB stock to deliver 2.70x throughput; BCF inputs and complex -i/-e expressions fall back to unmodified bcftools 1.25.",
+    "Real GIAB HG002 qualification verified 95,677 real variants on Apple M5 Pro; biobank-scale multi-sample cohort VCFs and Linux hardware runs remain untested."
+  ]
+}

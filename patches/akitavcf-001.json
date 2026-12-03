@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "akitavcf-001",
+  "project": "kd-bcftools",
+  "title": "Strict non-GSL MIT/Expat enforcement, libdeflate linkage, sort --memory-budget, and Rust site-level VCF query/view fast path",
+  "upstream_version": "1.25",
+  "upstream_commit": "09795cc2d3f9275e0ac2d0b44d837855b8aceee2",
+  "description": "BCFtools 1.25 + HTSlib 1.25 build blocking USE_GPL=1 / libgsl, requiring libdeflate, adding --memory-budget to sort, and linking a 12-crate Rust site-level VCF scanner avoiding unnecessary genotype unpacking.",
+  "problem_evidence": [
+    "BCFtools builds can silently flip from MIT/Expat to GPL-3.0 when linked with GSL, and cohort site-level query/view unpacks sample genotype blocks unnecessarily."
+  ],
+  "implementation": "Added USE_GPL=1 hard build error, sort --memory-budget, and crates/akitavcf-core parallel libdeflater + memchr site-level VCF scanner with AKITAVCF_FORCE_UPSTREAM=1 fallback.",
+  "scientific_tests": [
+    "CI run 46255694272 verified 0 libgsl linkage, 6/6 Rust tests, and 38/38 zero-diff parity checks vs stock bcftools 1.25 across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on 50k x 20-sample cohort VCF.gz: view -f PASS -v snps 3.91x, view -G 2.96x, view -O z -t 4 2.70x, query 1.87x."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

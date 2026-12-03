@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-pyfaidx",
+  "display_name": "kd-pyfaidx",
+  "cli_name": "kd-pyfaidx",
+  "codename": "KaiIndex",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "RAM-aware PyO3 Rust cp311-abi3 FASTA and BGZF (.fai/.gzi) indexing and slicing derivative of pyfaidx v0.9.3 with host/cgroup memory detection, streaming BED CLI extraction, and chunked iter_fetch_many().",
+  "license": {
+    "spdx": "BSD-3-Clause",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream BSD-3-Clause copyright preserved (Copyright 2015, The Johns Hopkins University); bundles 27 permissive Cargo crates (MIT, Apache-2.0, Unlicense, Unicode-3.0) with 0 libhts linkage and ships LICENSE and THIRD_PARTY_NOTICES.md in wheels and sdist."
+  },
+  "upstream": {
+    "name": "pyfaidx",
+    "version": "0.9.3",
+    "repository": "https://github.com/mdshw5/pyfaidx",
+    "commit": "aa63515a2f32e66b91e86e234cf1f89f5c29f9b4"
+  },
+  "version": {
+    "release_version": "0.1.0rc3",
+    "baseline_commit": "9496cef86d8bf95a6668d8c47ab3c53f96b3fa00",
+    "rc_commit": "1ecc4cfd8ecde121b174a83ebb4c9edb731aeed6"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, Python 3.12, v0.1.0rc3 at 29f9f5ebd87beddafb3c85a0353da673b5ecd53f, 0 libhts) and GitHub Actions macos-15 (prior 3-platform CI run 46260666788 at v0.1.0rc2 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 synthetic 20 Mb: 20k BED CLI 7.65x plain / 8.15x at 8M budget (13.63 MiB phys). Public Ensembl 113 GRCh38 real 248.96 Mb human chr1 qualification (241 MiB plain / 60 MiB BGZF, 0 diffs across .fai/.gzi/10,000 fetches): plain .fai build 12.79x op (5.29x wall) at 13.5 MiB; BGZF .fai+.gzi build 20.87x op (12.18x wall) at 22.4 MiB (17.5 MiB at 8M); 10k BGZF fetch_many 15.55x op default (80.2 MiB) / 9.19x op at 8M (48.0 MiB); 10k BGZF loop at 8M uses 20.1 MiB (< pyfaidx 24.0 MiB). v0.1.0rc3 fixes CLI bogus --memory-budget parser.error exit 2 (28 passed, 1 skipped, 0 libhts)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46260666788 at 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built cp311/cp312/cp313 wheels and sdist, passed 19/19 Rust tests, 252 coexistence pytest cases, and 0-diff parity under Rust default and KAIINDEX_FORCE_PYTHON=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46260666788 at 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built cp311/cp312/cp313 wheels and sdist, passed 19/19 Rust tests, 252 coexistence pytest cases, and 0-diff parity under Rust default and KAIINDEX_FORCE_PYTHON=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Automatic host and Linux cgroup v2/v1 available-RAM detection scales BGZF LRU cache (2 to 16 MiB), streaming CLI chunk size (256 to 512), and worker thread cap (4 to 8), with explicit --memory-budget and KAIINDEX_MEMORY_BUDGET overrides."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; immutable v0.1.0rc1 tag preserved alongside RAM-aware v0.1.0rc2."
+  },
+  "upstream_contributions": [
+    "kaiindex-001",
+    "kaiindex-002"
+  ],
+  "limitations": [
+    "In low-RAM single-query random BGZF loops (KAIINDEX_MEMORY_BUDGET=8M, 2 MiB LRU cache), random seeks across a 20 Mb BGZF file thrash the 2 MiB cache (0.8115 vs 0.6927 s stock) while staying below stock RAM (19.67 vs 23.58 MiB); batched iter_fetch_many stays 2.92x faster at 23.38 MiB.",
+    "Real human GRCh38 248.96 Mb chr1 qualification verified plain and BGZF indexing plus 10,000 fetches on Apple M5 Pro; full 3.1 Gb multi-chromosome human FASTA and bare-metal Linux throughput remain untested."
+  ]
+}

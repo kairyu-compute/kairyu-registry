@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-mummer4-001",
+  "project": "kd-mummer4",
+  "title": "Zero-autotools ARM64 C++17 build, nucmer --batch aligner.reset() RAM fix, promer.pl bug fixes, Artistic-2.0 kd-* launcher, --doctor, and --memory-budget for MUMmer 4.0.1",
+  "upstream_version": "4.0.1",
+  "upstream_commit": "eb734606f2d516f42a0e0dce7a116bfb88ec1ebf",
+  "description": "Adds zero-autotools portable Makefile (HAVE_OPENMP=0/1), fixes nucmer_main.cc --batch double-allocation bug via aligner.reset(), fixes promer.pl placeholder and -qthreads 1 bugs, adds ARM64 yield hint in dset.hpp, and provides Artistic-2.0 Section 4(b) renamed kd-* launcher.",
+  "problem_evidence": [
+    "Stock MUMmer 4.0.1 requires autotools/yaggo, double-allocates suffix arrays across --batch iterations in nucmer_main.cc, and carries promer.pl placeholder crashes."
+  ],
+  "implementation": "Added portable Makefile, kd-mummer4 native launcher over libexec/, CHANGES_FROM_UPSTREAM.md, and targeted C++/Perl fixes preserving 0 alignment diffs.",
+  "scientific_tests": [
+    "CI run 46429779842 passed 19/19 0-diff checks under both HAVE_OPENMP=0 and HAVE_OPENMP=1 across nucmer, delta-filter, show-coords, show-snps, mummer, dnadiff, and promer on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: mummer -mum 1.053x (0.4276->0.4059 s), nucmer --memory-budget 32M cuts RAM 21.1% (36.91->29.11 MiB), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "artistic-2.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

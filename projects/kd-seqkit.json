@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-seqkit",
+  "display_name": "kd-SeqKit",
+  "cli_name": "kd-seqkit",
+  "codename": "KishuSeq",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT SeqKit v2.14.0 flavor preserving all upstream Go subcommands while linking an 18-crate Rust static library via CGo accelerating stats, fq2fa, seq, fx2tab, rmdup, and sort with advisory spill memory budgets.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Wei Shen and Oxford Nanopore Technologies); 18 permissive Rust crates (MIT, Apache-2.0, Zlib, Unlicense) and 52 audited Go modules (0 copyleft-only; freetype FTL elected) documented in THIRD_PARTY_NOTICES.md."
+  },
+  "upstream": {
+    "name": "SeqKit",
+    "version": "2.14.0",
+    "repository": "https://github.com/shenwei356/seqkit",
+    "commit": "facf0f7120483f9e39725c66dd83f5f14e048afd"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "facf0f7120483f9e39725c66dd83f5f14e048afd",
+    "rc_commit": "e253946129ba8858a14fbf3892c8c744c86b0350"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46254985617 at e253946129ba8858a14fbf3892c8c744c86b0350)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon across 14 long-read and 250k short-read FASTQ.gz workloads: faster and lower peak physical RAM than pinned stock seqkit v2.14.0 on all 14/14 workloads with 0 byte diffs (reads_short rmdup -s 3.31x at 20.8 vs 59.2 MiB, sort -l 2.84x at 114.7 vs 367.6 MiB, seq -m 4000 -r -p 1.49x at 12.4 vs 67.0 MiB / 5.41x lower RAM, reads_long rmdup -s 1.61x at 13.4 vs 49.7 MiB, stats/fq2fa/fx2tab 1.36x to 1.56x); 82/82 parity checks passed."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46254985617 at e253946129ba8858a14fbf3892c8c744c86b0350)",
+      "validation_date": "2026-11-29",
+      "notes": "Built native CGo+Rust binary, passed Rust and Go tests and 82/82 byte-for-byte parity checks under default and KISHUSEQ_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46254985617 at e253946129ba8858a14fbf3892c8c744c86b0350)",
+      "validation_date": "2026-11-29",
+      "notes": "Built native CGo+Rust binary, passed Rust and Go tests and 82/82 byte-for-byte parity checks under default and KISHUSEQ_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Compact 128-bit XxHash3 deduplication, 4 MiB SlabArena sort, and optional --memory-budget 64-partition spill in rmdup and k-way external merge sort."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; KISHUSEQ_FORCE_UPSTREAM=1 and purego build tag preserve unmodified upstream Go execution."
+  },
+  "upstream_contributions": [
+    "kishuseq-001"
+  ],
+  "limitations": [
+    "Rust CGo fast paths accelerate stats, fq2fa, seq, fx2tab, rmdup, and sort; remaining ~35 seqkit subcommands route directly through unmodified upstream Go code.",
+    "All timed benchmarks are synthetic Apple M5 Pro runs; multi-gigabyte public FASTQ and bare-metal Linux runs remain untested."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kleekaite-001",
+  "project": "kd-edta",
+  "title": "macOS/ARM64 POSIX portability, sourceless bin/fffx removal, --doctor engine audit, Kairyu PATH shims, and --memory-budget / JVM heap caps for EDTA v2.3.5",
+  "upstream_version": "2.3.5",
+  "upstream_commit": "1863b320bd4a219ed21249fa1e7a2ed9b0446487",
+  "description": "GPL-3.0 patch series and zero-dependency Python CLI for oushujun/EDTA v2.3.5 replacing GNU grep -P with POSIX grep -E, adding portable bin/run_with_timeout.pl, clamping RepeatMasker -pa >= 1, fixing cleanup_tandem.pl -trf 0, wiring KLEEKAITE_JAVA_XMX for HelitronScanner, removing sourceless x86-64 bin/fffx, and integrating native Kairyu Bio PATH shims.",
+  "problem_evidence": [
+    "Stock EDTA v2.3.5 relied on GNU grep -P and Linux timeout, divided RepeatMasker -pa to 0 when -t < 4, hardcoded 4x -Xmx10g (40 GiB) HelitronScanner JVMs, committed an unreferenced sourceless x86-64 Linux ELF binary bin/fffx, and lacked an Apple Silicon dependency doctor."
+  ],
+  "implementation": "Added kleekaite/ package, bin/kleekaite, bin/run_with_timeout.pl, pyproject.toml, tests/test_kleekaite.py, removed bin/fffx, and patched EDTA_raw.pl, bin/{cleanup_TE,cleanup_nested,cleanup_nested_old,TE_purifier,filter_helitronscanner,flanking_filter,make_panTElib,cleanup_tandem}.pl, and bin/run_helitron_scanner.py.",
+  "scientific_tests": [
+    "CI run 46268661377 verified 78/78 active Perl scripts with perl -c, --doctor, --memory-budget 512M clamping, and 7/7 pytest tests across macos-15, ubuntu-24.04-arm, and ubuntu-24.04; local differential parity passed 6/6 utility pipelines vs stock EDTA v2.3.5 with 0 byte diffs."
+  ],
+  "performance_tests": [
+    "Verified --memory-budget clamping (auto / 4G / 512M) and native ARM64 TollerTR execution inside cleanup_tandem.pl; full multi-detector EDTA.pl --step all runtime benchmarking awaits an environment with all 14 external TE structural detectors installed."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (CI + local parity verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "gpl-3.0-verified-fffx-removed",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

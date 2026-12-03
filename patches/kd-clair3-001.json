@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-clair3-001",
+  "project": "kd-clair3",
+  "title": "ARM64 NEON SSW realigner, portable setuptools-free libclair3 build, free_memory/Py3.12+ fixes, --doctor, and --memory-budget for Clair3 v2.0.6",
+  "upstream_version": "2.0.6",
+  "upstream_commit": "aa4bb3773a54fe1e2ddad5b210dfe92f14945635",
+  "description": "Adds ARM64 NEON SSW realigner (ssw_neon.h), portable setuptools-free build.py/Makefile with zero -march=native, fixes free_memory symbol export and Python 3.12+ LooseVersion in CheckEnvs.py, and ships kd-clair3 wrapper with --doctor, --dry-run, and --memory-budget.",
+  "problem_evidence": [
+    "Stock Clair3 v2.0.6 uses x86 SSE2 SSW headers, breaks on Python 3.12+ distutils LooseVersion, and lacks native Apple Silicon ARM64 libclair3 builds or memory-budgeted chunk planning."
+  ],
+  "implementation": "Added ssw_neon.h, portable Makefile/build.py, CheckEnvs.py fix, and kd-clair3 CLI while keeping model blobs unbundled.",
+  "scientific_tests": [
+    "CI run 46430034135 passed 20/20 0-diff parity checks across pileup, full-alignment (incl. Dorado mv & phased matrices), NEON/SSE2 realigner, and CLI/dry-run across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: bit-exact parity across Canidae 4M/2M (-3.3% RAM) and real GIAB HG002 chr21 2M/1M C pileup + FA tensor generation (0.99x-1.01x wall, 0 diffs)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "bsd-3-clause-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

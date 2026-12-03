@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-hifiasm-001",
+  "project": "kd-hifiasm",
+  "title": "Portable ARM64 NEON SIMD shim, libdeflate BGZF/gzip reader, --doctor, and RAM-aware --memory-budget for hifiasm 0.25.0",
+  "upstream_version": "0.25.0",
+  "upstream_commit": "ec9a8b222d149d25b7355e83765698640d59b189",
+  "description": "Adds kd_simd_neon.h (12 SSE4.2 intrinsics with portable scalar fallback), libdeflate BGZF/gzip I/O (kd_gzio.{h,c} with zlib fallback), --doctor, and advisory --memory-budget mapping onto bloom-filter -f bits and thread limits.",
+  "problem_evidence": [
+    "Stock hifiasm 0.25.0 relies on x86 SSE4.2 intrinsics and defaults to a 37-bit bloom filter that OOMs 8-16 GiB Apple Silicon and Linux laptops."
+  ],
+  "implementation": "Added kd_simd_neon.h, kd_gzio.{h,c}, advisory budget planner, and portable Makefile rules preserving 0 byte diffs across all 5 GFA outputs.",
+  "scientific_tests": [
+    "CI run 46430429768 and local verification passed 0 byte diffs across all 5 GFA outputs on asm_reads_400kb.fastq.gz across macos-15, ubuntu-24.04-arm, and ubuntu-24.04."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 1.185x faster than x86_64 hifiasm 0.25.0 (7.2082->6.0827 s, 215.02 MiB phys, 0 GFA diffs)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

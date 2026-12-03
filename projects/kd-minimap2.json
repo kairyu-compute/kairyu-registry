@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-minimap2",
+  "display_name": "kd-minimap2",
+  "cli_name": "kd-minimap2",
+  "codename": "WhippetMap",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT minimap2 v2.31 flavor adding portable ARM64 NEON vextq_s8 DP shifts, deterministic parallel per-contig sketching, bounded-RAM libdeflate BGZF/gzip streaming, and advisory --memory-budget index/minibatch sizing.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Dana-Farber Cancer Institute and Broad Institute); links only MIT libdeflate and zlib alongside system libc; LICENSE.txt and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "minimap2",
+    "version": "2.31",
+    "repository": "https://github.com/lh3/minimap2",
+    "commit": "3c28777e7e2dcc90f825de1b9f17a89cca7d4452"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "3c28777e7e2dcc90f825de1b9f17a89cca7d4452",
+    "rc_commit": "68b74f82ba677469333aa69a73097c8a1eff26ec"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255505152 at 68b74f82ba677469333aa69a73097c8a1eff26ec)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 20 Mb: -x sr 1.32x, -ax map-ont 1.25x to 1.26x (-38.7% RAM at --memory-budget 256M), 23/23 checks 0 diffs. Public GIAB HG002 real-data qualification (4,000 chr21 HiFi reads, 57.3 Mb, -ax map-hifi -t 4, 4,053 alignments, 0 SAM diffs): 1.22x faster default (2.540->2.079 s, 540.1->453.9 MiB) and 1.27x faster with -20.1% RAM under --memory-budget 512M (1.999 s, 431.4 MiB)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255505152 at 68b74f82ba677469333aa69a73097c8a1eff26ec)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified portable ARM64 NEON auto-detection, libdeflate linkage, 23/23 zero-diff parity checks, and HAVE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255505152 at 68b74f82ba677469333aa69a73097c8a1eff26ec)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified portable x86-64 SSE4.1/SSE2 dispatch, libdeflate linkage, 23/23 zero-diff parity checks, and HAVE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> automatically tunes split-index -I, minibatch -K, and --cap-kalloc while honoring explicit user overrides; cut 20 Mb ONT peak physical footprint 38.7% under 256M budget."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; small self-contained C patches suitable for upstream minimap2 review."
+  },
+  "upstream_contributions": [
+    "whippetmap-001"
+  ],
+  "limitations": [
+    "In default unbudgeted mode on 20 Mb plain-FASTA ONT mapping, parallel sketch buffers and 1 MiB stdout buffering raise physical footprint slightly (+11.5% on plain ref, -5.0% on BGZF ref); --memory-budget caps it cleanly.",
+    "Real GIAB HG002 chr21 HiFi qualification verified 4,053 alignments with 0 SAM diffs on Apple M5 Pro; full 3.1 Gb human split-index 8/16 GiB laptop runs and bare-metal Linux throughput remain untested."
+  ]
+}

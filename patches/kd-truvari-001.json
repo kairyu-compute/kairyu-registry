@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-truvari-001",
+  "project": "kd-truvari",
+  "title": "Side-by-side kd_truvari package, PyO3 abi3-py311 Rust matching core, kd-bcftools/kd-sniffles2 integration, --doctor, and --memory-budget for Truvari v5.5.0",
+  "upstream_version": "5.5.0",
+  "upstream_commit": "fa97db45fd8a892953f9196408b3966427bf4b1e",
+  "description": "Builds isolated kd_truvari namespace with PyO3 abi3-py311 Rust core accelerating SV sequence-similarity and dense cluster matching (KD_TRUVARI_FORCE_PYTHON=1 fallback, 0 libhts) plus --doctor and --memory-budget.",
+  "problem_evidence": [
+    "Stock Truvari v5.5.0 spends substantial Python CPU time in dense VNTR pairwise matching and lacks memory-budget controls or side-by-side Kairyu tool detection."
+  ],
+  "implementation": "Added crates/kd-truvari-core across 20 permissive Cargo crates, side-by-side kd_truvari CLI, and 39 differential parity tests.",
+  "scientific_tests": [
+    "CI run 46431130841 passed 5/5 Rust tests, 7/7 pytest, and 0-diff bench/collapse parity (including real GIAB HG002 chr1/chr21 locally) across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 2.085x dense VNTR clusters (-8.9% RAM), 1.358x 2k SV bench, 1.330x collapse (-10.2% RAM), 1.183x real GIAB HG002 chr21 (-6.8% RAM), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

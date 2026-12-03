@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kp-mmseqs2-001",
+  "project": "kp-mmseqs2",
+  "title": "Apple Clang libomp CMake fix, portable ARM64 NEON + offline block-aligner build, --doctor, and --memory-budget wrapper for MMseqs2 20-ae60e",
+  "upstream_version": "20-ae60e",
+  "upstream_commit": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+  "description": "Fixes Apple Clang Homebrew libomp detection/linkage in src/CMakeLists.txt, enforces portable -DHAVE_ARM8=1 -DNATIVE_ARCH=0 NEON builds with offline Rust block-aligner, and adds kp-mmseqs2 wrapper with --doctor and --memory-budget.",
+  "problem_evidence": [
+    "Stock MMseqs2 CMake fails to link Homebrew libomp cleanly on Apple Clang and requires manual --split-memory-limit / -k tuning to avoid 8+ GiB OOMs on laptops."
+  ],
+  "implementation": "Patched src/CMakeLists.txt and added kp-mmseqs2 wrapper setting --split-memory-limit, safe --threads, --remove-tmp-files 1, and low-RAM nucleotide k-mer guards.",
+  "scientific_tests": [
+    "CI run 46432736558 verified 0 sorted line diffs vs stock MMseqs2 20-ae60e across protein easy-search, translated DNA-vs-protein, nucleotide --search-type 3, and easy-linclust on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-t 4): protein easy-search 0.9545 s (868.4 MiB), translated search 3.3644 s (872.1 MiB), easy-linclust 2G budget 0.4625 s (6.2 MiB), 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

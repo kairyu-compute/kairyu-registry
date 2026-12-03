@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kaiindex-001",
+  "project": "kd-pyfaidx",
+  "title": "PyO3 Rust cp311-abi3 mmap FASTA and parallel libdeflater BGZF .fai/.gzi engine",
+  "upstream_version": "0.9.3",
+  "upstream_commit": "aa63515a2f32e66b91e86e234cf1f89f5c29f9b4",
+  "description": "Side-by-side BSD-3-Clause pyfaidx derivative adding a zero-libhts PyO3 cp311-abi3 Rust core for SIMD .fai/.gzi indexing, mmap FASTA slicing, bounded LRU BGZF random access, and KAIINDEX_FORCE_PYTHON=1 fallback.",
+  "problem_evidence": [
+    "Pure-Python pyfaidx and Bio.bgzf spend excessive CPU in line-by-line newline stripping and single-block zlib seeks during bulk BED extraction and BGZF random access."
+  ],
+  "implementation": "Added crates/kaiindex-core (fai.rs, bgzf.rs, reader.rs, complement.rs, cli_fast.rs) across 27 permissive Cargo crates with 0 libhts linkage.",
+  "scientific_tests": [
+    "CI run 46254810483 passed Rust unit tests, 245 coexistence pytest cases alongside pyfaidx==0.9.3, and 0-diff parity vs pyfaidx and samtools faidx on all 3 platforms."
+  ],
+  "performance_tests": [
+    "20k BED CLI extraction up to 8.9x faster and BGZF indexing up to 21.3x faster in-process vs stock pyfaidx 0.9.3."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "bsd-3-clause-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

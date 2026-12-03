@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-megahit",
+  "display_name": "kd-MEGAHIT",
+  "cli_name": "kd-megahit",
+  "codename": "KuvaszMeta",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "GPL-3.0-only Apple Silicon ARM64 and RAM-aware derivative of voutcn/megahit r20261126 (v1.2.9) fixing a real upstream LLVM libomp heap-buffer-overflow in Lv1FetchAndSortLaunchMt(), macOS sched_getaffinity and ARM64 popcnt crashes, and adding --doctor and exact-byte --memory-budget with 0 contig diffs.",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream GPL-3.0 license (LICENSE, Copyright (C) 2014 - 2015 The University of Hong Kong & L3 Bioinformatics Limited) preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled libraries, libomp (Apache-2.0 WITH LLVM-exception), and zlib."
+  },
+  "upstream": {
+    "name": "MEGAHIT",
+    "version": "1.2.9",
+    "repository": "https://github.com/voutcn/megahit",
+    "commit": "80d4ab664e959ac4067e8e4c48d11fa8d9b5819a"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "80d4ab664e959ac4067e8e4c48d11fa8d9b5819a",
+    "rc_commit": "784557c0ec32caaf55dedf8ff94ab5399b8be251"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430808250 job 141889762154 at 784557c0ec32caaf55dedf8ff94ab5399b8be251)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on 200 kb prokaryotic paired reads (20,000 pairs): deterministic -t 1 1.9653 s (297.20 MiB phys, 1 contig 199,958 bp, 0 canonical contig diffs vs stock megahit r20261126), and --memory-budget 2G -t 4 1.0596 s (303.84 MiB phys, 1.855x vs -t 1, identical 199,958 bp contig); 5/5 --test -t 4 passes under Apple Clang libomp."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430808250 job 141889762049 at 784557c0ec32caaf55dedf8ff94ab5399b8be251)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430808250 verified portable ARM64 and x86-64 builds, cgroup v2/v1 RAM detection, --test -t 4 stability, and 0 canonical contig diffs vs stock megahit r20261126; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430808250 job 141889761476 at 784557c0ec32caaf55dedf8ff94ab5399b8be251)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430808250 verified portable ARM64 and x86-64 builds, cgroup v2/v1 RAM detection, --test -t 4 stability, and 0 canonical contig diffs vs stock megahit r20261126; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> queries host/cgroup RAM and maps directly onto MEGAHIT's exact -m <bytes> memory ceiling and safe -t thread count."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance strictly under GPL-3.0; Lv1FetchAndSortLaunchMt() atomic cursor fix and macOS/ARM64 fixes are directly upstreamable to voutcn/megahit."
+  },
+  "upstream_contributions": [
+    "kd-megahit-001"
+  ],
+  "limitations": [
+    "Retains upstream GPL-3.0 copyleft license; cannot be relicensed permissively.",
+    "Timed benchmarks use 150-200 kb bacterial paired-read fixtures on Apple M5 Pro; complex multi-gigabyte soil/gut metagenomes and bare-metal Linux throughput remain untested."
+  ]
+}

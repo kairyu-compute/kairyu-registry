@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-prodigal",
+  "display_name": "kd-Prodigal",
+  "cli_name": "kd-prodigal",
+  "codename": "TervurenCDS",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "GPL-3.0-or-later Prodigal v2.6.3 flavor adding multi-threaded pthreads metagenome and contig scoring (-T), native libdeflate .fa.gz input, advisory --memory-budget, and Ubuntu FORTIFY_SOURCE=3 overlapping-sprintf UB fixes with 0 byte diffs.",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream GPL-3.0-or-later copyright preserved (Copyright (C) 2007-2016 University of Tennessee / UT-Battelle, Doug Hyatt); links only GPL-3.0-compatible MIT libdeflate and zlib; LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "Prodigal",
+    "version": "2.6.3",
+    "repository": "https://github.com/hyattpd/Prodigal",
+    "commit": "004218fbeb2cf54fe12d88ec2eede6a27d70ebf7"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "004218fbeb2cf54fe12d88ec2eede6a27d70ebf7",
+    "rc_commit": "1fe09f5837928ad820cbdc9d25a9b7e9358108fa"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46259585214 at 1fe09f5837928ad820cbdc9d25a9b7e9358108fa, -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 proc_tree_mon vs stock Prodigal v2.6.3: 4 Mb 40-contig metagenome (-p meta) 37.84x faster at -T 8 (17.1308->0.4527 s, 94.5->81.5 MiB phys), 38.26x with --memory-budget 128M (0.4477 s), 25.12x at -T 4 (0.6821 s), 8.16x single-threaded -T 1 (2.0992 s, 38.9 MiB phys, -58.8% RAM), direct .fa.gz -T 8 37.34x (17.1946->0.4605 s), and 500 kb -p single 4.53x (0.3079->0.0680 s, 74.9->19.7 MiB phys, -73.7% RAM); 44/44 byte-for-byte parity checks passed with 0 diffs."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46259585214 at 1fe09f5837928ad820cbdc9d25a9b7e9358108fa, -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled with 0 warnings under -Werror and Ubuntu FORTIFY_SOURCE=3, passed 44/44 libdeflate and 44/44 zlib fallback parity checks with 0 diffs including UpsScr scores on AArch64; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46259585214 at 1fe09f5837928ad820cbdc9d25a9b7e9358108fa, -Werror)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled with 0 warnings under -Werror and Ubuntu FORTIFY_SOURCE=3, passed 44/44 libdeflate and 44/44 zlib fallback parity checks with 0 diffs; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> caps concurrent contig worker batch memory during multi-threaded metagenomic and multi-contig execution."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance under GPL-3.0-or-later; self-contained C patches suitable for upstream Prodigal review."
+  },
+  "upstream_contributions": [
+    "tervurencds-001"
+  ],
+  "limitations": [
+    "Retains upstream GPL-3.0-or-later copyleft license.",
+    "All timed benchmarks use synthetic 500 kb single-genome and 4 Mb 40-contig metagenome fixtures on Apple M5 Pro; real metagenomic assemblies and bare-metal Linux throughput remain untested."
+  ]
+}

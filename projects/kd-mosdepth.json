@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-mosdepth",
+  "display_name": "kd-mosdepth",
+  "cli_name": "kd-mosdepth",
+  "codename": "CorgiCov",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Zero-libhts pure-Rust BAM coverage engine compatible with mosdepth v0.3.15 using parallel libdeflater BGZF/BAM streaming and bounded tiled coverage arrays with advisory --memory-budget support.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Copyright (c) 2017 Brent Pedersen); bundles 12 permissive Cargo crates (MIT, Apache-2.0, Unlicense) with 0 libhts linkage and includes LICENSE and THIRD_PARTY_NOTICES.md."
+  },
+  "upstream": {
+    "name": "mosdepth",
+    "version": "0.3.15",
+    "repository": "https://github.com/brentp/mosdepth",
+    "commit": "aa285a8d103de4982cbb2ffcef249c2b97ed09ca"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "aa285a8d103de4982cbb2ffcef249c2b97ed09ca",
+    "rc_commit": "045b817ece2d1a7bd27555f92cd75bbc39bd6baf"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46255133266 at 045b817ece2d1a7bd27555f92cd75bbc39bd6baf, 0 libhts linkage)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 20 Mb: 0.0659 s (-t 8) and 13.53 MiB at --memory-budget 8M. Public GIAB HG002 real-data qualification: on full 248.96 Mb GRCh38 chr1, per-base -t 4 finishes in 0.411 s at 27.9 MiB (0.458 s at 14.0 MiB under --memory-budget 8M vs ~950 MiB dense int32, 20.17x faster than samtools depth); on 46.71 Mb chr21, 0.656 s / 28.3 MiB (14.6 MiB at 8M budget, 2.99x faster than samtools depth); 0 diffs across all 46,709,983 chr21 and 10,000,000 chr1 bases."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46255133266 at 045b817ece2d1a7bd27555f92cd75bbc39bd6baf, 0 libhts)",
+      "validation_date": "2026-11-29",
+      "notes": "Built native linux_aarch64 binary, passed 7/7 Rust tests and differential parity against samtools depth and bedtools genomecov; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255133266 at 045b817ece2d1a7bd27555f92cd75bbc39bd6baf, 0 libhts)",
+      "validation_date": "2026-11-29",
+      "notes": "Passed 43/43 exact file comparisons with 0 diffs directly against the official brentp/mosdepth v0.3.15 release binary across 9 CLI scenarios (--by, -T, -q, -x, -m, -a, --exclude-tag, MOSDEPTH_PRECISION, --memory-budget 512K); Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "Fixed tile/window sweep replaces upstream 4*chrom_len dense int32 whole-chromosome allocation; --memory-budget 8M held peak physical memory to 13.53 MiB on 20 Mb 4-contig BAM and 13.44 MiB on 5 Mb 36x BAM."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; serves as Consumer #3 validating shared kairyu-bam-io parallel BGZF/BAM streaming alongside LagottoSV and ShibaHap."
+  },
+  "upstream_contributions": [
+    "corgicov-001"
+  ],
+  "limitations": [
+    "Stock mosdepth v0.3.15 ships no native macOS arm64 binary, so local macOS timings compare against samtools depth and bedtools genomecov while Linux x86-64 CI verifies 43/43 exact output parity against stock mosdepth v0.3.15.",
+    "CRAM and d4 output modes are not implemented in 0.1.0rc1; BAM inputs and BGZF BED + CSI outputs are verified.",
+    "Real human GIAB HG002 qualification verified 0 diffs across full 46.7 Mb chr21 and 249 Mb chr1 slices on Apple M5 Pro; full 119 GiB WGS BAMs and bare-metal Linux throughput remain untested."
+  ]
+}

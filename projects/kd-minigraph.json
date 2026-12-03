@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-minigraph",
+  "display_name": "kd-minigraph",
+  "cli_name": "kd-minigraph",
+  "codename": "GreyhoundPG",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 NEON and RAM-aware derivative of lh3/minigraph v0.21 fixing hardcoded x86 -msse4 Makefile flags, enabling ARM64 NEON miniwfa extension, libdeflate parallel BGZF/gzip reading, --doctor, and --memory-budget (-58.8% RAM on 16k long reads) with 0 GFA/GAF diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE.txt, Copyright (c) 2019- Dana-Farber Cancer Institute, Heng Li) preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled klib, sys.c Win32 snippet, libdeflate, and zlib."
+  },
+  "upstream": {
+    "name": "minigraph",
+    "version": "0.21",
+    "repository": "https://github.com/lh3/minigraph",
+    "commit": "7e3e65c5e55a10e2968f32cef5c04eee9330521b"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "7e3e65c5e55a10e2968f32cef5c04eee9330521b",
+    "rc_commit": "b0cf256927cb3ba097bc82cfa2be5ee79163e676"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46427609440 job 141878571842 at b0cf256927cb3ba097bc82cfa2be5ee79163e676)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock minigraph v0.21: synthetic 16k long reads 1.124x default and 1.155x / -58.8% RAM at 256M. Real Ensembl 113 3-strain mouse chr19 pangenome (GRCm39 + CAST/EiJ + DBA/2J, 0 GFA/BED/GAF diffs): natural-gap 168.98 Mb (N=3) --call 1.078x faster and -15.4% RAM (1.86->1.73 s, 1,024.9->867.3 MiB, 130 bubbles), -x asm -c --memory-budget 512M cuts RAM 28.4% (1,392.2->996.4 MiB, 3.20->3.25 s, 4,610 GAF rows), -cxggs 5.94->6.23 s (0.953x, 1,431.0 MiB at 512M, 311 segs / 440 links); full unsplit 181.28 Mb (N=1) 0 diffs (11,502 segs, 4,554 calls; -cxggs 269.53->310.56 s = 0.868x due to miniwfa NEON->GPR vgetq_lane_u64 overhead on short <8 bp exact runs)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46427609440 job 141878571290 at b0cf256927cb3ba097bc82cfa2be5ee79163e676)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46427609440 verified auto-detected ARM64 NEON (ubuntu-24.04-arm) and x86-64 SSE4.1 (ubuntu-24.04) builds plus 21/21 (libdeflate) and 17/17 (zlib fallback) 0-diff parity checks; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46427609440 job 141878571969 at b0cf256927cb3ba097bc82cfa2be5ee79163e676)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46427609440 verified auto-detected ARM64 NEON (ubuntu-24.04-arm) and x86-64 SSE4.1 (ubuntu-24.04) builds plus 21/21 (libdeflate) and 17/17 (zlib fallback) 0-diff parity checks; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> bounds -K minibatch size and thread count so sequence-to-graph mapping fits comfortably on 8-16 GiB machines (-58.8% peak phys under 256M budget)."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; portable ARM64 Makefile detection and libdeflate BGZF reader are clean candidates for upstream lh3/minigraph."
+  },
+  "upstream_contributions": [
+    "kd-minigraph-001"
+  ],
+  "limitations": [
+    "Real Ensembl 113 3-strain mouse chr19 qualification uncovered a 4.7%-15.2% base-level -c alignment slowdown on diverged/gapped wavefronts (0.953x natural-gap -cxggs, 0.868x unsplit 181.3 Mb -cxggs) caused by two NEON->GPR vgetq_lane_u64 transfers per 16B step in miniwfa.c:wf_extend1_padded (scheduled for hybrid GPR+NEON fix in v0.1.0rc2).",
+    "On a 61.4 Mb mammalian chromosome graph, the minimizer hash index establishes a ~1.0 GiB RAM floor even under --memory-budget 512M (peaking at 996.4 MiB), and unsplit draft scaffold N-gaps cause a 45x wall-time penalty; HPRC whole-human pangenomes and bare-metal Linux throughput remain untested."
+  ]
+}

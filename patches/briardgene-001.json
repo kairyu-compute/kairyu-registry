@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "briardgene-001",
+  "project": "kd-augustus",
+  "title": "macOS executable/config discovery fix, zero-Boost/MySQL build defaults, deterministic multi-contig runner (-T), gzip/stdin streaming, and --memory-budget for AUGUSTUS v3.6.0",
+  "upstream_version": "3.6.0",
+  "upstream_commit": "ed9e443d3de87d17715a2edad19de4a39ad4e097",
+  "description": "Portable C++ and Python wrapper series for Gaius-Augustus/Augustus v3.6.0 fixing macOS findLocationOfSelfBinary() via _NSGetExecutablePath + realpath(), defaulting optional Boost/MySQL/SQLite/CGP flags to false, and adding deterministic longest-first multi-contig execution with advisory --memory-budget while changing 0 lines in the HMM/CRF gene-model core.",
+  "problem_evidence": [
+    "Stock AUGUSTUS v3.6.0 fails on macOS when AUGUSTUS_CONFIG_PATH is unset, drags in Boost/MySQL/GSL/lp_solve in default builds, runs single-threaded by default without memory bounds, and rejects .fa.gz and stdin without Boost."
+  ],
+  "implementation": "Patched src/properties.cc, common.mk, src/Makefile, Makefile, and added scripts/briardgene and tests/ci_briardgene_parity.py with Artistic License Sections 3-4 notices.",
+  "scientific_tests": [
+    "CI run 46267504919 verified 0 lines changed across all core HMM/CRF files, OS-only library linkage, and 14/14 zero-diff gene/exon/intron parity checks across macos-15, ubuntu-24.04-arm, and ubuntu-24.04."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (8x80 kb = 640 kb human model): plain -T 8 4.99x faster (2.6884->0.5385 s), .fa.gz -T 8 5.09x faster (2.7052->0.5311 s), --memory-budget 512M bounded to 77.49 MiB (2 PIDs), 0 diffs across 31 genes / 114 CDS exons / 83 introns."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "artistic-1.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

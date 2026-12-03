@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "whippetmap-001",
+  "project": "kd-minimap2",
+  "title": "Portable ARM64 NEON vextq_s8 shifts, parallel per-contig sketching, libdeflate FASTQ streaming, and advisory --memory-budget",
+  "upstream_version": "2.31",
+  "upstream_commit": "3c28777e7e2dcc90f825de1b9f17a89cca7d4452",
+  "description": "Upstreamable C improvements to minimap2 v2.31 adding automatic ARM64 NEON Makefile detection, direct NEON byte-carry DP shifts, deterministic parallel sketching, bounded libdeflate BGZF/gzip input streaming, and --memory-budget.",
+  "problem_evidence": [
+    "Single-threaded zlib gzread bottlenecks fast presets on gzipped inputs, ARM64 NEON DP shifts emit extra ext.16b instructions, and users lack an explicit --memory-budget flag for 8-16 GiB laptops."
+  ],
+  "implementation": "Updated Makefile, ksw2_*_sse.c, index.c, lchain.c, bseq.c, kseq.h, main.c, and added whippet_io.c with WHIPPETMAP_FORCE_ZLIB=1 and HAVE_LIBDEFLATE=0 fallbacks.",
+  "scientific_tests": [
+    "CI run 46255505152 passed 23/23 zero-diff SAM/PAF parity checks (including 250k short reads and 16k ONT reads) on all 3 platforms with and without libdeflate."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 1.32x -x sr -t 8, 1.25x to 1.26x -ax map-ont -t 8, and -38.7% peak phys RAM under --memory-budget 256M (1.10x faster than unbudgeted default)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

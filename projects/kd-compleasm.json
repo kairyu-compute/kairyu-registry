@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-compleasm",
+  "display_name": "kd-compleasm",
+  "cli_name": "kd-compleasm",
+  "codename": "SpanielQC",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "Apache-2.0 side-by-side derivative of huangnengCSU/compleasm v0.2.10 binding Kairyu kd-miniprot with Pareto-safe --memory-budget (capped at -M <= 3), ThreadPoolExecutor hmmsearch dispatch (5.02x faster mock BUSCO run, 2.46x less RAM), space-safe subprocesses, and 0 byte diffs.",
+  "license": {
+    "spdx": "Apache-2.0",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream Apache-2.0 license (LICENSE, Neng Huang) and LICENSE-BUSCO (MIT taxonomy logic, Evgeny Zdobnov; CC-BY-ND-4.0 OrthoDB datasets kept external and downloaded on demand) preserved verbatim; pure Python py3-none-any wheel with 0 vendored binaries."
+  },
+  "upstream": {
+    "name": "compleasm",
+    "version": "0.2.10",
+    "repository": "https://github.com/huangnengCSU/compleasm",
+    "commit": "a275e9f40ef595e6d2c30dabc0ad75d6490ae923"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "a275e9f40ef595e6d2c30dabc0ad75d6490ae923",
+    "rc_commit": "1c3b9f398f97e3c5e37bc7aed66bb29585c809ca"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 6d17d3c76f8ef88457e152289005e5ab0249f320) and GitHub Actions macos-15 (prior 3-platform CI run 46431846632 job 141893381288 at v0.1.0rc1 acdfb8225f01a6b4309900189d6d352719fc9e57)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock compleasm v0.2.10: mock BUSCO E2E 5.02x (2.46x less RAM). Full Ensembl 113 mouse chr19 qualification across BOTH 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J (0 byte diffs at matched -M): 2,293-protein miniprot 1.176x/1.153x faster at 2G (CAST 4.28->3.64 s, 816.6->554.4 MiB; DBA 4.07->3.53 s, 829.3->583.4 MiB) and 2.615x/2.499x less RAM at 384M (CAST -M 3 312.3 MiB, 98.65% mapped, 5.46 s; DBA auto -M 2 331.9 MiB, 99.74% mapped, 5.45 s); full run with 100 real single-copy GRCm39 chr19 orthologs + HMMER 3.4 runs 2.173x/2.254x faster at 2G (CAST 3.42->1.57 s, 777.7->513.3 MiB; DBA 3.41->1.51 s, 770.7->512.1 MiB, 0 diffs across all 5 outputs) and cuts RAM 2.594x/2.530x at 384M (299.8/304.6 MiB, 2.179x/2.059x faster, 93%/94% complete preserved); isolated analyze 1.427x/1.457x faster and 3.48x/3.55x less RAM (315-327->90.7-92.3 MiB, 0 diffs). v0.1.0rc2 fixes CLI invalid --memory-budget clean exit 2 (6 passed)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46431846632 job 141893381081 at acdfb8225f01a6b4309900189d6d352719fc9e57)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46431846632 verified pure-Python wheel build, 5/5 pytest, and 29/29 0-diff parity assertions across run, analyze --retrocopy, protein, space-in-path, and miniprot handoff; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46431846632 job 141893380821 at acdfb8225f01a6b4309900189d6d352719fc9e57)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46431846632 verified pure-Python wheel build, 5/5 pytest, and 29/29 0-diff parity assertions across run, analyze --retrocopy, protein, space-in-path, and miniprot handoff; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> binds kd-miniprot and caps miniprot -M <= 3 (matching the empirically verified mammalian Pareto optimum) alongside thread admission."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; ThreadPoolExecutor hmmsearch dispatch, space-safe subprocess args, and Python 3.12+ tarfile filter fixes are directly upstreamable to huangnengCSU/compleasm."
+  },
+  "upstream_contributions": [
+    "kd-compleasm-001"
+  ],
+  "limitations": [
+    "OrthoDB BUSCO lineage datasets carry CC-BY-ND-4.0 terms and are downloaded on demand by users rather than bundled.",
+    "Real-data timed verification covers full 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J chr19 with 2,293 proteins and 100 real single-copy chr19 orthologs scored by HMMER 3.4 on Apple M5 Pro; full multi-thousand-marker mammalian OrthoDB lineages and bare-metal Linux runs remain untested."
+  ]
+}

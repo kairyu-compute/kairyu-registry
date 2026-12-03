@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-purge-dups-001",
+  "project": "kd-purge-dups",
+  "title": "Zero-warning -O3 ARM64 UB fixes, libdeflate I/O, and zero-dependency kd-purge-dups CLI for purge_dups v1.2.6",
+  "upstream_version": "1.2.6",
+  "upstream_commit": "e2a94b67a5f363088486d31686fbed8ac602530a",
+  "description": "Upgrades all 6 C tools from -O0 -D DEBUG to zero-warning -O3 -Wall, fixes ks_seek missing return UB, 64-bit format specifiers, bitfield signedness, and asset/get_seqs leaks, adds libdeflate I/O, and provides kd-purge-dups CLI with --doctor and --memory-budget.",
+  "problem_evidence": [
+    "Stock purge_dups v1.2.6 builds with -O0 -D DEBUG and triggers ARM64 compiler warnings and UB in ks_seek, bitfields, and empty-BED handling."
+  ],
+  "implementation": "Fixed src/*.c, added src/kd_gzio.{h,c}, and added zero-dependency kd-purge-dups CLI dispatching kd-minimap2/minimap2.",
+  "scientific_tests": [
+    "CI run 46430507923 verified 0 byte diffs across all 8 pipeline artifacts (PB.stat, PB.base.cov, PB.cov.wig, cutoffs, asm.split.fa, dups.bed, purged.purged.fa, purged.hap.fa) on all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 5-tool C pipeline user CPU 0.0170->0.0127 s (1.72 MiB phys, 0 diffs); full CLI run --memory-budget 2G 0.6872 s (76.67 MiB)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-liftoff",
+  "display_name": "kd-Liftoff",
+  "cli_name": "kd-liftoff",
+  "codename": "DingoLift",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "GPL-3.0-only Rust cp311-abi3 accelerated derivative of Liftoff 1.6.3 for strain-to-strain gene annotation transfer with zero Python runtime dependencies, in-memory GFF3/GTF FeatureStore, native Rust CIGAR projection and exon polishing, --reuse-alignment, and advisory --memory-budget.",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream GPL-3.0-only copyright preserved (Alaina Shumate and Steven L. Salzberg); bundles 29 permissive GPL-3.0-compatible Cargo crates with 0 libhts and 0 libparasail linkage; LICENSE and THIRD_PARTY_NOTICES.md bundled in wheels and sdist."
+  },
+  "upstream": {
+    "name": "Liftoff",
+    "version": "1.6.3",
+    "repository": "https://github.com/agshumate/Liftoff",
+    "commit": "35a4e5536414c4ac3b49873f427388d54bc24fd7"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "35a4e5536414c4ac3b49873f427388d54bc24fd7",
+    "rc_commit": "455ece336fc502a148e178d660df7a61b1b454d5"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, Python 3.12) and GitHub Actions macos-15 (run 46258099992 at 455ece336fc502a148e178d660df7a61b1b454d5, Python 3.11-3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 150-gene strain -copies: 7.12x cold / 11.59x reuse (-81.9% RAM). Public Ensembl 113 mouse real-data qualification (721 GRCm39 chr19 protein-coding genes, 2,300 mRNAs, 26,144 exons, -p 4 -copies, 0 gene/copy/exon/intron/CDS/ORF diffs vs Liftoff 1.6.3): GRCm39->CAST/EiJ (714/721 genes, 25,881 exons) 3.67x faster (14.70->4.00 s, 2,800->2,489 MiB simultaneous / 6,053->2,555 MiB sum-PID); GRCm39->DBA/2J (718/721 genes) 3.58x faster (12.65->3.53 s, 2,638->2,235 MiB simultaneous / 5,669->2,302 MiB sum-PID)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46258099992 at 455ece336fc502a148e178d660df7a61b1b454d5, Python 3.11-3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built zero-dependency cp311/cp312/cp313 wheels and sdist, passed 7/7 Rust tests, 10/10 coexistence pytest cases alongside liftoff==1.6.3, and 7-mode gene-structure parity under default and DINGOLIFT_FORCE_PYTHON=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46258099992 at 455ece336fc502a148e178d660df7a61b1b454d5, Python 3.11-3.13)",
+      "validation_date": "2026-11-29",
+      "notes": "Built zero-dependency cp311/cp312/cp313 wheels and sdist, passed 7/7 Rust tests, 10/10 coexistence pytest cases alongside liftoff==1.6.3, and 7-mode gene-structure parity under default and DINGOLIFT_FORCE_PYTHON=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> tunes minimap2/whippetmap -I/-K and worker concurrency while honoring user -mm2_options, and the Rust in-memory FeatureStore replaces SQLite disk/RAM churn."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance under GPL-3.0-only; high priority for mouse strain genome annotation transfer."
+  },
+  "upstream_contributions": [
+    "dingolift-001"
+  ],
+  "limitations": [
+    "Retains upstream GPL-3.0-only copyleft license; cannot be relicensed permissively.",
+    "Real mouse CAST/EiJ chr19 diagnostics showed --memory-budget 1G -p 4 still peaks at 2,596 MiB because minimap2 KSW2 banded DP on long mammalian genes uses ~600 MiB/thread; 8 GiB laptops should pair --memory-budget with -p 1 or -p 2. Full 20-chromosome mammalian liftover and bare-metal Linux runs remain untested."
+  ]
+}

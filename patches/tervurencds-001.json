@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "tervurencds-001",
+  "project": "kd-prodigal",
+  "title": "Deterministic multi-threaded pthreads contig scoring (-T), native libdeflate .fa.gz input, --memory-budget, and FORTIFY_SOURCE=3 UB fixes",
+  "upstream_version": "2.6.3",
+  "upstream_commit": "004218fbeb2cf54fe12d88ec2eede6a27d70ebf7",
+  "description": "GPL-3.0-or-later Prodigal v2.6.3 patch series parallelizing multi-contig/metagenome gene prediction deterministically across pthreads, optimizing single-genome node/DP evaluation, reading .fa.gz directly via libdeflate, and fixing overlapping sprintf UB.",
+  "problem_evidence": [
+    "Upstream Prodigal v2.6.3 is strictly single-threaded, lacks native .fa.gz support, and triggers overlapping sprintf undefined behavior under Ubuntu 24.04 -D_FORTIFY_SOURCE=3."
+  ],
+  "implementation": "Patched main.c, node.c, gene.c, dprog.c, sequence.c, Makefile (-Werror -std=gnu11), and added thread-pool contig dispatch + libdeflate gzip reader with zlib fallback.",
+  "scientific_tests": [
+    "CI run 46259585214 passed -Werror builds and 44/44 libdeflate + 44/44 zlib fallback byte-for-byte parity checks (including UpsScr scores) across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: 37.84x faster (-T 8) / 38.26x (--memory-budget 128M) / 8.16x (-T 1, -58.8% RAM) on 4 Mb 40-contig metagenome, and 4.53x (-73.7% RAM) on 500 kb single genome."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "gpl-3.0-or-later-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

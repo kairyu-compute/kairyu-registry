@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "patch_id": "shibahap-003",
+  "project": "kd-whatshap",
+  "title": "Probed single-pass haplotag streaming, multi-threaded BAM I/O, and 3-platform wheel CI",
+  "upstream_version": "2.8",
+  "upstream_commit": "f07423a7ba0c7609e7d4d5c73fb5e4e240057830",
+  "description": "Eliminates redundant second-pass BAM decoding on coordinate-sorted haplotag inputs, enables HTSlib worker threads on input reading alongside output writing, constrains pulp < 4 for polyphase stability, and establishes 3-platform wheel + coexistence CI.",
+  "problem_evidence": [
+    "WhatsHap v2.8 decoded and realigned haplotag BAM inputs twice using single-threaded reader decompression even when alignments were coordinate-sorted and output-threads > 1.",
+    "Upstream ci.yml published x86-64 Linux wheels without macos_arm64 or manylinux_aarch64 coverage, and unpinned pulp dependencies broke polyphase under PuLP 4.3."
+  ],
+  "implementation": "Updated shibahap/bam.py and shibahap/cli/haplotag.py for probed single-pass coordinate-sorted streaming with automatic two-pass fallback, pinned pulp >= 2, < 4 in pyproject.toml, stamped @PG ID:shibahap, and added .github/workflows/ci.yml covering macos-15, ubuntu-24.04-arm, and ubuntu-24.04.",
+  "scientific_tests": [
+    "3-platform CI run 46239424585 passed Python 3.11-3.13 wheel builds/imports, side-by-side coexistence with whatshap==2.8, 240 pytest cases (including test_run_haplotag, test_run_polyphase, and test_reorder), and 0/800 haplotag BAM + 0/500 VCF diffs.",
+    "Local Apple M5 Pro N=3 haplotag parity verified 0 diffs across all 12,000 BAM alignments and HP/PC/PS tags against stock whatshap==2.8."
+  ],
+  "performance_tests": [
+    "Apple M5 Pro N=3 synthetic 5 Mb 36x benchmark: haplotag --output-threads 1 dropped 4.3200->3.9670 s and 88.64->72.00 MiB phys (-18.8%); --output-threads 4 dropped 2.1832->1.3783 s (1.584x vs v2.8 -t 4, 3.134x vs stock -t 1, 89.88->75.92 MiB phys)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally and on CI macos-15)",
+    "linux-arm64 (CI build and parity verified on ubuntu-24.04-arm)",
+    "linux-x86_64 (CI build and parity verified on ubuntu-24.04)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-braker4",
+  "display_name": "kd-BRAKER4",
+  "cli_name": "kd-braker4",
+  "codename": "KelpieGene",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "MIT BRAKER4 Snakemake pipeline flavor adding macOS/ARM64 POSIX portability fixes (fixing all 16 upstream macOS test failures), RAM/scratch-bounded Snakemake profiles (--memory-budget), native Kairyu Bio tool PATH shims, and strict external GeneMark preflight gating with zero bundled GeneMark files.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (Copyright (c) 2025 Katharina Hoff) preserved verbatim; zero third-party dependencies in core CLI; restricted GeneMark binaries and keys are strictly external and never bundled; LICENSE and THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "BRAKER4",
+    "version": "0.8.1-beta",
+    "repository": "https://github.com/Gaius-Augustus/BRAKER4",
+    "commit": "04eeedbdabe3148504f02dfe1fc8bd97ae6286f5"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "04eeedbdabe3148504f02dfe1fc8bd97ae6286f5",
+    "rc_commit": "8baa3d58baa44d550b4459964ae2d7a8594a8c8a"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 8baa3d58baa44d550b4459964ae2d7a8594a8c8a) and GitHub Actions macos-15 (prior 3-platform CI run 46268657584 at v0.1.0rc1 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
+      "validation_date": "2026-12-01",
+      "notes": "Fixed all 16 upstream BRAKER4 macOS test failures (379 passed, 0 failed, 45 skipped vs 363/16/45 stock), passed local CLI tests (7 passed, 1 skipped) including v0.1.0rc2 kd-*-first sibling resolution and clean exit-2 error on invalid --memory-budget, and verified real Snakemake 8 EP (37 jobs/rules in 2.62 s under 4G) and ES (33 jobs/rules in 0.58 s under 512M) DAG dry-runs on Canidae fixtures. Full live GeneMark annotation throughput remains not-tested because GeneMark is kept strictly external."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46268657584 at 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
+      "validation_date": "2026-11-29",
+      "notes": "Passed --doctor, --memory-budget 512M clamping, 7/7 KelpieGene CLI and Snakemake EP/ES DAG dry-run tests, and the full upstream BRAKER4 helper suite; Linux runtime performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46268657584 at 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
+      "validation_date": "2026-11-29",
+      "notes": "Passed --doctor, --memory-budget 512M clamping, 7/7 KelpieGene CLI and Snakemake EP/ES DAG dry-run tests, and the full upstream BRAKER4 helper suite; Linux runtime performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget and --scratch-budget generate bounded Snakemake 8 config.yaml profiles (cores, mem_mb, disk_mb, BRAKER4_SINGLE_THREAD_MIN_MEM_MB, augustus_chunksize, use_dev_shm=false on macOS and 8-16 GiB tiers)."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "not-tested",
+    "memory": "partial",
+    "io": "partial",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance under MIT; POSIX portability patches target upstream Gaius-Augustus/BRAKER4 review."
+  },
+  "upstream_contributions": [
+    "kelpiegene-001"
+  ],
+  "limitations": [
+    "GeneMark (gmes_petap.pl, gmetp.pl, gmhmme3, ~/.gm_key) carries a restrictive Georgia Tech academic no-redistribution license and is never bundled; full live BRAKER4 annotation runs require a user-supplied licensed GeneMark installation and optional RNA/protein tools (HISAT2, DIAMOND, TSEBRA, compleasm).",
+    "Verification covers all 379 upstream helper tests, CLI/profile/shim tests, and real Snakemake EP and ES DAG dry-runs across all 3 platforms; full live end-to-end genome annotation wall-time benchmarking awaits an environment with licensed external GeneMark."
+  ]
+}

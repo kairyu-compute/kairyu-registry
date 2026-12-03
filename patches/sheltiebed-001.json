@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "sheltiebed-001",
+  "project": "kd-bedtools",
+  "title": "Rust C-ABI static library fast path for BED intersect, merge, subtract, coverage, and external-merge sort",
+  "upstream_version": "2.31.1",
+  "upstream_commit": "705ccfdf2c9a77d71560c8adcece0663c2f5e18e",
+  "description": "Linked 9-crate Rust static library (sheltiebed-core) into upstream bedtools2 v2.31.1 C++ with transparent -2 fallback and SHELTIEBED_FORCE_UPSTREAM=1 escape hatch.",
+  "problem_evidence": [
+    "Upstream bedtools2 performs heavy per-interval std::string and heap allocation churn across million-interval BED intersect, merge, subtract, coverage, and sort runs."
+  ],
+  "implementation": "Implemented flat IITree / O(1) chrom-sweep / external k-way merge sort in crates/sheltiebed-core using libdeflater and memchr while preserving 100% of upstream C++ subcommands.",
+  "scientific_tests": [
+    "CI run 46255381204 passed 9/9 Rust tests, 9/9 upstream bedtools2 regression suites, and 162/162 differential parity checks with 0 diffs across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on 500k x 500k BED fixtures: 24.07x unsorted coverage (-88.6% phys RAM), 19.68x unsorted intersect -c, 18.18x unsorted subtract, 17.82x sorted coverage (32.1x lower RAM), 33.66x lower RAM on merge."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

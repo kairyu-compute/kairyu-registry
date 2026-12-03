@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KairyuUpstreamPatchRecord",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "patch_id",
+    "project",
+    "title",
+    "upstream_version",
+    "upstream_commit",
+    "description",
+    "problem_evidence",
+    "implementation",
+    "scientific_tests",
+    "performance_tests",
+    "supported_platforms",
+    "license_review",
+    "institutional_approval",
+    "upstream_status",
+    "upstream_issue",
+    "upstream_pull_request",
+    "maintenance_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "patch_id": { "type": "string", "pattern": "^[a-z0-9-]+-[0-9]{3}$" },
+    "project": { "type": "string" },
+    "title": { "type": "string" },
+    "upstream_version": { "type": "string" },
+    "upstream_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "description": { "type": "string" },
+    "problem_evidence": { "type": "array", "items": { "type": "string" } },
+    "implementation": { "type": "string" },
+    "scientific_tests": { "type": "array", "items": { "type": "string" } },
+    "performance_tests": { "type": "array", "items": { "type": "string" } },
+    "supported_platforms": { "type": "array", "items": { "type": "string" } },
+    "license_review": {
+      "type": "string",
+      "enum": ["pending", "mit-compatible-verified", "approved", "blocked"]
+    },
+    "institutional_approval": {
+      "type": "string",
+      "enum": ["pending", "approved", "denied", "not-applicable"]
+    },
+    "upstream_status": {
+      "type": "string",
+      "enum": [
+        "not-submitted",
+        "proposed",
+        "submitted",
+        "under-review",
+        "accepted",
+        "rejected",
+        "superseded",
+        "retired"
+      ]
+    },
+    "upstream_issue": { "type": ["string", "null"] },
+    "upstream_pull_request": { "type": ["string", "null"] },
+    "maintenance_status": {
+      "type": "string",
+      "enum": [
+        "experimental",
+        "release-candidate",
+        "upstream-review",
+        "integrated",
+        "retired"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-megahit-001",
+  "project": "kd-megahit",
+  "title": "LLVM libomp Lv1FetchAndSortLaunchMt() heap-overflow fix, macOS/ARM64 cpu_dispatch & cgroup fixes, --doctor, and exact-byte --memory-budget for MEGAHIT r20261126",
+  "upstream_version": "1.2.9",
+  "upstream_commit": "80d4ab664e959ac4067e8e4c48d11fa8d9b5819a",
+  "description": "Fixes upstream LLVM libomp heap-buffer-overflow in Lv1FetchAndSortLaunchMt() with a monotonic std::atomic<unsigned> bucket cursor, fixes macOS os.sched_getaffinity crash, ARM64 cpu_dispatch has_popcnt bug, Linux cgroup v2/v1 RAM detection, and shlex.quote FIFO quoting, and adds kd-megahit wrapper.",
+  "problem_evidence": [
+    "Stock MEGAHIT r20261126 triggers a heap-buffer-overflow under LLVM libomp on macOS, crashes on os.sched_getaffinity/has_popcnt on macOS ARM64, and lacks cgroup-aware --memory-budget control."
+  ],
+  "implementation": "Patched src/sorting/base_engine.cpp, src/megahit, CMakeLists.txt, and added kd-megahit CLI preserving 0 canonical contig diffs.",
+  "scientific_tests": [
+    "CI run 46430808250 verified 0 canonical contig diffs on 150 kb bacterial paired reads (-t 1 and --memory-budget 1G) and 5/5 --test -t 4 passes across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (200 kb / 20k pairs): -t 1 1.9653 s (297.2 MiB), --memory-budget 2G -t 4 1.0596 s (1.855x scaling, 303.8 MiB), identical 199,958 bp contig."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "gpl-3.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-edta",
+  "display_name": "kd-EDTA",
+  "cli_name": "kd-edta",
+  "codename": "KleeKaiTE",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "GPL-3.0 EDTA v2.3.5 transposable-element pipeline flavor adding ARM64/macOS POSIX portability fixes, removal of sourceless x86-64 bin/fffx, --doctor architecture/engine audit, native Kairyu Bio PATH shims, and --memory-budget / KLEEKAITE_JAVA_XMX heap bounds.",
+  "license": {
+    "spdx": "GPL-3.0-only",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream GPL-3.0 license (LICENSE) and EDTA author copyrights preserved verbatim; removed unreferenced sourceless x86-64 Linux binary bin/fffx for GPL-3.0 source compliance; optional standalone bin/ProcessRepeats (OSL-2.1 header) kept strictly unlinked as external helper; THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "EDTA",
+    "version": "2.3.5",
+    "repository": "https://github.com/oushujun/EDTA",
+    "commit": "1863b320bd4a219ed21249fa1e7a2ed9b0446487"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "1863b320bd4a219ed21249fa1e7a2ed9b0446487",
+    "rc_commit": "e7ccc5874a3353d91e38d0b6b166291c8a9dacd4"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at e7ccc5874a3353d91e38d0b6b166291c8a9dacd4) and GitHub Actions macos-15 (prior 3-platform CI run 46268661377 at v0.1.0rc1 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
+      "validation_date": "2026-12-01",
+      "notes": "Verified 78/78 active Perl scripts with perl -c, 8/8 pytest tests (including v0.1.0rc2 kd-*-first sibling resolution and clean exit-2 error on invalid --memory-budget), 8/8 native Apple Silicon Kairyu Bio engines resolved via --doctor, and 6/6 zero-diff differential utility parity pipelines vs stock EDTA v2.3.5 (including cleanup_tandem.pl -trf 1 running through kd-TRF arm64). Full multi-detector EDTA.pl --step all runtime benchmarking remains not-tested locally because 14 external TE structural detectors are not installed natively."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46268661377 at 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified 78/78 active Perl scripts with perl -c, --doctor, --memory-budget 512M clamping, and 7/7 pytest tests including portable run_with_timeout.pl and utility parity; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46268661377 at 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
+      "validation_date": "2026-11-29",
+      "notes": "Verified 78/78 active Perl scripts with perl -c, --doctor, --memory-budget 512M clamping, and 7/7 pytest tests including portable run_with_timeout.pl and utility parity; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget bounds EDTA --threads, clamps RepeatMasker -pa >= 1, sets TMPDIR, forwards KAIRYU_MEMORY_BUDGET to Kairyu engines, and exports KLEEKAITE_JAVA_XMX to cap parallel HelitronScanner JVM heaps instead of hardcoding 4x10 GiB."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "not-tested",
+    "memory": "partial",
+    "io": "partial",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance strictly under upstream GPL-3.0 terms."
+  },
+  "upstream_contributions": [
+    "kleekaite-001"
+  ],
+  "limitations": [
+    "Retains upstream GPL-3.0 copyleft license.",
+    "Core Kairyu Bio engines (8/8) resolve natively on Apple Silicon, whereas 14 external TE structural detectors (gt/GenomeTools, LTR_retriever, LTR_FINDER_parallel, LTR_HARVEST_parallel, TIR-Learner, HelitronScanner, GenericRepeatFinder, TEsorter, AnnoSINE_v2, blastn/makeblastdb/blastx, cd-hit-est, mdust) remain external and several require Linux/conda or source compilation on arm64; full whole-genome EDTA.pl --step all was therefore not executed locally."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "kd-repeatmasker",
+  "display_name": "kd-RepeatMasker",
+  "cli_name": "kd-repeatmasker",
+  "codename": "PumiMask",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "compatibility-flavor",
+  "summary": "OSL-2.1 RepeatMasker v4.2.6 flavor adding zero-configure RMBlast 3.x/2.x engine auto-discovery (--doctor), automatic -famdb_dir guard for custom -lib runs, -nolow startup TRF bypass, and advisory --memory-budget worker/thread planning.",
+  "license": {
+    "spdx": "OSL-2.1",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream OSL-2.1 license (LICENSE) and University of Washington / Arian Smit / Institute for Systems Biology copyrights preserved verbatim; Perl 5 core modules only, invoking RMBlast and optional TRF/TollerTR as external subprocesses; THIRD_PARTY_NOTICES.md included."
+  },
+  "upstream": {
+    "name": "RepeatMasker",
+    "version": "4.2.6",
+    "repository": "https://github.com/Dfam-consortium/RepeatMasker",
+    "commit": "74d2b41c9f2378773e7d42c7f7aac88f7f8df840"
+  },
+  "version": {
+    "release_version": "0.1.0rc2",
+    "baseline_commit": "74d2b41c9f2378773e7d42c7f7aac88f7f8df840",
+    "rc_commit": "50c9c49f142df573102b47e955bbb2dbe0085904"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 50c9c49f142df573102b47e955bbb2dbe0085904) and GitHub Actions macos-15 (prior 3-platform CI run 46267033983 at v0.1.0rc1 ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon on 1 Mb repeat_query_1mb.fa + repeat_lib.fa vs stock RepeatMasker v4.2.6: exact SHA-256 byte parity on .out and .masked, 200/200 (100.0%) recall at >=95% reciprocal overlap, 200/200 family and strand correct, 0 unmatched FP, 99.9393% base-pair F1; wall time 1.1366 s (16G) / 1.1396 s (8G) vs 1.0044 s stock (~130 ms zero-configure Perl wrapper startup on 1 Mb while pairing with Kairyu patched RMBlast 3.1.0 for 4.22x lower N-gap SubjectDb memory on multi-megabase genomes). v0.1.0rc2 adds kd-trf-first lookup and early --memory-budget validation (ci_pumimask_test.py passed, 12/12 planted repeats, 0 diffs)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46267033983 at ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled Dfam RMBlast 3.1.0, passed 6/6 Perl syntax checks, verified --doctor and 8G/16G/32G budget plans, masked 12/12 planted repeats with 0 diffs vs stock RepeatMasker, and verified side-by-side make install; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46267033983 at ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
+      "validation_date": "2026-11-29",
+      "notes": "Compiled Dfam RMBlast 3.1.0, passed 6/6 Perl syntax checks, verified --doctor and 8G/16G/32G budget plans, masked 12/12 planted repeats with 0 diffs vs stock RepeatMasker, and verified side-by-side make install; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> selects safe -pa worker counts, batch sizes, and PUMIMASK_RMBLAST_THREADS without overriding explicit user -pa choices."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance under OSL-2.1; pairs with Kairyu's 3-patch CC0-1.0 upstream series for Dfam-consortium/RMBlast 3.1.0."
+  },
+  "upstream_contributions": [
+    "pumimask-001"
+  ],
+  "limitations": [
+    "Retains upstream OSL-2.1 license.",
+    "On tiny 1 Mb inputs, the zero-configure pumimask wrapper adds ~130 ms startup overhead vs preconfigured stock RepeatMasker (1.14 s vs 1.00 s); major resource gains come from pairing with Kairyu's patched RMBlast 3.1.0 engine on large N-gapped genomes.",
+    "Full Dfam FamDB species libraries and multi-chromosome low-complexity masking with TRF/TollerTR enabled remain to be benchmarked on real mammalian chromosomes."
+  ]
+}

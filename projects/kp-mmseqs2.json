@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kp-mmseqs2",
+  "display_name": "kp-MMseqs2",
+  "cli_name": "kp-mmseqs2",
+  "codename": "HarrierCluster",
+  "suite": "Kairyu-Prot",
+  "family": "Kairyu Bio",
+  "animal_group": "Aves",
+  "molecular_domain": "protein",
+  "development_category": "compatibility-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 NEON and RAM-aware derivative of soedinglab/MMseqs2 20-ae60e (first active Kairyu-Prot package, shared across protein and translated/nucleotide DNA search) fixing Apple Clang libomp linkage and adding --doctor and --memory-budget (--split-memory-limit + scratch cleanup) with 0 line diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE.md, Copyright (c) 2024 The MMseqs2 Development Team) preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled SIMDe, zstd, block-aligner, libomp (Apache-2.0 WITH LLVM-exception), zlib, and bzip2."
+  },
+  "upstream": {
+    "name": "MMseqs2",
+    "version": "20-ae60e",
+    "repository": "https://github.com/soedinglab/MMseqs2",
+    "commit": "ae60ef6964f3de689139bcfe290d9fad18f70b06"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+    "rc_commit": "de63b7e9394c60d7cc1c91534a271eb170f836cd"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46432736558 job 141896491413 at de63b7e9394c60d7cc1c91534a271eb170f836cd)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4) on Canidae annot_proteins.faa / annot_ref.fa: protein easy-search 0.9545 s (868.42 MiB phys, 270 rows), translated DNA-vs-protein 3.3644 s (872.10 MiB, 871 rows), nucleotide --search-type 3 2.1491 s (8,217.34 MiB, 20 rows), and easy-linclust --memory-budget 2G 0.4625 s (6.20 MiB phys, 190 rows); 0 sorted line diffs vs stock MMseqs2 20-ae60e across all 4 workflows."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46432736558 job 141896491624 at de63b7e9394c60d7cc1c91534a271eb170f836cd)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432736558 verified portable ARM64 NEON (-DHAVE_ARM8=1 -DNATIVE_ARCH=0) and x86-64 builds plus 0-diff parity across protein easy-search, translated DNA-vs-protein, nucleotide search, and easy-linclust under --memory-budget; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432736558 job 141896490885 at de63b7e9394c60d7cc1c91534a271eb170f836cd)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432736558 verified portable ARM64 NEON (-DHAVE_ARM8=1 -DNATIVE_ARCH=0) and x86-64 builds plus 0-diff parity across protein easy-search, translated DNA-vs-protein, nucleotide search, and easy-linclust under --memory-budget; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> automatically passes --split-memory-limit, safe --threads, --remove-tmp-files 1 on easy-* workflows, and scales nucleotide -k 13/14 when budget < 10 GiB (avoiding the 8.2 GiB default k=15 table)."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; Apple Clang libomp CMake fix is directly upstreamable to soedinglab/MMseqs2."
+  },
+  "upstream_contributions": [
+    "kp-mmseqs2-001"
+  ],
+  "limitations": [
+    "Default nucleotide --search-type 3 (k=15) allocates an ~8.2 GiB k-mer lookup table unless --memory-budget < 10G scales -k down to 13 or 14.",
+    "Timed benchmarks use Canidae protein/DNA fixtures on Apple M5 Pro; UniRef50/Pfam database-scale searches and bare-metal Linux throughput remain untested."
+  ]
+}

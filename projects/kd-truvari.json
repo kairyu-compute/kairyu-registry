@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-truvari",
+  "display_name": "kd-Truvari",
+  "cli_name": "kd-truvari",
+  "codename": "WeimaranerSV",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed side-by-side derivative of ACEnglish/truvari v5.5.0 with a 20-crate PyO3 Rust abi3-py311 matching core (0 libhts, 0 libedlib), KD_TRUVARI_FORCE_PYTHON=1 fallback, --doctor, and --memory-budget delivering 1.18x to 2.08x speedups and up to 10.2% lower RAM with 0 VCF/summary diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright 2024 Adam English) preserved verbatim; kd_truvari/_rust_core.abi3.so compiles 20 permissive Cargo crates and links only OS libiconv and libSystem (0 libhts, 0 libedlib, 0 GPL)."
+  },
+  "upstream": {
+    "name": "Truvari",
+    "version": "5.5.0",
+    "repository": "https://github.com/ACEnglish/truvari",
+    "commit": "fa97db45fd8a892953f9196408b3966427bf4b1e"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "fa97db45fd8a892953f9196408b3966427bf4b1e",
+    "rc_commit": "6f21e434d3800f402f3c8d56eb4f0002bdd8845d"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46431130841 job 141890939250 at 6f21e434d3800f402f3c8d56eb4f0002bdd8845d)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon vs stock Truvari v5.5.0: synthetic dense VNTR clusters 2.085x (-8.86% RAM) and 2k/3.8k bench/collapse 1.330x-1.358x. Real mammalian qualification (30/30 mode checks across 10 human GIAB HG002 v5.0q_stvar chr21/chr1 + Ensembl 113 mouse chr19 CAST/EiJ & DBA/2J bench/collapse workloads, 0 diffs across Rust default, --memory-budget 512M, and KD_TRUVARI_FORCE_PYTHON=1): Rust default runs 1.094x-1.223x faster and cuts peak phys RAM 7.13%-9.86% (64.3-81.6 vs 71.0-87.9 MiB; HG002 chr21 bench --pick multi 0.7482->0.6285 s, 1.190x, F1=81.71%; chr1 bench default 0.6151->0.5028 s, 1.223x; 3-way HG002 collapse 1.094x, -9.86% RAM; mouse chr19 collapse 1.105x, -9.50% RAM)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46431130841 job 141890939260 at 6f21e434d3800f402f3c8d56eb4f0002bdd8845d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46431130841 verified cp311-abi3 wheels on Python 3.11-3.13, 5/5 Rust unit tests, 7/7 pytest, and 0-diff bench/collapse parity under Rust default and KD_TRUVARI_FORCE_PYTHON=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46431130841 job 141890938705 at 6f21e434d3800f402f3c8d56eb4f0002bdd8845d)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46431130841 verified cp311-abi3 wheels on Python 3.11-3.13, 5/5 Rust unit tests, 7/7 pytest, and 0-diff bench/collapse parity under Rust default and KD_TRUVARI_FORCE_PYTHON=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> sizes chunk and sequence-comparison buffers and coordinates cleanly with kd-bcftools and kd-sniffles2."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; sequence-similarity acceleration and Python 3.12-3.13 compatibility fixes are cleanly separable for upstream ACEnglish/truvari review."
+  },
+  "upstream_contributions": [
+    "kd-truvari-001"
+  ],
+  "limitations": [
+    "Real mammalian qualification covers 10 human GIAB HG002 v5.0q_stvar chr21/chr1 and mouse chr19 CAST/EiJ & DBA/2J workloads on Apple M5 Pro without optional truvari refine (phab) tandem-repeat realignment; whole-genome multi-sample SV cohort collapse and bare-metal Linux throughput remain untested.",
+    "Pure-Python fallback KD_TRUVARI_FORCE_PYTHON=1 preserves 0 diffs but runs 0.309x-0.533x slower on tandem-repeat SVs where stock Truvari uses C++ edlib; heterogeneous multi-caller FORMAT key order in upstream Truvari requires PYTHONHASHSEED for byte-identical VCF ordering."
+  ]
+}

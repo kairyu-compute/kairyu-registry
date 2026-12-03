@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-hifiasm",
+  "display_name": "kd-hifiasm",
+  "cli_name": "kd-hifiasm",
+  "codename": "MalamuteAsm",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed Apple Silicon ARM64 NEON and RAM-aware derivative of chhylp123/hifiasm 0.25.0 adding a 12-intrinsic NEON SIMD shim, libdeflate BGZF/gzip input, --doctor, and advisory --memory-budget mapping onto bloom-filter bits and thread caps with 0 GFA byte diffs.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE) and Haoyu Cheng / hifiasm contributor copyrights preserved verbatim; THIRD_PARTY_NOTICES.md covers bundled klib, ksw2, optional libdeflate, and zlib."
+  },
+  "upstream": {
+    "name": "hifiasm",
+    "version": "0.25.0",
+    "repository": "https://github.com/chhylp123/hifiasm",
+    "commit": "ec9a8b222d149d25b7355e83765698640d59b189"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "ec9a8b222d149d25b7355e83765698640d59b189",
+    "rc_commit": "1b54b0c2b0da133d2c18ba1a1484d43668d47032"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430429768 job 141888416588 at 1b54b0c2b0da133d2c18ba1a1484d43668d47032)",
+      "validation_date": "2026-12-01",
+      "notes": "Quiet-host N=3 proc_tree_mon (-t 4): synthetic 400 kb HiFi 1.185x vs x86_64 (7.2082->6.0827 s, 0 GFA diffs). Real GIAB HG002 diploid human chr21:34M-37M (3.0 Mb, 53.61x, 11,382 reads, 160.84 Mb): 0 byte diffs across all 5 GFA files vs unmodified x86_64 hifiasm 0.25.0 and ARM64 shim across all 4 bloom tiers (identical 2.56 Mb N50, 99.75% GRCh38 identity); cuts peak phys_footprint vs stock -f 37 (16,959.3 MiB, 63.05 s) by 11.32x at --memory-budget 4G (1,497.6 MiB, 58.88 s), 19.67x at 2G (862.1 MiB, 57.97 s), and 49.36x at 512M (-f 0: 343.6 MiB phys / 958.4 MiB RSS, 58.59 s, 1.212x faster than unmodified x86_64 71.00 s)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430429768 job 141888416793 at 1b54b0c2b0da133d2c18ba1a1484d43668d47032)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430429768 verified native compilation (zero -march=native/-mcpu=native), SIMD/budget/gzip/BGZF unit tests, and 0-diff GFA assembly parity against pinned hifiasm 0.25.0; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430429768 job 141888416805 at 1b54b0c2b0da133d2c18ba1a1484d43668d47032)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46430429768 verified native compilation (zero -march=native/-mcpu=native), SIMD/budget/gzip/BGZF unit tests, and 0-diff GFA assembly parity against pinned hifiasm 0.25.0; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE|auto> queries host/cgroup available RAM and caps -f bloom-filter shift bits and thread count so 8-16 GiB laptops avoid OOM from the default 37-bit bloom filter."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; NEON shim (kd_simd_neon.h) and libdeflate reader are self-contained for upstream hifiasm review."
+  },
+  "upstream_contributions": [
+    "kd-hifiasm-001"
+  ],
+  "limitations": [
+    "Real human GIAB HG002 qualification uses a 3.0 Mb, 53.61x diploid slice (chr21:34M-37M, 160.84 Mb reads) on Apple M5 Pro; on a whole 3.1 Gb human diploid genome, non-bloom read and overlap memory scales into tens of GiB regardless of -f, and bare-metal Linux throughput remains untested.",
+    "Bloom-filter sizing via --memory-budget is advisory: at --memory-budget 512M (-f 0), peak phys_footprint stayed at 343.6 MiB while peak RSS reached 958.4 MiB from in-memory read and overlap tables."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-minigraph-001",
+  "project": "kd-minigraph",
+  "title": "Portable ARM64 NEON Makefile/miniwfa support, parallel libdeflate BGZF/gzip I/O, bounded segment sketching, --doctor, and --memory-budget for minigraph v0.21",
+  "upstream_version": "0.21",
+  "upstream_commit": "7e3e65c5e55a10e2968f32cef5c04eee9330521b",
+  "description": "Auto-detects ARM64 NEON (arm_neon=1 aarch64=1) vs x86_64 (-msse4.1) without hardcoded -msse4 or -march=native, enables NEON in miniwfa.c, adds libdeflate BGZF/gzip I/O (kd_mg_io.{h,c} with zlib fallback), and adds --memory-budget and --doctor.",
+  "problem_evidence": [
+    "Stock minigraph v0.21 hardcodes -msse4 in its Makefile, breaking default ARM64 builds, uses single-threaded zlib I/O, and lacks memory-budgeted -K minibatch sizing."
+  ],
+  "implementation": "Patched Makefile, miniwfa.c, index.c, main.c, and added kd_mg_io.{h,c} preserving 0 GFA/GAF/BED diffs.",
+  "scientific_tests": [
+    "CI run 46427609440 passed 21/21 (HAVE_LIBDEFLATE=1) and 17/17 (HAVE_LIBDEFLATE=0) 0-diff GFA/GAF/BED parity checks across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (-t 4): 16k long reads 1.124x faster default and 1.155x faster with -58.8% peak RAM (598.7->246.5 MiB) under --memory-budget 256M, 0 diffs."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

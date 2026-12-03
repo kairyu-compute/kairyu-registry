@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "lagottosv-004",
+  "project": "kd-sniffles2",
+  "title": "LPT task scheduling, event-driven IPC, bounded result streaming, and fork safety hardening",
+  "upstream_version": "2.8.1",
+  "upstream_commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3",
+  "description": "Schedule contigs longest-processing-time first while keeping deterministic task.id output ordering, replace 100 ms polling sleeps with connection.wait(), enforce strict single-threaded zero-FD fork(), and add --memory-budget.",
+  "problem_evidence": [
+    "100 ms sleep polling dominated sub-second runs, FIFO contig order left stragglers, and parent processes forked while background monitor threads or open HTSlib handles existed."
+  ],
+  "implementation": "Updates to cli, parallel.py, and resmon.py keeping SNF config headers clean by stripping runtime-only budget keys.",
+  "scientific_tests": [
+    "Verified identical VCF and SNF output across unconstrained and --memory-budget runs, plus live Darwin fork() thread and FD audits."
+  ],
+  "performance_tests": [
+    "Substantial reduction in sub-second IPC overhead and improved multi-contig worker balance and rotational-disk concurrency."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally)",
+    "linux-arm64 (portable, untested)",
+    "linux-x86_64 (portable, untested)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

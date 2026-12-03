@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-gffread",
+  "display_name": "kd-GffRead",
+  "cli_name": "kd-gffread",
+  "codename": "SpitzGFF",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT GffRead v0.12.9 flavor (bundling pinned unmodified gclib Artistic-2.0) linking an 11-crate Rust static library accelerating mmap transcript/CDS/protein FASTA extraction (-w/-x/-y) and GFF3-to-GTF (-T) conversion.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT copyright preserved (Geo Pertea); unmodified gclib subset retains verbatim Artistic License 2.0 (gclib/LICENSE.txt) alongside 11 permissive Cargo crates (MIT, Apache-2.0, Unlicense); documented in LICENSE and THIRD_PARTY_NOTICES.md."
+  },
+  "upstream": {
+    "name": "GffRead",
+    "version": "0.12.9",
+    "repository": "https://github.com/gpertea/gffread",
+    "commit": "05462cdb2bb6025f72a8d93c4797b24155962340"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "05462cdb2bb6025f72a8d93c4797b24155962340",
+    "rc_commit": "823afa42f6f0f6ecb485005458bf4fae5da1f5ab"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46256849586 at ad46b5a8f71640ac2905ab96db70a6581782cefc)",
+      "validation_date": "2026-11-29",
+      "notes": "Quiet-host N=3 synthetic 10k transcripts: combined -w -x -y 12.33x faster (-76.5% RAM), 108/108 checks 0 diffs. Public Ensembl 113 mouse GRCm39 chr19 (61.42 Mb, 7,939 tx, 2,300 CDS/proteins) real-data qualification: 10.29x faster (0.3725->0.0362 s), 4.60x lower lifetime peak phys RAM (129.32->28.11 MiB), exact SHA-256 byte parity (0 diffs vs GffRead 0.12.9)."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46256849586 at ad46b5a8f71640ac2905ab96db70a6581782cefc)",
+      "validation_date": "2026-11-29",
+      "notes": "Passed 8/8 Rust tests and 57/57 CI zero-diff parity checks under Rust default and SPITZGFF_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46256849586 at ad46b5a8f71640ac2905ab96db70a6581782cefc)",
+      "validation_date": "2026-11-29",
+      "notes": "Passed 8/8 Rust tests and 57/57 CI zero-diff parity checks under Rust default and SPITZGFF_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "none",
+    "notes": "mmap FASTA slicing and flat Rust transcript vectors cut peak physical RAM 4.3x to 7.3x on 10,000-transcript extraction without explicit budget throttling."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "local-rc-verified",
+    "memory": "local-rc-verified",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; complex merge/cluster/splice-validation flags (-M/-K/-V/-J/-U/-C) fall back transparently to unmodified upstream gffread C++."
+  },
+  "upstream_contributions": [
+    "spitzgff-001"
+  ],
+  "limitations": [
+    "Tiny 150-gene GFF3 inputs finish near the ~21 ms OS process-launch floor where wall times match stock gffread (~1.0x); speedups of 5.2x to 12.3x appear on realistic 10,000+ transcript eukaryotic annotations.",
+    "Real Ensembl 113 GRCm39 chr19 qualification verified 7,939 transcripts and 2,300 proteins on Apple M5 Pro; full whole-genome GENCODE human/mouse GFF3 and Linux hardware benchmarks remain untested."
+  ]
+}

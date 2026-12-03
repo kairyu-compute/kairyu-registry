@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "project": "kd-bwa-mem2",
+  "display_name": "kd-bwa-mem2",
+  "cli_name": "kd-bwa-mem2",
+  "codename": "DobermanMap",
+  "suite": "Kairyu-DNA",
+  "family": "Kairyu Bio",
+  "animal_group": "Canidae",
+  "molecular_domain": "dna",
+  "development_category": "optimized-flavor",
+  "summary": "MIT-licensed native Apple Silicon and Linux ARM64 port of bwa-mem2 v2.3 lowering x86 SSE/AVX kernels to NEON via header-only MIT SIMDe while preserving full 5-ISA x86-64 builds, fixing macOS safestringlib, and adding --memory-budget (-64.0% peak RAM under 256M) with literal 0 SAM diffs on x86-64 CI and vs bwa 0.7.19 on ARM64.",
+  "license": {
+    "spdx": "MIT",
+    "upstream_preserved": true,
+    "copyright_status": "Upstream MIT license (LICENSE, Copyright (C) 2019 Intel Corporation, Heng Li) and vendored ext/safestringlib MIT licenses (Intel / Cisco) preserved verbatim; build-time header-only SIMDe (MIT) emits zero extra runtime shared library."
+  },
+  "upstream": {
+    "name": "bwa-mem2",
+    "version": "2.3",
+    "repository": "https://github.com/bwa-mem2/bwa-mem2",
+    "commit": "7aa5ff6c3330490e5629ab9b7327683d2dce02d6"
+  },
+  "version": {
+    "release_version": "0.1.0rc1",
+    "baseline_commit": "7aa5ff6c3330490e5629ab9b7327683d2dce02d6",
+    "rc_commit": "299f947574d4ad9ea5f3947b7f183bf5f9ab7eda"
+  },
+  "status": "release-candidate",
+  "platforms": {
+    "macos-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46432666989 job 141896251243 at 299f947574d4ad9ea5f3947b7f183bf5f9ab7eda)",
+      "validation_date": "2026-11-30",
+      "notes": "Quiet-host N=3 proc_tree_mon on 20 Mbp Canidae genome + 250k short reads (enabling native ARM64 execution where stock bwa-mem2 cannot compile): index 1.601x faster than bwa 0.7.19 (4.6444->2.9016 s, 519.33 vs 246.50 MiB phys), mem -t 4 1.5947 s vs 1.4674 s bwa 0.7.19 (0.920x, 208.17 MiB) and -t 8 0.8878 s vs 0.8456 s bwa 0.7.19 (0.952x, 208.39 MiB), and --memory-budget 256M -t 4 cuts peak physical footprint 64.0% vs default (371.75->133.77 MiB at 1.6309->1.9655 s); 13/13 ARM64 parity checks 0 SAM diffs vs bwa 0.7.19."
+    },
+    "linux-arm64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46432666989 job 141896251687 at 299f947574d4ad9ea5f3947b7f183bf5f9ab7eda)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432666989 verified native ARM64 NEON (11/11 parity checks on ubuntu-24.04-arm) and full 5-ISA SSE4.1/SSE4.2/AVX/AVX2/AVX512BW x86-64 builds on ubuntu-24.04 with 14/14 checks including literal 0 SAM diffs (all tags) vs unmodified stock bwa-mem2 v2.3; Linux performance remains not-tested."
+    },
+    "linux-x86_64": {
+      "build": "verified",
+      "scientific_validation": "verified",
+      "performance_validation": "not-tested",
+      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432666989 job 141896251703 at 299f947574d4ad9ea5f3947b7f183bf5f9ab7eda)",
+      "validation_date": "2026-11-30",
+      "notes": "CI run 46432666989 verified native ARM64 NEON (11/11 parity checks on ubuntu-24.04-arm) and full 5-ISA SSE4.1/SSE4.2/AVX/AVX2/AVX512BW x86-64 builds on ubuntu-24.04 with 14/14 checks including literal 0 SAM diffs (all tags) vs unmodified stock bwa-mem2 v2.3; Linux performance remains not-tested."
+    }
+  },
+  "memory_budget": {
+    "mode": "advisory",
+    "notes": "--memory-budget <SIZE> warns when 2-bit FM-index footprint exceeds laptop RAM (8-16 GiB) and scales -K minibatch and -t thread count (-64.0% peak phys at 256M budget)."
+  },
+  "evidence_classes": {
+    "correctness": "verified",
+    "time": "synthetic-only",
+    "memory": "synthetic-only",
+    "io": "local-rc-verified",
+    "portability": "verified"
+  },
+  "qualification_tiers": {
+    "8GiB": "planned",
+    "16GiB": "planned",
+    "32GiB": "planned",
+    "64GiB": "planned"
+  },
+  "release": {
+    "public": true,
+    "institutional_approval": "not-applicable",
+    "public_benchmark_release": "approved",
+    "artifacts_local_only": false
+  },
+  "maintenance": {
+    "status": "active-development",
+    "policy_note": "Best-effort research maintenance; header-only SIMDe ARM64 port, cntvct_el0 timer, and safestringlib macOS C11 memset_s guard are self-contained for upstream bwa-mem2 review."
+  },
+  "upstream_contributions": [
+    "kd-bwa-mem2-001"
+  ],
+  "limitations": [
+    "bwa-mem2's 2-bit FM-index requires ~10-12 GiB for a 3.1 Gb human genome regardless of batch size, so 8 GiB laptops cannot hold a full human bwa-mem2 index in RAM (--memory-budget emits an explicit upfront warning).",
+    "Timed benchmarks compare native ARM64 kd-bwa-mem2 against bwa 0.7.19 on a 20 Mbp synthetic genome on Apple M5 Pro; human whole-genome Illumina benchmarks and bare-metal Linux throughput remain untested."
+  ]
+}

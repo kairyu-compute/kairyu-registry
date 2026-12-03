@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "kd-spades-001",
+  "project": "kd-spades",
+  "title": "macOS Apple Clang OpenMP CMake fix, modular spades-core Release install, --doctor, and --memory-budget wrapper for SPAdes v4.3.0",
+  "upstream_version": "4.3.0",
+  "upstream_commit": "a7f6e55b69f6b8eb87dfd7b014e22fc324a8a01b",
+  "description": "Pre-populates OpenMP_C_*/OpenMP_CXX_* flags for Homebrew libomp + rpath in src/cmake/deps.cmake and flags.cmake so SPAdes builds multi-threaded on macOS Apple Clang, packages modular Release binaries cleanly, and adds kd-spades wrapper with --doctor and --memory-budget (-m GB + safe -t).",
+  "problem_evidence": [
+    "Stock SPAdes v4.3.0 silently drops OpenMP on macOS Apple Clang, forcing single-threaded assembly even when -t > 1 is requested, and lacks cgroup-aware --memory-budget auto-detection."
+  ],
+  "implementation": "Patched src/cmake/deps.cmake and flags.cmake and added kd-spades wrapper preserving 0 contig and scaffold diffs.",
+  "scientific_tests": [
+    "CI run 46433926616 verified --test and 0 contig/scaffold diffs on 100 kb bacterial paired reads vs stock SPAdes v4.3.0 across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro (100 kb / 12k pairs): -t 1 2.0287 s (65.7 MiB, 0 diffs), restored Apple Silicon OpenMP -t 4 1.2846 s (1.579x vs -t 1, 142.0 MiB, identical 99,992 bp contig)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "gpl-2.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "mudirepeat-002",
+  "project": "kd-repeatmodeler",
+  "title": "Dfam-consortium/RMBlast 3.1.0 upstream Rust 3-patch series: macOS APFS fixes, sparse N-gap SubjectDb (4.22x less RAM), and byte-bounded -mt_mode 1",
+  "upstream_version": "RMBlast 3.1.0",
+  "upstream_commit": "f55348b80d74057b6821c4c7444dcc13cc1aed5a",
+  "description": "Three self-contained CC0-1.0 upstream patches for Dfam-consortium/RMBlast 3.1.0 (exported in research/rmblast-qual/patches/) fixing 5 macOS APFS test failures and BSD wrapper issues, replacing dense SubjectDb arrays with sparse AmbigRuns + on-the-fly decode, and adding --mt-window-mb (default 64) to bound -mt_mode 1 query memory.",
+  "problem_evidence": [
+    "Qualification of stock Dfam RMBlast 3.1.0 on Apple Silicon identified 5 macOS APFS case-insensitive test failures, 8.17 B/bp SubjectDb RAM doubling on N-gapped genomes (~18.3 GiB for a 2.4 Gb Canidae assembly), and unbounded -mt_mode 1 multi-contig query RAM."
+  ],
+  "implementation": "Three clean git format-patch files (0001..0003) verified with git apply --check against f55348b80d74057b6821c4c7444dcc13cc1aed5a under upstream CC0-1.0.",
+  "scientific_tests": [
+    "All 155/155 cargo test --workspace --release (including 3 --ignored chr22 regressions) and 37/37 tests/wrappers.sh pass on macOS ARM64; exact SHA-256 byte parity (0 diffs) across 1-64 Mb clean and N/all-11-IUPAC SubjectDb searches and 16x1 Mb -mt_mode 1 runs."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: N-gapped SubjectDb slope drops 4.22x (8.172->1.938 B/bp; 64 Mb 507.34->126.47 MiB = 4.01x and 2.08->1.98 s; projected 2.4 Gb Canidae 18.27->4.33 GiB); clean ACGT slope drops 2.10x; 16x1 Mb -mt_mode 1 RAM drops 3.05x at 64M (207.64->68.11 MiB) and 5.36x at 32M (38.75 MiB)."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (patch verified)",
+    "linux-x86_64 (patch verified)"
+  ],
+  "license_review": "cc0-1.0-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

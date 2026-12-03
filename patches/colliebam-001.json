@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "patch_id": "colliebam-001",
+  "project": "kd-samtools",
+  "title": "Mandatory libdeflate, sort --memory-budget, and Rust zero-copy BAM scanner for flagstat, view -c, and idxstats",
+  "upstream_version": "1.25",
+  "upstream_commit": "7162950d0988480faeddeb49f03520737e13a9c4",
+  "description": "SAMtools 1.25 + HTSlib 1.25 build enforcing libdeflate and htscodecs NEON, adding advisory --memory-budget to sort, and linking an 11-crate Rust C-ABI zero-copy BAM header scanner.",
+  "problem_evidence": [
+    "Default zlib builds lag libdeflate by ~2.7x on BAM sorting, samtools sort lacks an explicit total-RAM --memory-budget cap, and flagstat/view -c decode full bam1_t records unnecessarily."
+  ],
+  "implementation": "Added scripts/build_colliebam.sh, sort --memory-budget calculation in bam_sort.c, and crates/colliebam-core parallel libdeflater 36-byte BAM core scanner with COLLIEBAM_FORCE_UPSTREAM=1 fallback.",
+  "scientific_tests": [
+    "CI run 46255620239 passed 5/5 Rust tests and 116/116 zero-diff parity checks vs stock samtools 1.25 across all 3 platforms."
+  ],
+  "performance_tests": [
+    "Quiet-host N=3 on Apple M5 Pro: sort -@ 4 2.72x vs zlib stock, flagstat -@ 4 1.37x to 1.38x and view -c -@ 4 1.20x to 1.36x vs both zlib and libdeflate stock baselines."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified)",
+    "linux-arm64 (CI build+parity)",
+    "linux-x86_64 (CI build+parity)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "patch_id": "lagottosv-001",
+  "project": "kd-sniffles2",
+  "title": "Post-fork adaptive BGZF worker threads and explicit AlignmentFile close",
+  "upstream_version": "2.8.1",
+  "upstream_commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3",
+  "description": "Assign spare cores as per-worker HTSlib BGZF decompression threads post-fork when contig count is smaller than requested thread count, with explicit handle cleanup.",
+  "problem_evidence": [
+    "Single-chromosome BAM processing remained flat across thread counts in baseline profiling because one worker received one contig with single-threaded BGZF decoding."
+  ],
+  "implementation": "Pure-Python patch assigning Task.bgzf_threads when 0 < len(tasks) < config.threads and passing threads=self.bgzf_threads to pysam.AlignmentFile strictly inside workers after fork().",
+  "scientific_tests": [
+    "Exact VCF and SNF block parity against pinned Sniffles2 v2.8.1 across synthetic and multi-contig test suites.",
+    "Verified zero open HTSlib file descriptors prior to Darwin fork()."
+  ],
+  "performance_tests": [
+    "Local macOS ARM64 qualification confirmed substantial single-chromosome wall-time speedup when paired with external libdeflate-enabled HTSlib."
+  ],
+  "supported_platforms": [
+    "macos-arm64 (verified locally)",
+    "linux-arm64 (portable, untested)",
+    "linux-x86_64 (portable, untested)"
+  ],
+  "license_review": "mit-compatible-verified",
+  "institutional_approval": "not-applicable",
+  "upstream_status": "not-submitted",
+  "upstream_issue": null,
+  "upstream_pull_request": null,
+  "maintenance_status": "release-candidate"
+}
