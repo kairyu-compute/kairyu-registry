@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 9dc9e58d3f3216c3bfae289d27661d4977e3beb0, 0 libhts) and GitHub Actions macos-15 (prior 3-platform CI run 46432272240 job 141894882190 at v0.1.0rc1 266231a37ed72ba883f5b574acb36201289270f1)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087920310 at 023b0405)",
       "validation_date": "2026-12-01",
       "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock RagTag v2.1.1: synthetic 2 Mb scaffold 2.15x and 25k-row PAF hotspot 1.65x. Full Ensembl 113 mouse chr19 qualification (61.42 Mb GRCm39 reference, 0 AGP/FASTA/conf/stats byte diffs across matched minimap2, KD_RAGTAG_FORCE_PYTHON=1, and kd-minimap2 --memory-budget 1G): full 61.17 Mb CAST/EiJ (86 natural N>=5kb contigs, 77/86 placed = 59.70 Mb) 1.069x faster (2.19->2.04 s, 662.5->654.8 MiB; 2.10 s with kd-minimap2 1G); full 58.69 Mb DBA/2J (130 contigs, 118/130 placed = 56.63 Mb) 1.052x faster (2.09->1.99 s, 1.92 s = 1.089x with kd-minimap2 1G); full-chr19 correct 1.049x (2.17->2.06 s) and patch 1.065x (29.87->28.04 s, 1,305.7->1,474.1 MiB phys), 0 diffs. v0.1.0rc2 fixes CLI invalid --memory-budget clean exit 2 (5 passed incl. Rust/Python parity, 0 libhts)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46432272240 job 141894882082 at 266231a37ed72ba883f5b574acb36201289270f1)",
-      "validation_date": "2026-11-30",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087920310 at 023b0405)",
+      "validation_date": "2026-12-03",
       "notes": "CI run 46432272240 verified cp311-abi3 wheel builds, 4/4 Cargo tests, 8/8 pytest, and 0 byte diffs across scaffold, correct, patch, and merge under Rust default and KD_RAGTAG_FORCE_PYTHON=1; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432272240 job 141894881594 at 266231a37ed72ba883f5b574acb36201289270f1)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46432272240 verified cp311-abi3 wheel builds, 4/4 Cargo tests, 8/8 pytest, and 0 byte diffs across scaffold, correct, patch, and merge under Rust default and KD_RAGTAG_FORCE_PYTHON=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087920310 at 023b0405)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0.1.0rc2 CI run 47087920310 at 023b0405) vs stock RagTag 2.1.1: full 61 Mb mouse chr19 scaffold 1.026x CAST / 1.029x DBA (1.051x & -6.2% PSS with kd-minimap2 + 1G), correct 1.012x, patch 1.050x (93.46->89.03 s, -0.5% PSS), 0 diffs; synthetic 2 Mb Canidae 1.545x, 25k PAF hotspot 2.119x; 4/4 cargo + 9/9 pytest pass. Passed live cgroup v2 MemorySwapMax=0 8GiB (566.6 MiB peak) and 16GiB (583.1 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,7 @@
   ],
   "limitations": [
     "On full 61 Mb mouse chromosomes (CAST/EiJ and DBA/2J chr19), minimap2 alignment consumes >90% of wall time (yielding 1.04x-1.09x end-to-end speedups vs 1.42x-2.15x on smaller fixtures), and in-process patch holds +12.9% higher peak physical RAM (1,474.1 vs 1,305.7 MiB) from keeping Python objects resident across align-and-patch.",
-    "Multi-gigabase whole-genome mammalian scaffolding and bare-metal Linux throughput remain untested."
+    "Multi-gigabase whole-genome mammalian scaffolding and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "Cgroup auto-detection currently checks /sys/fs/cgroup/memory.max (container-root namespaces) rather than walking nested /proc/self/cgroup systemd/SLURM scopes."
   ]
 }

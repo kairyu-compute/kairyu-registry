@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (arm64, macOS, Python 3.12.13, ARM64 NEON active) and GitHub Actions macos-15 (run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13, stock PyPI pysam 0.24.1, zero libhts linkage)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087887301 at fc62a4b8)",
       "validation_date": "2026-11-29",
       "notes": "Verified side-by-side with stock whatshap==2.8 and pulp==3.3.2 on CI run 46249942807 (21/21 Rust tests, 242 passed across 13 pytest suites, 0 diffs). Local Apple M5 Pro synthetic 5 Mb/32 Mb N=3: up to 9.613x phase and 6.499x haplotag -t 4. Public GIAB HG002 PacBio HiFi real-data qualification vs WhatsHap 2.8 (0 VCF and 0 BAM diffs): on 248.96 Mb GRCh38 chr1, phase 7.23x faster (13.79->1.91 s) and 4.61x less RAM (585.9->127.1 MiB, eliminating the 249 Mb FASTA spike), haplotag -t 4 5.26x faster (11.86->2.25 s) and 5.68x less RAM (597.1->105.1 MiB); on chr21, phase 7.01x (24.38->3.48 s), haplotag -t 4 6.05x (18.72->3.09 s, 2.76x less RAM); GIAB NISTv4.2.1 StrandSeq+Trio truth switch error 0.165% (chr21) and 0.163% (chr1)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (linux_aarch64, NEON enabled, cpu_target=portable, run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087887301 at fc62a4b8)",
+      "validation_date": "2026-12-03",
       "notes": "Built Python 3.12 sdist plus cp311/cp312/cp313 linux_aarch64 wheels bundling _rust_core.abi3.so (engine=rust-abi3, abi=cp311-abi3, neon=True, cpu_target=portable) cleanly; passed 21/21 Rust tests, Python 3.11 and 3.13 imports, coexistence with stock whatshap==2.8 and pulp>=2,<4, 242 passed across 13 pytest suites, and 0 diffs on synthetic VCF + haplotag BAM parity under both Rust default and SHIBAHAP_FORCE_PYTHON=1. Dedicated Linux performance benchmarking remains not-tested on CI runners."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (linux_x86_64, scalar path, cpu_target=portable, run 46249942807 at commit 3a0f0cd6cde834bffeb9f2430dd8f2fc52fdc45a, Python 3.11 / 3.12 / 3.13)",
-      "validation_date": "2026-11-29",
-      "notes": "Built Python 3.12 sdist plus cp311/cp312/cp313 linux_x86_64 wheels bundling _rust_core.abi3.so (engine=rust-abi3, abi=cp311-abi3, neon=False, cpu_target=portable) cleanly; passed 21/21 Rust tests, Python 3.11 and 3.13 imports, coexistence with stock whatshap==2.8 and pulp>=2,<4, 242 passed across 13 pytest suites, and 0 diffs on synthetic VCF + haplotag BAM parity under both Rust default and SHIBAHAP_FORCE_PYTHON=1. Dedicated Linux performance benchmarking remains not-tested on CI runners."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087887301 at fc62a4b8)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0 libhts, CI run 47087887301 at fc62a4b8) vs stock WhatsHap 2.8: GIAB HG002 phase --indels chr21 6.376x faster (65.87->10.33 s, 1.52x less PSS), 249 Mb chr1 6.646x faster (36.65->5.51 s, 4.66x less PSS 550.1->118.1 MiB), haplotag -t 4 chr21 3.205x and chr1 3.057x (5.14x less PSS 552.9->107.6 MiB), 0 VCF/BAM diffs. Live cgroup v2 MemorySwapMax=0: stock WhatsHap OOM-killed 3/3 in 384M (rc=137) while kd-whatshap survived 3/3 (104.4 MiB peak, 0 diffs); passed enforced 8GiB (104.4 MiB) and 16GiB (103.0 MiB) tiers."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -87,8 +87,8 @@
     "shibahap-004"
   ],
   "limitations": [
-    "Real human GIAB HG002 qualification used full-coverage ~35x chromosome slices (16.7 Mb chr21 and 10 Mb chr1 retaining full 46.7 Mb and 248.96 Mb references and headers) rather than the full 119 GiB WGS BAM; bare-metal Linux throughput remains untested.",
-    "Linux ARM64 and Linux x86-64 CI verify wheel compilation, cp311-abi3 Rust extension imports, coexistence, 21/21 Rust tests, 242 pytest correctness, and synthetic differential parity only (performance_validation remains not-tested).",
+    "Real human GIAB HG002 qualification used full-coverage ~35x chromosome slices (16.7 Mb chr21 and 10 Mb chr1 retaining full 46.7 Mb and 248.96 Mb references and headers) rather than the full 119 GiB WGS BAM; bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "Bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested (Linux ARM64 CI verifies wheel builds, coexistence, and parity only).",
     "CRAM inputs, non-coordinate-sorted BAMs, linked-read lookahead modes, multi-sample pedigrees, --distrust-genotypes, and SHIBAHAP_FORCE_PYTHON=1 runs automatically route through the verified Cython/Python pysam fallback path rather than the Rust BAM fast path.",
     "Multi-threaded Rust haplotagging buffers active 64 KiB BGZF block batches across worker threads (104.94 to 130.41 MiB peak physical memory on 32 Mb at -t 4 to -t 8), trading moderate per-thread buffer RAM for 4.72x to 5.0x lower CPU and 16.0% smaller output BAMs."
   ]

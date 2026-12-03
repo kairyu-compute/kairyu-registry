@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 50c9c49f142df573102b47e955bbb2dbe0085904) and GitHub Actions macos-15 (prior 3-platform CI run 46267033983 at v0.1.0rc1 ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47076969630 at 50c9c49f)",
       "validation_date": "2026-12-01",
       "notes": "Quiet-host N=3 proc_tree_mon on 1 Mb repeat_query_1mb.fa + repeat_lib.fa vs stock RepeatMasker v4.2.6: exact SHA-256 byte parity on .out and .masked, 200/200 (100.0%) recall at >=95% reciprocal overlap, 200/200 family and strand correct, 0 unmatched FP, 99.9393% base-pair F1; wall time 1.1366 s (16G) / 1.1396 s (8G) vs 1.0044 s stock (~130 ms zero-configure Perl wrapper startup on 1 Mb while pairing with Kairyu patched RMBlast 3.1.0 for 4.22x lower N-gap SubjectDb memory on multi-megabase genomes). v0.1.0rc2 adds kd-trf-first lookup and early --memory-budget validation (ci_pumimask_test.py passed, 12/12 planted repeats, 0 diffs)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46267033983 at ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47076969630 at 50c9c49f)",
+      "validation_date": "2026-12-03",
       "notes": "Compiled Dfam RMBlast 3.1.0, passed 6/6 Perl syntax checks, verified --doctor and 8G/16G/32G budget plans, masked 12/12 planted repeats with 0 diffs vs stock RepeatMasker, and verified side-by-side make install; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46267033983 at ee3a1f91a39d8a2a00feb81beee3500b33fd2c97)",
-      "validation_date": "2026-11-29",
-      "notes": "Compiled Dfam RMBlast 3.1.0, passed 6/6 Perl syntax checks, verified --doctor and 8G/16G/32G budget plans, masked 12/12 planted repeats with 0 diffs vs stock RepeatMasker, and verified side-by-side make install; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47076969630 at 50c9c49f)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0.1.0rc2 CI run 47076969630 at 50c9c49f) vs stock RepeatMasker 4.2.6: 1 Mb RepeatMasker with patched Linux RMBlast 3.1.0 1.877 s (8G) / 1.881 s (2G) vs 1.859 s stock (143.6-144.3 MiB PSS, 0 diffs across 200/200 hits); 6/6 Perl syntax + 6/6 CI checks pass, passed 37-CLI/ldd audit (kd-trf PATH resolution verified) and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {

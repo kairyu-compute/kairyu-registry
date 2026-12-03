@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46429779842 job 141886147769 at b5c1d44777c65c302c90d279a3698e0ca61dd91d)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46429779842 verified both HAVE_OPENMP=0 (OS runtime only) and HAVE_OPENMP=1 builds plus 19/19 0-diff parity checks across nucmer, delta-filter, show-coords, show-snps, mummer, dnadiff, and promer; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46429779842 job 141886147769 at b5c1d44777c65c302c90d279a3698e0ca61dd91d)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs stock MUMmer4 4.0.1: whole-chromosome mouse chr19 nucmer -t 4 1.054x CAST (114.58->108.74 s, 939.7 MiB PSS) and 1.065x DBA (111.02->104.19 s, 903.5 MiB PSS), 0 diffs across 1.52M SNPs; multi-contig CAST (86 contigs) --memory-budget 256M cuts PSS 3.269x vs unbatched (656.1->200.7 MiB) and 1.575x below stock matched --batch (316.1 MiB, 0 diffs); Canidae 32M -23.1% PSS. Passed live cgroup v2 MemorySwapMax=0 8GiB (940.7 MiB peak) and 16GiB (940.8 MiB peak) tiers."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "MUMmer 4 splits --batch only between FASTA records, so a single 61.42 Mb mammalian chromosome has an irreducible ~975 MiB (~16.6 B/bp) suffix-array RAM floor unless split into contigs; multi-contig batching reduces RAM 1.50x at a 2.79x wall-time cost and restricts --mumreference uniqueness to each batch (use --maxmatch for batch-invariant matches).",
-    "Upstream multi-threaded nucmer -t 4 is non-deterministic on multi-contig queries (pin -t 1 for strict byte determinism); gigabase whole-genome runs and bare-metal Linux throughput remain untested."
+    "Upstream multi-threaded nucmer -t 4 is non-deterministic on multi-contig queries (pin -t 1 for strict byte determinism); gigabase whole-genome runs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

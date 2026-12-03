@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46430034135 job 141887061355 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087933700 at 591d7d6c)",
       "validation_date": "2026-11-30",
       "notes": "Quiet-host N=3 proc_tree_mon vs stock Clair3 v2.0.6 C helpers: Canidae chr1 4M pileup 0.2949->0.2934 s (1.005x, 406.75 MiB phys), Canidae chr1 2M pileup + 250 FA tensors 0.1744->0.1757 s (-3.34% phys, 188.69->182.38 MiB), real GIAB HG002 chr21 2M pileup 0.8712->0.8732 s (213.69 MiB), HG002 chr21 1M pileup + 250 FA tensors 0.6234->0.6319 s (118.05 MiB); 20/20 parity checks 0 scientific diffs (including Dorado mv dwell-time, phased matrices, and NEON/SSE2 realigner)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46430034135 job 141887061254 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
-      "validation_date": "2026-11-30",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087933700 at 591d7d6c)",
+      "validation_date": "2026-12-03",
       "notes": "CI run 46430034135 verified portable libclair3/realigner builds (zero -march=native/-mcpu=native), 20/20 0-diff pileup/FA/realigner/CLI parity checks, and clean CheckEnvs/dry-run on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430034135 job 141887061314 at c5ecece1e038e5a15a9bce770a855e22c018b782)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46430034135 verified portable libclair3/realigner builds (zero -march=native/-mcpu=native), 20/20 0-diff pileup/FA/realigner/CLI parity checks, and clean CheckEnvs/dry-run on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087933700 at 591d7d6c)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, CI run 47087933700 at 591d7d6c) vs native SSE/AVX2 stock Clair3 2.0.6 C-helper: 1.004x-1.056x across Canidae 4M/2M and GIAB HG002 chr21 2M/1M pileup and full-alignment tensor workloads (1.51/0.68/2.26/1.43 s, matching PSS 98.8-424.7 MiB, 0 diffs across 15/15 parity checks); passed 37-CLI/ldd audit (only authorized libhts.so.3 consumer) and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Pre-trained neural calling models are kept strictly unbundled (0 *.pt/*.ckpt blobs committed) and downloaded on demand; timed N=3 benchmarks verify the C/C++ pileup, full-alignment tensor, and NEON realigner helpers rather than full PyTorch/TensorFlow neural inference.",
-    "Bare-metal Linux ARM64/x86-64 performance and full whole-genome HG002 neural variant calling remain untested."
+    "Bare-metal Linux ARM64 server throughput, 64 GiB tiers, and full whole-genome HG002 neural variant calling remain untested."
   ]
 }

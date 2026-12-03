@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430507923 job 141888692411 at b62ff52756cba7dac3402d4c6f87483719757d63)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46430507923 verified zero-warning -O3 -Wall builds of all 6 C tools and 0 byte diffs across all 8 pipeline artifacts under libdeflate and zlib fallbacks; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46430507923 job 141888692411 at b62ff52756cba7dac3402d4c6f87483719757d63)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs same-compiler stock purge_dups 1.2.6: 5-tool C pipeline 1.516x faster (0.0482->0.0318 s) and 4.88x less PSS (-79.5%, 1.27->0.26 MiB), 0 diffs across 8 artifacts; CLI E2E --memory-budget 2G 1.171 s (64.9 MiB PSS); passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,6 +84,6 @@
     "kd-purge-dups-001"
   ],
   "limitations": [
-    "Timed benchmarks use synthetic diploid assemblies on Apple M5 Pro; gigabase diploid vertebrate purging and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use synthetic diploid assemblies on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); gigabase diploid vertebrate purging and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46257435501 at bbe75d860398fc57ec9ca30676f64c57689d8f15)",
-      "validation_date": "2026-11-29",
-      "notes": "Verified portable x86-64 SSE4.1 build, libdeflate linkage, 0-diff parity across PAF/GFF3/GTF/.mpi, and HAVE_LIBDEFLATE=0 fallback; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46257435501 at bbe75d860398fc57ec9ca30676f64c57689d8f15)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs stock miniprot 0.18: real mouse 2,293 proteins -> CAST/EiJ chr19 (--gff -t 4) 1.191x faster default (7.18->6.03 s, 699.9->396.2 MiB PSS = 1.77x less PSS) and 1.435x faster / 2.52x less PSS at --memory-budget 384M (-M 3: 5.01 s, 278.1 MiB PSS, 0 byte diffs at matched -M; -M 4 rebounds to 360-371 MiB); Canidae fixture 1.57x-1.64x. Passed live cgroup v2 MemorySwapMax=0 8GiB (292.1 MiB peak) and 16GiB (398.2 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {

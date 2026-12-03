@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430808250 job 141889761476 at 784557c0ec32caaf55dedf8ff94ab5399b8be251)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46430808250 verified portable ARM64 and x86-64 builds, cgroup v2/v1 RAM detection, --test -t 4 stability, and 0 canonical contig diffs vs stock megahit r20261126; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46430808250 job 141889761476 at 784557c0ec32caaf55dedf8ff94ab5399b8be251)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs same-compiler stock MEGAHIT 1.2.9 OpenMP: -t 1 deterministic 3.535 s vs 3.527 s (0.998x, 246.4 vs 239.2 MiB PSS) and -t 4 --memory-budget 2G 1.716 s vs 1.654 s (0.964x, 268.6 vs 251.9 MiB PSS), 0 contig diffs; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Retains upstream GPL-3.0 copyleft license; cannot be relicensed permissively.",
-    "Timed benchmarks use 150-200 kb bacterial paired-read fixtures on Apple M5 Pro; complex multi-gigabyte soil/gut metagenomes and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use 150-200 kb bacterial paired-read fixtures on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); complex multi-gigabyte soil/gut metagenomes and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46254985617 at e253946129ba8858a14fbf3892c8c744c86b0350)",
-      "validation_date": "2026-11-29",
-      "notes": "Built native CGo+Rust binary, passed Rust and Go tests and 82/82 byte-for-byte parity checks under default and KISHUSEQ_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46254985617 at e253946129ba8858a14fbf3892c8c744c86b0350)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs stock seqkit 2.14.0 across all 14 long/short FASTQ.gz workloads: 1.730x to 6.693x faster (rmdup -s 6.69x short / 3.26x long, sort -l 5.78x short / 1.82x long, seq 2.89x long / 3.54x less PSS) and 1.06x to 3.54x less PSS on 14/14 workloads with 0 diffs; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Rust CGo fast paths accelerate stats, fq2fa, seq, fx2tab, rmdup, and sort; remaining ~35 seqkit subcommands route directly through unmodified upstream Go code.",
-    "All timed benchmarks are synthetic Apple M5 Pro runs; multi-gigabyte public FASTQ and bare-metal Linux runs remain untested."
+    "All timed benchmarks are synthetic runs on Apple M5 Pro and Xeon x86-64; multi-gigabyte public FASTQ and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

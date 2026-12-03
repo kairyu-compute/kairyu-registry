@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432736558 job 141896490885 at de63b7e9394c60d7cc1c91534a271eb170f836cd)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46432736558 verified portable ARM64 NEON (-DHAVE_ARM8=1 -DNATIVE_ARCH=0) and x86-64 builds plus 0-diff parity across protein easy-search, translated DNA-vs-protein, nucleotide search, and easy-linclust under --memory-budget; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46432736558 job 141896490885 at de63b7e9394c60d7cc1c91534a271eb170f836cd)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, native AVX2 + Rust simd_avx2 block-aligner + OpenMP) vs stock MMseqs2 20-ae60e: protein search 1.410 s vs 1.397 s (0.991x, 866.1 MiB PSS), translated 6.674 s vs 6.386 s (0.957x), nucleotide 8.522 s vs 8.575 s (1.006x, 8,212 MiB PSS), easy-linclust 2G 0.173 s vs 0.162 s (0.935x, 8.4 MiB PSS), 0 line diffs across all 4 workflows; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Default nucleotide --search-type 3 (k=15) allocates an ~8.2 GiB k-mer lookup table unless --memory-budget < 10G scales -k down to 13 or 14.",
-    "Timed benchmarks use Canidae protein/DNA fixtures on Apple M5 Pro; UniRef50/Pfam database-scale searches and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use Canidae protein/DNA fixtures on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); UniRef50/Pfam database-scale searches and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

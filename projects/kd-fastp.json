@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 46429796023 job 141886218898 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087914302 at 764d87c9)",
       "validation_date": "2026-11-30",
       "notes": "Quiet-host N=3 proc_tree_mon (-w 4) vs stock fastp v1.4.0: 250k SE gzip reads 22.80x faster (11.6207->0.5096 s, 1,064.09 MiB phys), 250k SE BGZF reads 21.87x faster (11.1550->0.5101 s), SE gzip --memory-budget 256M 21.64x faster (10.9365->0.5053 s), 100k PE gzip (--cut_tail --trim_poly_g) 1.30x faster and 5.55% less RAM (0.2694->0.2076 s, 1,132.77->1,069.95 MiB); 18/18 checks 0 FASTQ and 0 JSON diffs."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46429796023 job 141886218509 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
-      "validation_date": "2026-11-30",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087914302 at 764d87c9)",
+      "validation_date": "2026-12-03",
       "notes": "CI run 46429796023 verified portable NEON/SSE2 + libdeflate builds (zero isa-l/highway) and 15/15 0-diff FASTQ/JSON checks across SE, PE, merge, BGZF, multi-member gzip, and --memory-budget; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46429796023 job 141886218963 at 7286b136b9c54709746c805a1de59ff8f72ca1da)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46429796023 verified portable NEON/SSE2 + libdeflate builds (zero isa-l/highway) and 15/15 0-diff FASTQ/JSON checks across SE, PE, merge, BGZF, multi-member gzip, and --memory-budget; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087914302 at 764d87c9)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, CI run 47087914302 at 764d87c9) vs stock fastp 1.4.0: SE gzip 12.269x faster (21.37->1.74 s, -13.5% PSS), SE BGZF 11.926x (21.56->1.81 s), SE 256M 11.730x (21.52->1.83 s), PE gzip 100k 1.173x (1.165->0.993 s) and -42.6% PSS (1,135.3->651.6 MiB), 0 diffs; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Stock fastp's fixed per-position quality histogram arrays establish a ~1 GiB base footprint at high read-length caps; reducing that structure further is deferred to future work.",
-    "Timed benchmarks use 100k-250k Canidae short reads on Apple M5 Pro; multi-gigabyte Illumina WGS FASTQ runs and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use 100k-250k Canidae short reads on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); multi-gigabyte Illumina WGS FASTQ runs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

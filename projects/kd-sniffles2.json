@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (linux-arm64, NEON enabled, cpu_target=generic, run 46235174646 at commit eab5d37be28300312e0532c8de895f0480513391)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087881123 at 1c483414)",
+      "validation_date": "2026-12-03",
       "notes": "Single cp311-abi3 release wheel compiled via maturin and verified on Python 3.11, 3.12, and 3.13 with stock PyPI pysam and zero libhts linkage; passed unit/migration pytest (10 passed + 8 passed, 1 macOS-path skipped) and differential synthetic VCF + 2x2 SNF parity against pinned Sniffles2 v2.8.1. Dedicated Linux runtime/memory benchmarking remains not-tested on CI runners."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (linux-x86_64, scalar path, cpu_target=generic, run 46235174646 at commit eab5d37be28300312e0532c8de895f0480513391)",
-      "validation_date": "2026-11-29",
-      "notes": "Single cp311-abi3 release wheel compiled via maturin and verified on Python 3.11, 3.12, and 3.13 with stock PyPI pysam and zero libhts linkage; passed unit/migration pytest (10 passed + 8 passed, 1 macOS-path skipped) and differential synthetic VCF + 2x2 SNF parity against pinned Sniffles2 v2.8.1. Dedicated Linux runtime/memory benchmarking remains not-tested on CI runners."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087881123 at 1c483414)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0 libhts, CI run 47087881123 at 1c483414) vs stock Sniffles2 2.8.1: GIAB HG002 --phase -t 4 chr21 (337 SVs) 3.181x faster (9.74->3.06 s) and 3.73x less PSS (257.0->68.8 MiB), chr1 (70 SVs) 3.866x faster (8.48->2.19 s) and 13.66x less PSS (860.6->63.0 MiB), 0 SV diffs; Canidae 20 Mb 3.276x. Live cgroup v2 MemorySwapMax=0: inside 192M, stock Sniffles2 hits kernel worker oom_kill 3/3 while silently returning rc=0, whereas kd-sniffles2 128M completes 3/3 at 44.4 MiB peak (0 OOM, 0 diffs); passed enforced 8GiB (50.7 MiB peak) and 16GiB (50.3 MiB peak) tiers."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -89,7 +89,7 @@
     "lagottosv-006"
   ],
   "limitations": [
-    "Performance validation is verified locally on Apple Silicon (macOS arm64) only; Linux ARM64 and Linux x86-64 CI verify builds, abi3 wheel compatibility, and synthetic scientific parity, not throughput or peak memory.",
+    "Bare-metal performance is verified on Apple Silicon (macos-arm64) and Intel Xeon E5-1630 v3 (linux-x86_64, plus enforced 8/16 GiB cgroup v2 tiers); bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
     "Rotational hard-drive throughput caps whole-genome wall time even after CPU and memory reductions.",
     "Under deep 90x multi-contig CLR runs with --memory-budget 2G on 4 large chromosomes, peak RSS stayed at 1.407 GiB while macOS peak physical footprint reached 2.257 GiB.",
     "CRAM inputs automatically route through pure-Python pysam rather than the noodles Rust BAM fast path.",

@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, Python 3.12, v0.1.0rc3 at 29f9f5ebd87beddafb3c85a0353da673b5ecd53f, 0 libhts) and GitHub Actions macos-15 (prior 3-platform CI run 46260666788 at v0.1.0rc2 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087894149 at 1ecc4cfd)",
       "validation_date": "2026-12-01",
       "notes": "Quiet-host N=3 synthetic 20 Mb: 20k BED CLI 7.65x plain / 8.15x at 8M budget (13.63 MiB phys). Public Ensembl 113 GRCh38 real 248.96 Mb human chr1 qualification (241 MiB plain / 60 MiB BGZF, 0 diffs across .fai/.gzi/10,000 fetches): plain .fai build 12.79x op (5.29x wall) at 13.5 MiB; BGZF .fai+.gzi build 20.87x op (12.18x wall) at 22.4 MiB (17.5 MiB at 8M); 10k BGZF fetch_many 15.55x op default (80.2 MiB) / 9.19x op at 8M (48.0 MiB); 10k BGZF loop at 8M uses 20.1 MiB (< pyfaidx 24.0 MiB). v0.1.0rc3 fixes CLI bogus --memory-budget parser.error exit 2 (28 passed, 1 skipped, 0 libhts)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46260666788 at 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087894149 at 1ecc4cfd)",
+      "validation_date": "2026-12-03",
       "notes": "Built cp311/cp312/cp313 wheels and sdist, passed 19/19 Rust tests, 252 coexistence pytest cases, and 0-diff parity under Rust default and KAIINDEX_FORCE_PYTHON=1; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46260666788 at 476408ba9529030a99aec4d713c415b2e7de4b91, Python 3.11-3.13)",
-      "validation_date": "2026-11-29",
-      "notes": "Built cp311/cp312/cp313 wheels and sdist, passed 19/19 Rust tests, 252 coexistence pytest cases, and 0-diff parity under Rust default and KAIINDEX_FORCE_PYTHON=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087894149 at 1ecc4cfd)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0.1.0rc3 CI run 47087894149 at 1ecc4cfd) vs pinned pyfaidx 0.9.3: 249 Mb GRCh38 chr1 plain .fai build 27.59x op (1.375->0.050 s), BGZF index 26.44x op (4.610->0.174 s), 10k BGZF batch fetch 17.70x op (2.346->0.133 s; 10.96x at 8M), 0 diffs; 19/19 cargo + 252 pytest pass. Rust default auto-detects nested systemd-run cgroup v2 scopes (512M/8G tier=low vs high unconstrained); passed enforced 8GiB (91.4 MiB peak) and 16GiB (52.8 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -86,6 +86,6 @@
   ],
   "limitations": [
     "In low-RAM single-query random BGZF loops (KAIINDEX_MEMORY_BUDGET=8M, 2 MiB LRU cache), random seeks across a 20 Mb BGZF file thrash the 2 MiB cache (0.8115 vs 0.6927 s stock) while staying below stock RAM (19.67 vs 23.58 MiB); batched iter_fetch_many stays 2.92x faster at 23.38 MiB.",
-    "Real human GRCh38 248.96 Mb chr1 qualification verified plain and BGZF indexing plus 10,000 fetches on Apple M5 Pro; full 3.1 Gb multi-chromosome human FASTA and bare-metal Linux throughput remain untested."
+    "Real human GRCh38 248.96 Mb chr1 qualification verified plain and BGZF indexing plus 10,000 fetches on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); full 3.1 Gb multi-chromosome human FASTA and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

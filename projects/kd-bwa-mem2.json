@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432666989 job 141896251703 at 299f947574d4ad9ea5f3947b7f183bf5f9ab7eda)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46432666989 verified native ARM64 NEON (11/11 parity checks on ubuntu-24.04-arm) and full 5-ISA SSE4.1/SSE4.2/AVX/AVX2/AVX512BW x86-64 builds on ubuntu-24.04 with 14/14 checks including literal 0 SAM diffs (all tags) vs unmodified stock bwa-mem2 v2.3; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46432666989 job 141896251703 at 299f947574d4ad9ea5f3947b7f183bf5f9ab7eda)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, auto-dispatched .avx2 slice) vs BOTH native stock bwa-mem2 2.3 AVX2 and bwa 0.7.19: 20 Mbp index 9.52 s (1.107x vs bwa-mem2 10.53 s, 1.506x vs bwa 14.33 s), 250k PE mem -t 4 2.87 s (1.366x vs bwa-mem2 3.92 s, 1.117x vs bwa 3.21 s), mem -t 8 1.96 s (1.524x vs bwa-mem2 2.99 s, 1.140x vs bwa 2.24 s, 0 SAM diffs), --memory-budget 256M cuts PSS 63.67% (354.8->128.9 MiB); passed 37-CLI/ldd audit and E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "bwa-mem2's 2-bit FM-index requires ~10-12 GiB for a 3.1 Gb human genome regardless of batch size, so 8 GiB laptops cannot hold a full human bwa-mem2 index in RAM (--memory-budget emits an explicit upfront warning).",
-    "Timed benchmarks compare native ARM64 kd-bwa-mem2 against bwa 0.7.19 on a 20 Mbp synthetic genome on Apple M5 Pro; human whole-genome Illumina benchmarks and bare-metal Linux throughput remain untested."
+    "Timed benchmarks compare native ARM64 kd-bwa-mem2 against bwa 0.7.19 on a 20 Mbp synthetic genome on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); human whole-genome Illumina benchmarks and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

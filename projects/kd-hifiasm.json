@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430429768 job 141888416805 at 1b54b0c2b0da133d2c18ba1a1484d43668d47032)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46430429768 verified native compilation (zero -march=native/-mcpu=native), SIMD/budget/gzip/BGZF unit tests, and 0-diff GFA assembly parity against pinned hifiasm 0.25.0; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46430429768 job 141888416805 at 1b54b0c2b0da133d2c18ba1a1484d43668d47032)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs same-compiler native AVX2/SSE4.2 stock hifiasm 0.25.0: real GIAB HG002 chr21:34M-37M 53.6x diploid HiFi (-t 4) 0 byte diffs across all 5 GFAs at all 4 bloom tiers (2.56 Mb N50, 99.75% GRCh38 id); matches native x86-64 at 1.004x-1.017x at matched -f while --memory-budget cuts stock -f 37 PSS (16,964 MiB, 179.27 s) by 10.62x at 4G (1,596.8 MiB, 105.42 s), 15.69x at 2G (1,081.1 MiB, 104.89 s), and 30.92x at 512M (548.7 MiB, 104.32 s = 1.718x faster than -f 37). Live cgroup v2 MemorySwapMax=0: stock -f 37 OOM-killed 3/3 in 8G (rc=137) while kd-hifiasm 2G survived 3/3 in 8G (1,091.3 MiB peak) and 512M survived 3/3 in 1536M (551.1 MiB peak); passed enforced 8GiB and 16GiB tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,7 +84,8 @@
     "kd-hifiasm-001"
   ],
   "limitations": [
-    "Real human GIAB HG002 qualification uses a 3.0 Mb, 53.61x diploid slice (chr21:34M-37M, 160.84 Mb reads) on Apple M5 Pro; on a whole 3.1 Gb human diploid genome, non-bloom read and overlap memory scales into tens of GiB regardless of -f, and bare-metal Linux throughput remains untested.",
-    "Bloom-filter sizing via --memory-budget is advisory: at --memory-budget 512M (-f 0), peak phys_footprint stayed at 343.6 MiB while peak RSS reached 958.4 MiB from in-memory read and overlap tables."
+    "Real human GIAB HG002 qualification uses a 3.0 Mb, 53.61x diploid slice (chr21:34M-37M, 160.84 Mb reads) on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); on a whole 3.1 Gb human diploid genome, non-bloom read and overlap memory scales into tens of GiB regardless of -f, and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "Bloom-filter sizing via --memory-budget is advisory: at --memory-budget 512M (-f 0), peak phys_footprint stayed at 343.6 MiB while peak RSS reached 958.4 MiB from in-memory read and overlap tables.",
+    "Auto-detection reads /sys/fs/cgroup/memory.max (container-root namespaces) rather than walking nested /proc/self/cgroup systemd/SLURM scopes; Linux 7.0 + glibc 2.43 builds require -include linux/types.h before Assembly.h's __ASSEMBLY__ macro until the next RC."
   ]
 }

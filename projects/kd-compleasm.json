@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 6d17d3c76f8ef88457e152289005e5ab0249f320) and GitHub Actions macos-15 (prior 3-platform CI run 46431846632 job 141893381288 at v0.1.0rc1 acdfb8225f01a6b4309900189d6d352719fc9e57)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47087908115 at 1c3b9f39)",
       "validation_date": "2026-12-01",
       "notes": "Quiet-host N=3 proc_tree_mon (-t 4) vs stock compleasm v0.2.10: mock BUSCO E2E 5.02x (2.46x less RAM). Full Ensembl 113 mouse chr19 qualification across BOTH 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J (0 byte diffs at matched -M): 2,293-protein miniprot 1.176x/1.153x faster at 2G (CAST 4.28->3.64 s, 816.6->554.4 MiB; DBA 4.07->3.53 s, 829.3->583.4 MiB) and 2.615x/2.499x less RAM at 384M (CAST -M 3 312.3 MiB, 98.65% mapped, 5.46 s; DBA auto -M 2 331.9 MiB, 99.74% mapped, 5.45 s); full run with 100 real single-copy GRCm39 chr19 orthologs + HMMER 3.4 runs 2.173x/2.254x faster at 2G (CAST 3.42->1.57 s, 777.7->513.3 MiB; DBA 3.41->1.51 s, 770.7->512.1 MiB, 0 diffs across all 5 outputs) and cuts RAM 2.594x/2.530x at 384M (299.8/304.6 MiB, 2.179x/2.059x faster, 93%/94% complete preserved); isolated analyze 1.427x/1.457x faster and 3.48x/3.55x less RAM (315-327->90.7-92.3 MiB, 0 diffs). v0.1.0rc2 fixes CLI invalid --memory-budget clean exit 2 (6 passed)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46431846632 job 141893381081 at acdfb8225f01a6b4309900189d6d352719fc9e57)",
-      "validation_date": "2026-11-30",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47087908115 at 1c3b9f39)",
+      "validation_date": "2026-12-03",
       "notes": "CI run 46431846632 verified pure-Python wheel build, 5/5 pytest, and 29/29 0-diff parity assertions across run, analyze --retrocopy, protein, space-in-path, and miniprot handoff; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46431846632 job 141893380821 at acdfb8225f01a6b4309900189d6d352719fc9e57)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46431846632 verified pure-Python wheel build, 5/5 pytest, and 29/29 0-diff parity assertions across run, analyze --retrocopy, protein, space-in-path, and miniprot handoff; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47087908115 at 1c3b9f39)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, CI run 47087908115 at 1c3b9f39) vs stock compleasm 0.2.10: real mouse chr19 100-ortholog HMMER 3.4 run 1.704x CAST / 1.730x DBA at 2G (2.72/2.65 s, 1.80x less PSS) and 3.102x/2.650x less PSS at 384M (261.9/306.1 vs 812.4/811.1 MiB, 0 diffs); analyze 1.15x faster (1.39x-1.50x less PSS); mock BUSCO E2E 3.489x. Live cgroup v2 MemorySwapMax=0: stock OOM-killed 3/3 in 512M while kd-compleasm 384M survived 3/3 (243.5 MiB peak, 0 diffs); passed enforced 8GiB (242.5 MiB peak) and 16GiB (431.6 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,7 @@
   ],
   "limitations": [
     "OrthoDB BUSCO lineage datasets carry CC-BY-ND-4.0 terms and are downloaded on demand by users rather than bundled.",
-    "Real-data timed verification covers full 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J chr19 with 2,293 proteins and 100 real single-copy chr19 orthologs scored by HMMER 3.4 on Apple M5 Pro; full multi-thousand-marker mammalian OrthoDB lineages and bare-metal Linux runs remain untested."
+    "Real-data timed verification covers full 61.17 Mb CAST/EiJ and 58.69 Mb DBA/2J chr19 with 2,293 proteins and 100 real single-copy chr19 orthologs scored by HMMER 3.4 on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); full multi-thousand-marker mammalian OrthoDB lineages and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "Cgroup auto-detection currently checks /sys/fs/cgroup/memory.max (container-root namespaces) rather than walking nested /proc/self/cgroup systemd/SLURM scopes."
   ]
 }

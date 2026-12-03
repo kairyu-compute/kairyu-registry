@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46259585214 at 1fe09f5837928ad820cbdc9d25a9b7e9358108fa, -Werror)",
-      "validation_date": "2026-11-29",
-      "notes": "Compiled with 0 warnings under -Werror and Ubuntu FORTIFY_SOURCE=3, passed 44/44 libdeflate and 44/44 zlib fallback parity checks with 0 diffs; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46259585214 at 1fe09f5837928ad820cbdc9d25a9b7e9358108fa, -Werror)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs same-compiler GCC-15 pinned Prodigal 2.6.3 (004218f): 500 kb single-genome 6.32x (0.711->0.113 s, 13.8 MiB PSS), 4 Mb 40-contig meta 9.21x at -T 1 (46.08->5.00 s), 25.47x at -T 4 (1.81 s), 33.87x at -T 8 (1.36 s, 96.1 MiB PSS), 33.71x on .fa.gz -T 8 (47.16->1.40 s), 0 byte diffs across all 40 contigs; passed 37-CLI/ldd audit and E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Retains upstream GPL-3.0-or-later copyleft license.",
-    "All timed benchmarks use synthetic 500 kb single-genome and 4 Mb 40-contig metagenome fixtures on Apple M5 Pro; real metagenomic assemblies and bare-metal Linux throughput remain untested."
+    "All timed benchmarks use synthetic 500 kb single-genome and 4 Mb 40-contig metagenome fixtures on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); real metagenomic assemblies and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

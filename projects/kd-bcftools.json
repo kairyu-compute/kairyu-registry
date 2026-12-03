@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255694272 at 3c10bf88b278e767fd4278588ed3df42829fbb28, 0 libgsl)",
-      "validation_date": "2026-11-29",
-      "notes": "Verified 0 libgsl linkage, USE_GPL=1 hard failure, 6/6 Rust tests, and 38/38 zero-diff parity checks under default and AKITAVCF_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46255694272 at 3c10bf88b278e767fd4278588ed3df42829fbb28, 0 libgsl)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0 libgsl) vs pinned bcftools 1.25: GIAB HG002 95,677 variants view -f PASS -v snps 3.788x faster (0.2341->0.0618 s, 17.0 MiB PSS), query 0.987x (0.1773->0.1797 s); 50k Canidae VCF view -f PASS -v snps 5.94x, -G 5.81x, query 3.06x, -Oz -t 4 2.05x, 0 diffs. Passed live cgroup v2 MemorySwapMax=0 8GiB (74.9 MiB peak) and 16GiB (71.4 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -86,6 +86,6 @@
   "limitations": [
     "GSL-dependent bcftools plugins (polysomy, etc.) are intentionally excluded to preserve MIT/Expat licensing without GPL-3.0 conversion.",
     "Parallel BGZF writing in view -O z --threads 4 uses 17.91 MiB phys vs 6.47 MiB stock to deliver 2.70x throughput; BCF inputs and complex -i/-e expressions fall back to unmodified bcftools 1.25.",
-    "Real GIAB HG002 qualification verified 95,677 real variants on Apple M5 Pro; biobank-scale multi-sample cohort VCFs and Linux hardware runs remain untested."
+    "Real GIAB HG002 qualification verified 95,677 real variants on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); biobank-scale multi-sample cohort VCFs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

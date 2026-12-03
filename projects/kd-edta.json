@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at e7ccc5874a3353d91e38d0b6b166291c8a9dacd4) and GitHub Actions macos-15 (prior 3-platform CI run 46268661377 at v0.1.0rc1 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47076963281 at e7ccc587)",
       "validation_date": "2026-12-01",
       "notes": "Verified 78/78 active Perl scripts with perl -c, 8/8 pytest tests (including v0.1.0rc2 kd-*-first sibling resolution and clean exit-2 error on invalid --memory-budget), 8/8 native Apple Silicon Kairyu Bio engines resolved via --doctor, and 6/6 zero-diff differential utility parity pipelines vs stock EDTA v2.3.5 (including cleanup_tandem.pl -trf 1 running through kd-TRF arm64). Full multi-detector EDTA.pl --step all runtime benchmarking remains not-tested locally because 14 external TE structural detectors are not installed natively."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46268661377 at 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47076963281 at e7ccc587)",
+      "validation_date": "2026-12-03",
       "notes": "Verified 78/78 active Perl scripts with perl -c, --doctor, --memory-budget 512M clamping, and 7/7 pytest tests including portable run_with_timeout.pl and utility parity; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46268661377 at 1a0c963b71da55d62531e77b0728fe13a4c823cb)",
-      "validation_date": "2026-11-29",
-      "notes": "Verified 78/78 active Perl scripts with perl -c, --doctor, --memory-budget 512M clamping, and 7/7 pytest tests including portable run_with_timeout.pl and utility parity; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47076963281 at e7ccc587)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 verification on Ubuntu 26.04.1 LTS (Linux 7.0, 0.1.0rc2 CI run 47076963281 at e7ccc587): 8/8 pytest and 78/78 Perl syntax checks pass (3.15 s, 55.0 MiB PSS), --doctor --memory-budget 512M 0.335 s (36.9 MiB PSS). Live nested systemd-run cgroup v2 probe verified automatic memory.max detection via /proc/self/cgroup (256 vs 4,090 MiB under 512M vs 8G); passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {

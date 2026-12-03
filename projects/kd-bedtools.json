@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255381204 at bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5)",
-      "validation_date": "2026-11-29",
-      "notes": "Built native linux_x86_64 binary, passed 9/9 Rust tests, upstream bedtools2 core suites, and differential parity under Rust default and SHELTIEBED_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46255381204 at bd4e3638dcd0d5fdf7bbe8f5ca4ff858f57286c5)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs pinned bedtools 2.31.1 on 500k BED: intersect unsorted 15.74x (16.64->1.06 s, 3.47x less PSS), intersect -sorted -wa -wb 12.51x (10.41->0.83 s), coverage -sorted 13.86x (5.45->0.39 s, 5.22x less PSS), subtract 5.48x, merge 3.79x (18.35x less PSS, 69.2->3.8 MiB), sort 250k 5.68x (4.65x less PSS), 0 diffs across 7/7 workloads; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Rust fast path targets plain and gzipped BED3-BED12 files for intersect, merge, subtract, coverage, and sort; BAM/VCF/GFF inputs and -split/-hist flags transparently run unmodified upstream C++.",
-    "All timed benchmarks are synthetic 500k-interval Apple M5 Pro runs; Linux hardware throughput remains untested."
+    "All timed benchmarks are synthetic 500k-interval runs on Apple M5 Pro and Xeon x86-64; bare-metal Linux ARM64 server throughput and enforced 8/16/64 GiB tiers remain untested."
   ]
 }

@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46427405564 job 141877865230 at 463b971c83bea56cf040614fc16c73e5576248bc)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46427405564 verified OpenMP and KRAKEN2_DISABLE_OPENMP=1 builds plus 0-diff classification/report parity across SE, gzipped SE, PE, --memory-mapping, and --memory-budget on ubuntu-24.04-arm and ubuntu-24.04; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46427405564 job 141877865230 at 463b971c83bea56cf040614fc16c73e5576248bc)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs stock Kraken2 2.17.2 OpenMP: DB build 0.349 s (7.8 MiB PSS), classify -t 4 0.2625 s vs 0.2347 s (0.894x, 28.9 vs 29.0 MiB PSS), 64M auto-mmap 0.2655 s (28.9 MiB PSS), 0 output/report diffs; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,6 +84,6 @@
     "kd-kraken2-001"
   ],
   "limitations": [
-    "Timed benchmarks use a custom 500 kb bacterial Kraken2 database on Apple M5 Pro; multi-gigabyte Standard/PlusPF Kraken2 databases and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use a custom 500 kb bacterial Kraken2 database on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); multi-gigabyte Standard/PlusPF Kraken2 databases and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46266824808 / v0.1.0rc1 run 46266830302 at c175bc506acbd95b61bd8de2ac3b1b045f75263c, gcc -Werror)",
-      "validation_date": "2026-11-29",
-      "notes": "Compiled with 0 warnings under gcc -Werror, verified libdeflate dynamic linkage, and passed 35/35 parity checks with libdeflate and 35/35 with USE_LIBDEFLATE=0 zlib fallback against pinned TRF v4.09.1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46266824808 / v0.1.0rc1 run 46266830302 at c175bc506acbd95b61bd8de2ac3b1b045f75263c, gcc -Werror)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs pinned TRF 4.09.1 (8c4af0f) on 4 Mb fixtures: 1.542x at -T 1 (3.33->2.16 s, 2.22x less PSS 12.9->5.8 MiB), 5.24x-5.36x at -T 4 (0.63 s), 6.78x-6.94x at -T 8 (0.48-0.49 s plain, 6.72x .fa.gz), 6.89x under --memory-budget 256M, 0 diffs; passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -87,6 +87,6 @@
     "Retains upstream AGPL-3.0-or-later copyleft license; cannot be relicensed permissively.",
     "Multi-process parallelism partitions across contigs, so single-contig inputs run on 1 process (still 1.73x to 1.92x faster and 16.1x to 19.1x lower RAM from lazy DP growth).",
     "The libdeflate .fa.gz path decompresses compressed input into memory before contig dispatch; multi-gigabyte compressed genomes should stream uncompressed or use USE_LIBDEFLATE=0 zlib streaming.",
-    "All timed benchmarks use synthetic 4.0 Mb Apple M5 Pro fixtures; whole-chromosome mammalian tandem-repeat runs and bare-metal Linux throughput remain untested."
+    "All timed benchmarks use synthetic 4.0 Mb fixtures on Apple M5 Pro and Xeon x86-64; whole-chromosome mammalian tandem-repeat runs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

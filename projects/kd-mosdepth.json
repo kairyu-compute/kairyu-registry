@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255133266 at 045b817ece2d1a7bd27555f92cd75bbc39bd6baf, 0 libhts)",
-      "validation_date": "2026-11-29",
-      "notes": "Passed 43/43 exact file comparisons with 0 diffs directly against the official brentp/mosdepth v0.3.15 release binary across 9 CLI scenarios (--by, -T, -q, -x, -m, -a, --exclude-tag, MOSDEPTH_PRECISION, --memory-budget 512K); Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46255133266 at 045b817ece2d1a7bd27555f92cd75bbc39bd6baf, 0 libhts)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0 libhts) DIRECTLY vs native stock mosdepth 0.3.15 and samtools depth: GIAB 249 Mb chr1 (-t 4) 1.544x faster than stock mosdepth (2.48->1.61 s) with 35.81x less PSS (954.3->26.7 MiB) and 75.68x less PSS at --memory-budget 8M (12.6 MiB, 2.13 s = 1.168x vs stock; 6.68x vs samtools depth, 0 diffs across all 4 outputs); GIAB 46.7 Mb chr21 (-t 4) 0.679x wall vs dense stock mosdepth (1.89->2.78 s) while cutting PSS 6.81x (183.0->26.9 MiB) or 14.26x at 8M (12.8 MiB, 0 diffs across 46.71M bases). Passed live cgroup v2 MemorySwapMax=0 8GiB (17.6 MiB peak) and 16GiB (31.7 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,8 +84,8 @@
     "corgicov-001"
   ],
   "limitations": [
-    "Stock mosdepth v0.3.15 ships no native macOS arm64 binary, so local macOS timings compare against samtools depth and bedtools genomecov while Linux x86-64 CI verifies 43/43 exact output parity against stock mosdepth v0.3.15.",
+    "Stock mosdepth v0.3.15 ships no native macOS arm64 binary, so local macOS timings compare against samtools depth and bedtools genomecov whereas bare-metal Linux x86-64 directly benchmarks kd-mosdepth against stock mosdepth v0.3.15 (1.544x faster and 35.8x-75.7x less PSS on 249 Mb chr1; 0.679x wall and 6.8x-14.3x less PSS on 46.7 Mb chr21).",
     "CRAM and d4 output modes are not implemented in 0.1.0rc1; BAM inputs and BGZF BED + CSI outputs are verified.",
-    "Real human GIAB HG002 qualification verified 0 diffs across full 46.7 Mb chr21 and 249 Mb chr1 slices on Apple M5 Pro; full 119 GiB WGS BAMs and bare-metal Linux throughput remain untested."
+    "Real human GIAB HG002 qualification verified 0 diffs across full 46.7 Mb chr21 and 249 Mb chr1 slices on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); full 119 GiB WGS BAMs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

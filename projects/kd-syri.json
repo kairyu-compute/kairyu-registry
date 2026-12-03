@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46432842691 job 141896890781 at bd0c6b0d46c50730ca8add90098308e056d7893d)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46432842691 verified Python 3.11-3.13 + NumPy 2.x + Pandas 3.x Cython builds and 9/9 0-diff parity checks across TAIR10 chr4 PAF/BAM, diverged 2-chr fixture, --nc 2 spawn fix, and --aligner integration; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46432842691 job 141896890781 at bd0c6b0d46c50730ca8add90098308e056d7893d)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs stock SyRI 1.8.2: real mouse chr19 CAST PAF 1.006x (24.95->24.81 s; 1.020x at 1G, -1.8% PSS), DBA BAM 0.991x (19.30->19.47 s, -1.8% PSS); on Linux fork stock SyRI succeeds on DBA MUMmer4 -F T -d (143.35 s, 1,706.5 MiB PSS) and kd-syri matches byte-for-byte across all 20 annotation types (144.12 s, 1,674.3 MiB PSS, 0 diffs); synthetic 2-chr 1.13x-1.15x and -24.9% PSS. Passed live cgroup v2 MemorySwapMax=0 8GiB (864.3 MiB peak) and 16GiB (864.8 MiB peak) tiers."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,7 +84,7 @@
     "kd-syri-001"
   ],
   "limitations": [
-    "Real mammalian verification covers full 61 Mb mouse chr19 (GRCm39 vs CAST/EiJ & DBA/2J) plus Arabidopsis chr4 on Apple M5 Pro; Ensembl numeric headers (>19) must be renamed (>chr19), and single-chromosome Python/Pandas/igraph working tables hold 835-1,000 MiB (PAF/BAM) or 2.03-2.34 GiB (MUMmer4 delta) even under --memory-budget 1G.",
-    "Multi-gigabase whole-genome mammalian SyRI runs and bare-metal Linux throughput remain untested."
+    "Real mammalian verification covers full 61 Mb mouse chr19 (GRCm39 vs CAST/EiJ & DBA/2J) plus Arabidopsis chr4 on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); Ensembl numeric headers (>19) must be renamed (>chr19), and single-chromosome Python/Pandas/igraph working tables hold 835-1,000 MiB (PAF/BAM) or 2.03-2.34 GiB (MUMmer4 delta) even under --memory-budget 1G.",
+    "Multi-gigabase whole-genome mammalian SyRI runs and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

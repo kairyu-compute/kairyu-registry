@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46255620239 at f20dc7dde18b02269ea80643df08d060585acca6)",
-      "validation_date": "2026-11-29",
-      "notes": "Built with mandatory libdeflate, passed 5/5 Rust tests and 116/116 parity checks under default and COLLIEBAM_FORCE_UPSTREAM=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46255620239 at f20dc7dde18b02269ea80643df08d060585acca6)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs BOTH stock samtools 1.25 zlib and libdeflate on 588 MiB GIAB chr21 BAM: flagstat -@4 0.955 s (1.656x vs zlib 1.581 s, 0.760x vs AVX2 libdeflate 0.726 s), view -c 0.944 s (1.681x vs zlib, 0.812x vs libdeflate), sort -@4 --memory-budget 512M 10.67 s (1.810x vs zlib 19.32 s, 0.684x vs libdeflate 7.30 s) at 343.3 MiB PSS (3.90x less PSS than 1,339 MiB), 0 diffs. Live cgroup v2 MemorySwapMax=0 (ext4 scratch): stock sort OOM-killed 3/3 in 768M (rc=137) while kd-samtools 512M survived 3/3 (343.4 MiB PSS, 0 diffs); passed enforced 8GiB and 16GiB tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -86,6 +86,7 @@
   "limitations": [
     "Parallel Rust flagstat and view -c hold active BGZF block buffers (~11 to 14 MiB phys vs ~3 MiB in stock samtools) to achieve 1.20x to 1.38x speedups.",
     "CRAM, SAM, stdin, and region-query invocations automatically route through unmodified upstream samtools 1.25 + libdeflate.",
-    "Real GIAB HG002 qualification verified 588 MiB chr21 HiFi BAM flagstat, view -c, and 512M budgeted sort (which spills to disk and trades throughput vs unbudgeted 1.34 GiB libdeflate sort); multi-gigabyte WGS sort and Linux hardware benchmarks remain untested."
+    "Real GIAB HG002 qualification verified 588 MiB chr21 HiFi BAM flagstat, view -c, and 512M budgeted sort (which spills to disk and trades throughput vs unbudgeted 1.34 GiB libdeflate sort); multi-gigabyte WGS sort and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "On Linux x86-64, native C htslib linked with AVX2 libdeflate outperforms kd-samtools's Rust scanner on flagstat/view -c (0.76x-0.81x), and on Ubuntu 26.04 tmpfs /tmp mounts large BAM sort scratch must reside on disk-backed ext4 rather than /tmp to avoid unreclaimable shmem cgroup v2 OOM kills."
   ]
 }

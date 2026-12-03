@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46267504919 at 6b58291e5d9248d152b661f3e3c64c6d3d170400)",
-      "validation_date": "2026-11-29",
-      "notes": "Verified verbatim v3.6.0 tree, 0 HMM/CRF core diffs, OS-only dynamic linkage (zero Boost/MySQL/SQLite/GSL/lp_solve), and 14/14 zero-diff parity checks across 8 human genes, 69 CDS exons, and 61 introns; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46267504919 at 6b58291e5d9248d152b661f3e3c64c6d3d170400)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs pinned AUGUSTUS 3.6.0: 640 kb euk plain/gz 0.997x at -T 1 (8.04->8.07 s, 75.1 MiB PSS), 3.22x-3.27x at -T 4 (2.45-2.50 s), 4.23x-4.24x at -T 8 (1.89-1.90 s), --memory-budget 2G 3.28x (2.45 s, 343.1 MiB), 512M clamps to 1 worker (8.01 s, 89.1 MiB PSS), 0 diffs; passed 37-CLI/ldd audit (0 libgsl/libhts) and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -86,6 +86,6 @@
   "limitations": [
     "Parallel scaling partitions across contigs, so single-contig inputs execute on 1 core (0.96x to 1.00x stock speed).",
     "Default portable build disables COMPGENEPRED, SQLITE, MYSQL, and ZIPINPUT to avoid Boost/MySQL/GSL/lp_solve dependencies (overridable via make flags).",
-    "All timed benchmarks use synthetic 640 kb multi-contig fixtures on Apple M5 Pro; whole-genome mammalian prediction and bare-metal Linux throughput remain untested."
+    "All timed benchmarks use synthetic 640 kb multi-contig fixtures on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); whole-genome mammalian prediction and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

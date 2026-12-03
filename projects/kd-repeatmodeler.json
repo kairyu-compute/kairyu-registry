@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "local-rc-verified",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 489307e0388f2275b7fc4c8b797764e7f9b3478f) and GitHub Actions macos-15 (prior 3-platform CI run 46266835372 at v0.1.0rc1 74eb5755becab39fd8e28104eca3831ffa5840c1)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47076977292 at 489307e0)",
       "validation_date": "2026-12-01",
       "notes": "Quiet-host N=3 proc_tree_mon: BuildDatabase on 1 Mb runs in 0.1929 s (24.09 MiB phys); self-align on 16 Mb N-gapped BuildDatabase DB under --memory-budget 8G with Kairyu patched RMBlast 3.1.0 runs in 0.6296 s at 46.24 MiB peak phys (51.16 MiB lmax) vs 0.6453 s at 141.30 MiB peak phys (148.33 MiB lmax) on stock RMBlast 3.1.0 (3.06x lower simultaneous phys / 2.90x lower lmax, 3,200/3,200 exact hits, 0 byte diffs). Standalone RMBlast 3.1.0 patches cut N-gapped SubjectDb slope 4.22x (8.172->1.938 B/bp; projected 2.4 Gb Canidae 18.27->4.33 GiB) and -mt_mode 1 RAM up to 5.36x with 155/155 Rust tests + 37/37 wrapper tests passing. v0.1.0rc2 adds kd-trf/kd-repeatmasker-first lookup and early --memory-budget validation (ci_mudirepeat_test.py passed)."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46266835372 at 74eb5755becab39fd8e28104eca3831ffa5840c1)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47076977292 at 489307e0)",
+      "validation_date": "2026-12-03",
       "notes": "Compiled Dfam RMBlast 3.1.0, passed 9/9 Perl syntax checks, verified --doctor, 8G/16G/32G budget plans, BuildDatabase + self-align on N-gapped genome, and side-by-side make install; Linux performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46266835372 at 74eb5755becab39fd8e28104eca3831ffa5840c1)",
-      "validation_date": "2026-11-29",
-      "notes": "Compiled Dfam RMBlast 3.1.0, passed 9/9 Perl syntax checks, verified --doctor, 8G/16G/32G budget plans, BuildDatabase + self-align on N-gapped genome, and side-by-side make install; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47076977292 at 489307e0)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0.1.0rc2 CI run 47076977292 at 489307e0): 16 Mb N-gapped self-align with patched Linux RMBlast 3.1.0 runs 1.251x faster (1.625->1.299 s) and cuts PSS 2.90x (138.9->47.9 MiB, 3,200/3,200 identical hits); standalone RMBlast 3.1.0 cuts N-gap SubjectDb PSS slope 4.29x (7.872->1.833 B/bp) and -mt_mode 1 PSS 7.17x at 32M (13/13 SHA-256 bit-identical to macOS arm64); 9/9 Perl syntax + 5/5 CI checks pass, passed 37-CLI/ldd audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -87,6 +87,6 @@
   "limitations": [
     "Retains upstream OSL-2.1 license.",
     "Optional external de-novo discovery tools (RECON, RepeatScout, TRF/TollerTR, RepeatAfterMe, CD-HIT, blastx/DIAMOND) are intentionally not bundled; full multi-round de-novo RepeatModeler runs require installing those external tools on PATH.",
-    "All timed benchmarks use synthetic 1 Mb to 64 Mb fixtures on Apple M5 Pro; full mammalian de-novo repeat modeling and bare-metal Linux throughput remain untested."
+    "All timed benchmarks use synthetic 1 Mb to 64 Mb fixtures on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); full mammalian de-novo repeat modeling and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

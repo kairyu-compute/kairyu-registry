@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46430209431 job 141887647584 at c912ff2ed41fff3cc51603004cb2dff1559eacfd)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46430209431 verified native ARM64 NEON on ubuntu-24.04-arm, x86-64 SSE/AVX on ubuntu-24.04, and 0-diff consensus parity across FASTQ/PAF, FASTA/SAM, budget, and scalar/zlib fallbacks; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46430209431 job 141887647584 at c912ff2ed41fff3cc51603004cb2dff1559eacfd)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, native SSE4.1 SPOA) vs same-compiler stock Racon 1.5.0: 0.990x FASTQ/PAF (0.511->0.516 s, 1.34x over SISD), 0.924x FASTA/SAM (0.414->0.449 s), 0.956x Canidae 400 kb polish (3.47->3.63 s), 0 diffs; polished real GIAB kd-hifiasm contigs in 33.92 s (502.8 MiB PSS, 99.7445% GRCh38 identity); passed 37-CLI/ldd audit and E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,6 +84,7 @@
     "kd-racon-001"
   ],
   "limitations": [
-    "Timed benchmarks use upstream test fixtures and 400 kb Canidae long reads on Apple M5 Pro; multi-gigabase mammalian assembly polishing and bare-metal Linux throughput remain untested."
+    "Timed benchmarks use upstream test fixtures and 400 kb Canidae long reads on Apple M5 Pro and bare-metal Intel Xeon E5-1630 v3 (linux-x86_64); multi-gigabase mammalian assembly polishing and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
+    "GCC 15.2 builds require -include cstdint for window.hpp until the next RC, and cgroup auto-detection currently checks /sys/fs/cgroup/memory.max rather than walking nested /proc/self/cgroup scopes."
   ]
 }

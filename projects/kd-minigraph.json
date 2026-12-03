@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46427609440 job 141878571969 at b0cf256927cb3ba097bc82cfa2be5ee79163e676)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46427609440 verified auto-detected ARM64 NEON (ubuntu-24.04-arm) and x86-64 SSE4.1 (ubuntu-24.04) builds plus 21/21 (libdeflate) and 17/17 (zlib fallback) 0-diff parity checks; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46427609440 job 141878571969 at b0cf256927cb3ba097bc82cfa2be5ee79163e676)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss) vs same-compiler native SSE4 stock minigraph 0.21: confirms miniwfa NEON slowdown is strictly aarch64-only: unsplit 181.28 Mb mouse chr19 (N=1) 1.003x -cxggs (778.31->775.71 s), 1.005x --call (132.06->131.42 s), 1.003x -x asm -c (396.48->395.22 s); nat-gap (N=3) 1.001x -cxggs (-13.98% PSS at 512M), 1.096x BGZF -x asm -c (16.37->14.94 s via parallel libdeflate), -25.07% PSS at 512M; 16k reads 256M 3.080x faster & -57.9% PSS (554.0->233.1 MiB), 0 diffs. Passed live cgroup v2 MemorySwapMax=0 8GiB (1,147.6 MiB peak) and 16GiB (1,468.4 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -85,6 +85,6 @@
   ],
   "limitations": [
     "Real Ensembl 113 3-strain mouse chr19 qualification uncovered a 4.7%-15.2% base-level -c alignment slowdown on diverged/gapped wavefronts (0.953x natural-gap -cxggs, 0.868x unsplit 181.3 Mb -cxggs) caused by two NEON->GPR vgetq_lane_u64 transfers per 16B step in miniwfa.c:wf_extend1_padded (scheduled for hybrid GPR+NEON fix in v0.1.0rc2).",
-    "On a 61.4 Mb mammalian chromosome graph, the minimizer hash index establishes a ~1.0 GiB RAM floor even under --memory-budget 512M (peaking at 996.4 MiB), and unsplit draft scaffold N-gaps cause a 45x wall-time penalty; HPRC whole-human pangenomes and bare-metal Linux throughput remain untested."
+    "On a 61.4 Mb mammalian chromosome graph, the minimizer hash index establishes a ~1.0 GiB RAM floor even under --memory-budget 512M (peaking at 996.4 MiB), and unsplit draft scaffold N-gaps cause a 45x wall-time penalty; HPRC whole-human pangenomes and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested."
   ]
 }

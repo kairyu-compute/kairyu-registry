@@ -47,10 +47,10 @@
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46431130841 job 141890938705 at 6f21e434d3800f402f3c8d56eb4f0002bdd8845d)",
-      "validation_date": "2026-11-30",
-      "notes": "CI run 46431130841 verified cp311-abi3 wheels on Python 3.11-3.13, 5/5 Rust unit tests, 7/7 pytest, and 0-diff bench/collapse parity under Rust default and KD_TRUVARI_FORCE_PYTHON=1; Linux performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 46431130841 job 141890938705 at 6f21e434d3800f402f3c8d56eb4f0002bdd8845d)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 quiet-host N=3 proc_tree_mon (linux_proc_pss_rss, 0 libhts) vs stock Truvari 5.5.0 across all 10 real GIAB HG002 v5.0q_stvar chr21/chr1 and mouse chr19 workloads (30/30 mode checks 0 diffs): 1.236x-1.406x faster and -38.6% to -42.1% lower PSS (75.4-88.1 vs 130.3-143.9 MiB); dense cluster bench 1.613x faster (-40.6% PSS). Passed live cgroup v2 MemorySwapMax=0 8GiB (62.8 MiB peak) and 16GiB (62.5 MiB peak) tiers with 0 OOM kills."
     }
   },
   "memory_budget": {
@@ -65,9 +65,9 @@
     "portability": "verified"
   },
   "qualification_tiers": {
-    "8GiB": "planned",
-    "16GiB": "planned",
-    "32GiB": "planned",
+    "8GiB": "local-rc-verified",
+    "16GiB": "local-rc-verified",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
@@ -84,7 +84,7 @@
     "kd-truvari-001"
   ],
   "limitations": [
-    "Real mammalian qualification covers 10 human GIAB HG002 v5.0q_stvar chr21/chr1 and mouse chr19 CAST/EiJ & DBA/2J workloads on Apple M5 Pro without optional truvari refine (phab) tandem-repeat realignment; whole-genome multi-sample SV cohort collapse and bare-metal Linux throughput remain untested.",
+    "Real mammalian qualification covers 10 human GIAB HG002 v5.0q_stvar chr21/chr1 and mouse chr19 CAST/EiJ & DBA/2J workloads on Apple M5 Pro without optional truvari refine (phab) tandem-repeat realignment; whole-genome multi-sample SV cohort collapse and bare-metal Linux ARM64 server throughput and 64 GiB tiers remain untested.",
     "Pure-Python fallback KD_TRUVARI_FORCE_PYTHON=1 preserves 0 diffs but runs 0.309x-0.533x slower on tandem-repeat SVs where stock Truvari uses C++ edlib; heterogeneous multi-caller FORMAT key order in upstream Truvari requires PYTHONHASHSEED for byte-identical VCF ordering."
   ]
 }

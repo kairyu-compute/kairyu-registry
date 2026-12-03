@@ -32,7 +32,7 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "Apple M5 Pro (macos-arm64, v0.1.0rc2 at 8baa3d58baa44d550b4459964ae2d7a8594a8c8a) and GitHub Actions macos-15 (prior 3-platform CI run 46268657584 at v0.1.0rc1 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
+      "hardware_tested": "Apple M5 Pro (macos-arm64) and GitHub Actions macos-15 (run 47076955595 at 8baa3d58)",
       "validation_date": "2026-12-01",
       "notes": "Fixed all 16 upstream BRAKER4 macOS test failures (379 passed, 0 failed, 45 skipped vs 363/16/45 stock), passed local CLI tests (7 passed, 1 skipped) including v0.1.0rc2 kd-*-first sibling resolution and clean exit-2 error on invalid --memory-budget, and verified real Snakemake 8 EP (37 jobs/rules in 2.62 s under 4G) and ES (33 jobs/rules in 0.58 s under 512M) DAG dry-runs on Canidae fixtures. Full live GeneMark annotation throughput remains not-tested because GeneMark is kept strictly external."
     },
@@ -40,17 +40,17 @@
       "build": "verified",
       "scientific_validation": "verified",
       "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 46268657584 at 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
-      "validation_date": "2026-11-29",
+      "hardware_tested": "GitHub Actions ubuntu-24.04-arm (run 47076955595 at 8baa3d58)",
+      "validation_date": "2026-12-03",
       "notes": "Passed --doctor, --memory-budget 512M clamping, 7/7 KelpieGene CLI and Snakemake EP/ES DAG dry-run tests, and the full upstream BRAKER4 helper suite; Linux runtime performance remains not-tested."
     },
     "linux-x86_64": {
       "build": "verified",
       "scientific_validation": "verified",
-      "performance_validation": "not-tested",
-      "hardware_tested": "GitHub Actions ubuntu-24.04 (run 46268657584 at 485ab308db2197895d6dd72387983b8ae0bdb8e3)",
-      "validation_date": "2026-11-29",
-      "notes": "Passed --doctor, --memory-budget 512M clamping, 7/7 KelpieGene CLI and Snakemake EP/ES DAG dry-run tests, and the full upstream BRAKER4 helper suite; Linux runtime performance remains not-tested."
+      "performance_validation": "local-rc-verified",
+      "hardware_tested": "Intel Xeon E5-1630 v3 @ 3.70GHz (4C/8T, AVX2, 32 GiB ECC RAM, Ubuntu 26.04.1 LTS, Linux 7.0.0-34-generic) and GitHub Actions ubuntu-24.04 (run 47076955595 at 8baa3d58)",
+      "validation_date": "2026-12-03",
+      "notes": "Bare-metal Xeon x86-64 verification on Ubuntu 26.04.1 LTS (Linux 7.0, 0.1.0rc2 CI run 47076955595 at 8baa3d58): 387 passed, 45 skipped full pytest (including 8/8 CLI/Snakemake 8.18.2 DAG tests in 30.27 s, 177.4 MiB PSS), --doctor --memory-budget 512M 0.422 s (48.3 MiB PSS). Live nested systemd-run cgroup v2 probe verified automatic memory.max detection via /proc/self/cgroup (256 vs 4,091 MiB under 512M vs 8G); passed 37-CLI audit and 35-stage E2E."
     }
   },
   "memory_budget": {
@@ -67,7 +67,7 @@
   "qualification_tiers": {
     "8GiB": "planned",
     "16GiB": "planned",
-    "32GiB": "planned",
+    "32GiB": "local-rc-verified",
     "64GiB": "planned"
   },
   "release": {
